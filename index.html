@@ -253,7 +253,7 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
         <div><span class="social-platform">SWAMP SCHOOL</span><h3>LEARN THE LORE. KNOW THE SWAMP.</h3><p>Episodes, explainers, and everything you need to understand the FROGINALS universe.</p></div>
         <a href="https://www.youtube.com/watch?v=R5Hh7_sjYh0&list=PLZ5wEP2iGJ4I&index=1&t=3s" target="_blank" rel="noopener noreferrer">VIEW PLAYLIST ↗</a>
       </div>
-      <div class="playlist-carousel-heading"><span class="playlist-video-count">LOADING EPISODES…</span><span class="playlist-open-hint">SELECT A THUMBNAIL TO WATCH</span></div>
+      <div class="playlist-carousel-heading"><span class="playlist-video-count">LOADING EPISODES…</span><span class="playlist-open-hint">SELECT A THUMBNAIL TO WATCH</span><div class="playlist-carousel-controls"><button class="playlist-scroll" type="button" data-playlist-scroll="-1" aria-label="Scroll videos left">‹</button><button class="playlist-scroll" type="button" data-playlist-scroll="1" aria-label="Scroll videos right">›</button></div></div>
       <div class="playlist-video-rail" aria-label="Swamp School video thumbnails">
         <a class="playlist-video-card playlist-fallback-card" href="https://www.youtube.com/watch?v=R5Hh7_sjYh0&list=PLZ5wEP2iGJ4I&index=1&t=3s" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/R5Hh7_sjYh0/hqdefault.jpg" alt="Swamp School featured episode" loading="lazy"><span class="playlist-play-icon">▶</span><strong>SWAMP SCHOOL · FEATURED EPISODE</strong></a>
       </div>
@@ -264,7 +264,7 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
         <div><span class="social-platform">FROGINALS MUSIC</span><h3>TURN UP THE SWAMP.</h3><p>Original FROGINALS tracks, community anthems, and music from the pack.</p></div>
         <a href="https://www.youtube.com/watch?v=FkY0bkPYtWg&list=PLMfx2xirAzF8" target="_blank" rel="noopener noreferrer">VIEW PLAYLIST ↗</a>
       </div>
-      <div class="playlist-carousel-heading"><span class="playlist-video-count">LOADING TRACKS…</span><span class="playlist-open-hint">SELECT A THUMBNAIL TO LISTEN</span></div>
+      <div class="playlist-carousel-heading"><span class="playlist-video-count">LOADING TRACKS…</span><span class="playlist-open-hint">SELECT A THUMBNAIL TO LISTEN</span><div class="playlist-carousel-controls"><button class="playlist-scroll" type="button" data-playlist-scroll="-1" aria-label="Scroll tracks left">‹</button><button class="playlist-scroll" type="button" data-playlist-scroll="1" aria-label="Scroll tracks right">›</button></div></div>
       <div class="playlist-video-rail" aria-label="FROGINALS music thumbnails">
         <a class="playlist-video-card playlist-fallback-card" href="https://www.youtube.com/watch?v=FkY0bkPYtWg&list=PLMfx2xirAzF8" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/FkY0bkPYtWg/hqdefault.jpg" alt="FROGINALS music featured track" loading="lazy"><span class="playlist-play-icon">▶</span><strong>FROGINALS MUSIC · FEATURED TRACK</strong></a>
       </div>
@@ -359,6 +359,21 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
 .playlist-video-card strong{position:absolute;z-index:1;left:9px;right:9px;bottom:9px;color:#fff;font-size:10px;line-height:1.35;text-shadow:0 1px 3px #000}
 .playlist-video-card .playlist-play-icon{position:absolute;z-index:2;top:8px;right:8px;width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#ff7900;color:#171717;font-size:10px}
 .playlist-loading,.playlist-error{align-self:center;margin:12px 0;color:#777;font-size:12px}
+
+/* Compact Netflix-style horizontal playlist carousels */
+.playlist-carousel-heading{display:flex;align-items:center;gap:12px}
+.playlist-carousel-heading .playlist-open-hint{margin-left:auto}
+.playlist-carousel-controls{display:flex;gap:7px;flex-shrink:0}
+.playlist-scroll{width:32px;height:32px;border:1px solid rgba(23,23,23,.2);border-radius:50%;background:#fff;color:#171717;font-size:23px;line-height:1;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.playlist-scroll:hover{background:#ffd447;border-color:#171717;transform:scale(1.06)}
+.playlist-video-rail{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#ff7900 #eee;padding:9px 17px 18px;min-height:0}
+.playlist-video-card{position:relative;display:block;flex:0 0 clamp(155px,22vw,235px);width:auto;aspect-ratio:16/9;overflow:hidden;padding:0;border:2px solid transparent;border-radius:9px;background:#171717;scroll-snap-align:start;isolation:isolate}
+.playlist-video-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.playlist-video-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.86),transparent 72%)}
+.playlist-video-card strong{position:absolute;z-index:1;left:9px;right:9px;bottom:8px;color:#fff;font-size:10px;line-height:1.35;text-shadow:0 1px 3px #000}
+.playlist-video-card .playlist-play-icon{position:absolute;z-index:2;top:8px;right:8px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:#ff7900;color:#171717;font-size:10px}
+.playlist-video-card:hover img{transform:scale(1.06)}
+@media(max-width:760px){.playlist-carousel-heading{flex-wrap:wrap;padding:12px 12px 8px}.playlist-carousel-heading .playlist-open-hint{display:none}.playlist-video-rail{padding:8px 12px 14px;gap:9px}.playlist-video-card{flex-basis:clamp(145px,62vw,205px)}.playlist-scroll{width:30px;height:30px}}
 </style>
 <script>
 (function(){
@@ -454,6 +469,7 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
     var rail=section.querySelector('.playlist-video-rail');
     var count=section.querySelector('.playlist-video-count');
     if(!rail||!count)return;
+    section.querySelectorAll('[data-playlist-scroll]').forEach(function(button){button.addEventListener('click',function(){var direction=Number(button.getAttribute('data-playlist-scroll'))||1;rail.scrollBy({left:direction*Math.max(rail.clientWidth*.82,180),behavior:'smooth'});});});
     fetch('/api/discord?action=youtube-playlist&playlistId='+encodeURIComponent(playlistId))
       .then(function(response){if(!response.ok)throw new Error('Playlist feed unavailable');return response.json();})
       .then(function(data){
