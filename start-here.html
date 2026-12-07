@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171717">
+<title>Start Here — FROGINALS</title>
+<meta name="description" content="New to FROGINALS? Discover the FROGINAL DOGS, explore the collection, meet the community, and find your way into the Swamp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#ff7900;--gold:#ffd447;--ink:#171717;--cream:#fff1d6;--green:#b9f36a;--blue:#5865f2;--line:3px solid var(--ink);--pixel:"Press Start 2P",monospace;--body:"Space Grotesk",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body)}
+a{color:inherit}.topbar{background:var(--ink);color:white;padding:10px 5%;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px;font-weight:700}.topbar a{color:var(--gold);text-decoration:none}
+header{background:var(--orange);border-bottom:var(--line);padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:20px;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:10px/1.8 var(--pixel)}.brand img{width:64px;height:58px;object-fit:contain}.nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.nav a{font:8px/1.5 var(--pixel);text-decoration:none;padding:11px 13px;border:2px solid var(--ink);background:var(--gold);box-shadow:3px 3px var(--ink)}.nav a.primary{background:var(--ink);color:var(--gold)}
+main{max-width:1180px;margin:auto;padding:48px 22px 80px}.eyebrow{font:9px/1.8 var(--pixel);letter-spacing:.5px;color:#a34c00}.hero{text-align:center;padding:clamp(35px,7vw,78px) 20px 55px}.hero h1{font:clamp(27px,6vw,58px)/1.45 var(--pixel);margin:20px auto;max-width:950px;letter-spacing:-2px}.hero h1 span{color:var(--orange);text-shadow:3px 3px var(--ink)}.hero p{max-width:720px;margin:0 auto;font-size:clamp(17px,2.4vw,22px);font-weight:600;line-height:1.7}.hero-art{width:min(880px,100%);display:block;margin:35px auto 0;border:4px solid var(--ink);border-radius:18px;box-shadow:10px 10px var(--ink);background:#222}
+.section-title{font:clamp(17px,3vw,25px)/1.6 var(--pixel);margin:0 0 14px}.section-intro{font-size:17px;line-height:1.7;max-width:760px;margin:0 0 28px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0 72px}.step{background:white;border:var(--line);border-radius:14px;padding:22px 18px;box-shadow:5px 5px var(--ink);min-height:210px}.step-num{font:10px var(--pixel);color:#a34c00}.step h3{font-size:19px;margin:17px 0 8px}.step p{font-size:14px;line-height:1.65;margin:0;color:#49433c}
+.routes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:25px 0 72px}.route{border:var(--line);border-radius:16px;padding:25px;background:var(--gold);box-shadow:6px 6px var(--ink);display:flex;flex-direction:column;align-items:flex-start;min-height:255px}.route:nth-child(2){background:var(--green)}.route:nth-child(3){background:#d8dcff}.route:nth-child(4){background:#ffd6ef}.route .tag{font:8px/1.8 var(--pixel);background:var(--ink);color:white;padding:7px 9px}.route h3{font:clamp(14px,2vw,18px)/1.6 var(--pixel);margin:18px 0 10px}.route p{font-size:15px;line-height:1.65;margin:0 0 20px;max-width:500px}.route a{margin-top:auto;display:inline-block;text-decoration:none;font:9px/1.7 var(--pixel);background:var(--ink);color:white;padding:12px 14px;border-radius:5px}
+.safety{background:var(--ink);color:white;padding:28px;border-radius:16px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;margin:0 0 50px}.safety .icon{font-size:30px}.safety h3{font:11px/1.8 var(--pixel);color:var(--gold);margin:0 0 10px}.safety p{margin:0;color:#e8e1d7;line-height:1.7;font-size:14px}.final{text-align:center;background:var(--orange);border:var(--line);border-radius:18px;padding:35px 20px;box-shadow:7px 7px var(--ink)}.final h2{font:clamp(16px,3vw,24px)/1.7 var(--pixel);margin:0 0 15px}.final p{font-weight:600;line-height:1.7}.final a{display:inline-block;margin:10px 6px;padding:14px 17px;background:var(--ink);color:var(--gold);text-decoration:none;font:9px/1.7 var(--pixel);border:2px solid var(--ink)}
+footer{background:var(--ink);color:#eee;padding:28px 5%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:12px}footer a{color:var(--gold)}
+@media(max-width:850px){.steps{grid-template-columns:repeat(2,1fr)}header{align-items:flex-start}.nav{justify-content:flex-end}.brand{font-size:8px}}
+@media(max-width:560px){header{position:relative;display:block}.brand{justify-content:center;margin-bottom:14px}.nav{justify-content:center}.nav a{font-size:7px;padding:9px}.hero{padding-top:35px}.hero h1{letter-spacing:-1px}.steps,.routes{grid-template-columns:1fr}.step{min-height:0}.safety{grid-template-columns:1fr}.final a{display:block;margin:10px auto;max-width:300px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="topbar"><span>GOOD FROGS. GOOD DOGE. GOOD PEOPLE.</span><a href="index.html">← BACK TO FROGINALS</a></div>
+<header>
+<a class="brand" href="index.html"><img src="images/Log01.png" alt="FROGINALS logo"><span>YOUR FIRST<br>SWAMP STOP</span></a>
+<nav class="nav" aria-label="Main navigation"><a href="nft-gallery.html">THE DOGS</a><a href="community.html">COMMUNITY</a><a class="primary" href="mint.html">EXPLORE MINT</a></nav>
+</header>
+<main>
+<section class="hero">
+<div class="eyebrow">NEW AROUND HERE? YOU'RE IN THE RIGHT PLACE.</div>
+<h1>WELCOME TO THE <span>SWAMP.</span></h1>
+<p>FROGINALS is a playful universe built around FROGINAL DOGS, digital identity, creativity, and the people who bring it to life. You don't need to know everything to get started. Just take your first step.</p>
+<img class="hero-art" src="images/BANNER FROGINALS ARMY.png" alt="FROGINALS Army banner">
+</section>
+<section>
+<div class="eyebrow">THE EASY WAY IN</div><h2 class="section-title">FOUR STEPS. YOUR OWN PACE.</h2>
+<p class="section-intro">No complicated onboarding. No pressure to buy anything. Explore what interests you, meet the community, and decide how you want to participate.</p>
+<div class="steps">
+<article class="step"><div class="step-num">01 / DISCOVER</div><h3>Get the idea</h3><p>Understand what FROGINALS is about and why the project looks beyond profile pictures.</p></article>
+<article class="step"><div class="step-num">02 / EXPLORE</div><h3>Meet the Dogs</h3><p>Browse the characters, artwork, collection story, and the world being built around them.</p></article>
+<article class="step"><div class="step-num">03 / CONNECT</div><h3>Find your people</h3><p>Join the conversation, say hello, share ideas, and get to know the community.</p></article>
+<article class="step"><div class="step-num">04 / TAKE PART</div><h3>Make it yours</h3><p>Choose your next move: learn, create, collect, play, attend, or help build.</p></article>
+</div>
+</section>
+<section>
+<div class="eyebrow">PICK YOUR OWN ADVENTURE</div><h2 class="section-title">WHERE DO YOU WANT TO START?</h2>
+<p class="section-intro">There isn't one correct path. Choose the door that feels right for you.</p>
+<div class="routes">
+<article class="route"><span class="tag">I'M BRAND NEW</span><h3>SHOW ME WHAT THIS IS</h3><p>Start with the simple explanation, the bigger vision, and the ideas behind FROGINALS.</p><a href="info-island-nfts.html">LEARN THE BASICS ↗</a></article>
+<article class="route"><span class="tag">I'M HERE FOR THE ART</span><h3>LET ME MEET THE PACK</h3><p>Explore the FROGINAL DOGS gallery, get a closer look at the characters, and visit the mint page if you want to collect.</p><a href="nft-gallery.html">EXPLORE THE DOGS ↗</a></article>
+<article class="route"><span class="tag">I WANT TO MEET PEOPLE</span><h3>TAKE ME TO THE COMMUNITY</h3><p>Join the Discord or Telegram, introduce yourself, and find the conversations happening in the Swamp.</p><a href="community.html">MEET THE COMMUNITY ↗</a></article>
+<article class="route"><span class="tag">I WANT TO GET INVOLVED</span><h3>WHAT CAN I DO HERE?</h3><p>Discover community activities, holder resources, events, stories, and ways to contribute beyond collecting.</p><a href="froginalarmy.html">FIND YOUR PLACE ↗</a></article>
+</div>
+</section>
+<aside class="safety"><div class="icon" aria-hidden="true">🛡️</div><div><h3>YOUR WALLET. YOUR CONTROL.</h3><p>Never share your seed phrase or private keys with anyone. Official FROGINALS pages will never ask for them. Connecting a wallet or signing a message should always be something you understand and choose to do. Check mint details on the official mint page before taking action.</p></div></aside>
+<section class="final">
+<h2>THE SWAMP IS BETTER WITH YOU IN IT.</h2><p>Start with a hello. Bring an idea. Share a laugh. Build something real.</p>
+<a href="https://discord.gg/VZT9yENT2" target="_blank" rel="noopener noreferrer">JOIN THE DISCORD</a>
+<a href="https://t.me/froginaldogs" target="_blank" rel="noopener noreferrer">JOIN TELEGRAM</a>
+</section>
+</main>
+<footer><span>FROGINALS © 2026 · GOOD FROGS. GOOD DOGE.</span><span><a href="index.html">HOME</a> · <a href="nft-gallery.html">NFT GALLERY</a> · <a href="blog.html">JOURNAL</a></span></footer>
+</body></html>
