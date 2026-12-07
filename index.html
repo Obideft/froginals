@@ -253,10 +253,10 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
         <div><span class="social-platform">SWAMP SCHOOL</span><h3>LEARN THE LORE. KNOW THE SWAMP.</h3><p>Episodes, explainers, and everything you need to understand the FROGINALS universe.</p></div>
         <a href="https://www.youtube.com/watch?v=R5Hh7_sjYh0&list=PLZ5wEP2iGJ4I&index=1&t=3s" target="_blank" rel="noopener noreferrer">VIEW PLAYLIST ↗</a>
       </div>
-      <div class="playlist-player-frame"><iframe title="FROGINALS Swamp School video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-      <div class="playlist-carousel-heading"><span class="playlist-video-count">LOADING EPISODES…</span><div class="playlist-carousel-controls"><button type="button" class="playlist-scroll" data-direction="-1" aria-label="Scroll Swamp School videos left">‹</button><button type="button" class="playlist-scroll" data-direction="1" aria-label="Scroll Swamp School videos right">›</button></div></div>
-      <div class="playlist-video-rail" aria-label="Swamp School video carousel"><p class="playlist-loading">Loading videos from YouTube…</p></div>
-      <p class="playlist-player-hint">Select any banner to play that episode above.</p>
+      <div class="playlist-carousel-heading"><span class="playlist-video-count">LOADING EPISODES…</span><span class="playlist-open-hint">SELECT A THUMBNAIL TO WATCH</span></div>
+      <div class="playlist-video-rail" aria-label="Swamp School video thumbnails">
+        <a class="playlist-video-card playlist-fallback-card" href="https://www.youtube.com/watch?v=R5Hh7_sjYh0&list=PLZ5wEP2iGJ4I&index=1&t=3s" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/R5Hh7_sjYh0/hqdefault.jpg" alt="Swamp School featured episode" loading="lazy"><span class="playlist-play-icon">▶</span><strong>SWAMP SCHOOL · FEATURED EPISODE</strong></a>
+      </div>
     </article>
 
     <article class="playlist-feature-card music-playlist-card" data-playlist-id="PLMfx2xirAzF8" data-playlist-label="FROGINALS MUSIC" data-featured-video-id="FkY0bkPYtWg">
@@ -264,10 +264,10 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
         <div><span class="social-platform">FROGINALS MUSIC</span><h3>TURN UP THE SWAMP.</h3><p>Original FROGINALS tracks, community anthems, and music from the pack.</p></div>
         <a href="https://www.youtube.com/watch?v=FkY0bkPYtWg&list=PLMfx2xirAzF8" target="_blank" rel="noopener noreferrer">VIEW PLAYLIST ↗</a>
       </div>
-      <div class="playlist-player-frame"><iframe title="FROGINALS music video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-      <div class="playlist-carousel-heading"><span class="playlist-video-count">LOADING TRACKS…</span><div class="playlist-carousel-controls"><button type="button" class="playlist-scroll" data-direction="-1" aria-label="Scroll FROGINALS music left">‹</button><button type="button" class="playlist-scroll" data-direction="1" aria-label="Scroll FROGINALS music right">›</button></div></div>
-      <div class="playlist-video-rail" aria-label="FROGINALS music video carousel"><p class="playlist-loading">Loading tracks from YouTube…</p></div>
-      <p class="playlist-player-hint">Select any banner to play that track above.</p>
+      <div class="playlist-carousel-heading"><span class="playlist-video-count">LOADING TRACKS…</span><span class="playlist-open-hint">SELECT A THUMBNAIL TO LISTEN</span></div>
+      <div class="playlist-video-rail" aria-label="FROGINALS music thumbnails">
+        <a class="playlist-video-card playlist-fallback-card" href="https://www.youtube.com/watch?v=FkY0bkPYtWg&list=PLMfx2xirAzF8" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/FkY0bkPYtWg/hqdefault.jpg" alt="FROGINALS music featured track" loading="lazy"><span class="playlist-play-icon">▶</span><strong>FROGINALS MUSIC · FEATURED TRACK</strong></a>
+      </div>
     </article>
   </div>
 
@@ -291,13 +291,14 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
 .playlist-feature-heading{min-height:0;padding:18px 22px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:14px}
 .playlist-feature-heading>div{min-width:0}
 .playlist-feature-heading h3{margin:8px 0 5px}
-.playlist-player-frame{aspect-ratio:16/6;max-height:330px}
 .playlist-carousel-controls{display:none}
-.playlist-video-rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;overflow:visible;scroll-snap-type:none;padding:8px 17px 18px;min-height:0}
-.playlist-video-card{min-width:0;width:100%;aspect-ratio:16/9;flex:none;border-radius:7px}
-.playlist-video-card strong{left:7px;right:7px;bottom:6px;font-size:9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.playlist-open-hint{font-size:8px;font-weight:800;letter-spacing:.1em;color:#999}
+.playlist-video-rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:9px;overflow:visible;scroll-snap-type:none;padding:8px 17px 18px;min-height:0}
+.playlist-video-card{position:relative;display:block;min-width:0;width:100%;aspect-ratio:16/9;flex:none;border-radius:7px;text-decoration:none;transition:transform .2s,border-color .2s}
+.playlist-video-card:hover{transform:translateY(-3px)}
+.playlist-video-card strong{left:7px;right:7px;bottom:6px;font-size:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .playlist-video-card .playlist-play-icon{top:5px;right:5px;width:21px;height:21px;font-size:9px}
-@media(max-width:760px){.froginals-playlist-library{grid-template-columns:1fr;gap:16px}.playlist-feature-heading{min-height:0;padding:16px;flex-direction:column;align-items:flex-start}.playlist-player-frame{aspect-ratio:16/9;max-height:none}.playlist-video-rail{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;padding:8px 12px 14px}}
+@media(max-width:760px){.froginals-playlist-library{grid-template-columns:1fr;gap:16px}.playlist-feature-heading{min-height:0;padding:16px;flex-direction:column;align-items:flex-start}.playlist-video-rail{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;padding:8px 12px 14px}}
 .playlist-feature-heading h3{margin:12px 0 7px;font-family:'Press Start 2P',monospace;font-size:clamp(10px,1.1vw,13px);line-height:1.8}
 .playlist-feature-heading p{margin:0;color:#666;font-size:13px;line-height:1.55}
 .playlist-feature-heading>a{display:inline-block;color:#171717;font-weight:800;font-size:10px;letter-spacing:.05em;text-decoration:none;border-bottom:2px solid #ff7900;padding-bottom:5px}
@@ -448,63 +449,38 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
 <script>
 (function(){
   var cards=document.querySelectorAll('.playlist-feature-card[data-playlist-id]');
-  if(!cards.length)return;
   cards.forEach(function(section){
     var playlistId=section.getAttribute('data-playlist-id');
     var rail=section.querySelector('.playlist-video-rail');
-    var frame=section.querySelector('.playlist-player-frame iframe');
     var count=section.querySelector('.playlist-video-count');
-    if(!rail||!frame)return;
-    section.querySelectorAll('.playlist-scroll').forEach(function(button){
-      button.addEventListener('click',function(){
-        rail.scrollBy({left:Number(button.getAttribute('data-direction'))*300,behavior:'smooth'});
-      });
-    });
+    if(!rail||!count)return;
     fetch('/api/discord?action=youtube-playlist&playlistId='+encodeURIComponent(playlistId))
-      .then(function(response){if(!response.ok)throw new Error('YouTube feed unavailable');return response.json();})
+      .then(function(response){if(!response.ok)throw new Error('Playlist feed unavailable');return response.json();})
       .then(function(data){
-        if(!data.videos||!data.videos.length)throw new Error('No videos found in this playlist');
-        count.textContent=data.count+' '+(playlistId==='PLMfx2xirAzF8'?'TRACKS':'EPISODES');
-        rail.innerHTML='';
+        if(!Array.isArray(data.videos)||!data.videos.length)throw new Error('No videos returned');
         var featuredId=section.getAttribute('data-featured-video-id');
         var featuredIndex=data.videos.findIndex(function(video){return video.id===featuredId;});
-        if(featuredIndex>0){data.videos.unshift(data.videos.splice(featuredIndex,1)[0]);}
-        data.videos.forEach(function(video,index){
-          var button=document.createElement('button');
-          button.type='button';
-          button.className='playlist-video-card'+(index===0?' is-active':'');
-          button.setAttribute('aria-label','Play '+video.title);
+        if(featuredIndex>0)data.videos.unshift(data.videos.splice(featuredIndex,1)[0]);
+        count.textContent=data.count+' '+(playlistId==='PLMfx2xirAzF8'?'TRACKS':'EPISODES');
+        rail.innerHTML='';
+        data.videos.forEach(function(video){
+          var link=document.createElement('a');
+          link.className='playlist-video-card';
+          link.href='https://www.youtube.com/watch?v='+encodeURIComponent(video.id)+'&list='+encodeURIComponent(playlistId);
+          link.target='_blank';link.rel='noopener noreferrer';
+          link.setAttribute('aria-label','Watch '+video.title+' on YouTube');
           var img=document.createElement('img');
           img.src=video.thumbnail||('https://i.ytimg.com/vi/'+video.id+'/hqdefault.jpg');
-          img.alt=video.title;
-          img.loading='lazy';
+          img.alt=video.title;img.loading='lazy';
           var play=document.createElement('span');
-          play.className='playlist-play-icon';
-          play.textContent='▶';
-          var label=document.createElement('strong');
-          label.textContent=video.title;
-          button.appendChild(img);button.appendChild(play);button.appendChild(label);
-          button.addEventListener('click',function(){
-            frame.src='https://www.youtube-nocookie.com/embed/'+video.id+'?autoplay=1&rel=0';
-            frame.title=video.title;
-            rail.querySelectorAll('.playlist-video-card').forEach(function(item){item.classList.remove('is-active');item.setAttribute('aria-pressed','false');});
-            button.classList.add('is-active');
-            button.setAttribute('aria-pressed','true');
-          });
-          button.setAttribute('aria-pressed',index===0?'true':'false');
-          rail.appendChild(button);
+          play.className='playlist-play-icon';play.textContent='▶';
+          var label=document.createElement('strong');label.textContent=video.title;
+          link.appendChild(img);link.appendChild(play);link.appendChild(label);rail.appendChild(link);
         });
-        var first=data.videos[0];
-        frame.src='https://www.youtube-nocookie.com/embed/'+first.id+'?rel=0';
-        frame.title=first.title;
       })
-      .catch(function(){
-        count.textContent='PLAYLIST PREVIEW';
-        rail.innerHTML='<p class="playlist-error">Could not load the video list right now. Use “VIEW PLAYLIST” to browse everything on YouTube.</p>';
-      });
+      .catch(function(){count.textContent='FEATURED VIDEO · OPEN PLAYLIST FOR ALL';});
   });
-})();
-</script>
+})();</script>
 </main>
 <footer><span>FROGINALS © 2026 · GOOD FROGS. GOOD DOGE. GOOD PEOPLE.</span><div class="foot-links"><a href="start-here.html">START HERE</a><a href="nft-gallery.html">NFT GALLERY</a><a href="shop.html">SHOP</a><a href="froginal-theses.html">THE VISION</a></div></footer>
 <script>
