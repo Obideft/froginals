@@ -55,7 +55,7 @@
     .gallery-wrap{padding:18px clamp(12px,3vw,42px) 48px}
     .gallery-topline{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1500px;margin:0 auto 20px;padding:13px 16px;border:3px solid #171717;background:#171717;color:#fff1d6;box-shadow:5px 5px #ffaa4d;font:8px/1.8 "Press Start 2P",monospace}
     .gallery-topline strong{color:#ffaa4d}
-    .nft-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(9px,1.2vw,16px);max-width:1500px;margin:0 auto}
+    .nft-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(7px,1vw,13px);max-width:1600px;margin:0 auto}
     .nft-card{position:relative;min-width:0;padding:6px;border:3px solid #ffaa4d;border-radius:8px;background:#171717;box-shadow:5px 5px 0 rgba(23,23,23,.28);overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
     .nft-card:hover,.nft-card:focus-within{z-index:2;transform:translateY(-5px) rotate(-1deg);border-color:#ffd447;box-shadow:0 0 0 3px #171717,0 0 22px rgba(255,170,77,.75),8px 10px 0 rgba(23,23,23,.4)}
     .nft-art{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:3px;background:#fff1d6;user-select:none;-webkit-user-drag:none;transition:filter .15s ease}
@@ -71,7 +71,7 @@
     .lightbox.is-open{display:flex}
     .lightbox img{display:block;max-width:min(88vw,760px);max-height:82vh;object-fit:contain;border:5px solid #ffaa4d;border-radius:8px;box-shadow:0 0 0 4px #171717,0 0 35px rgba(255,170,77,.4)}
     .lightbox-close{position:absolute;top:18px;right:18px;width:48px;height:48px;border:3px solid #171717;background:#ffd447;color:#171717;font-size:30px;font-weight:900;cursor:pointer}
-    @media(max-width:1100px){.nft-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+    @media(max-width:1100px){.nft-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
     @media(max-width:760px){.site-header{align-items:flex-start}.brand{font-size:8px}.brand img{width:55px;height:48px}.header-links a{font-size:7px;padding:8px}.nft-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
     @media(max-width:520px){.site-header{flex-direction:column;align-items:center}.header-links{justify-content:center}.nft-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.nft-card{padding:4px;border-width:2px}.nft-id{font-size:6px}.gallery-topline{font-size:7px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
