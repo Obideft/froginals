@@ -140,76 +140,90 @@ async function youtubePlaylist(req, res) {
   if (req.method !== 'GET') { res.setHeader('Allow', 'GET'); return send(res, 405, { error: 'Method not allowed.' }); }
   const playlistId = String(req.query?.playlistId || '');
   if (!YOUTUBE_PLAYLISTS.has(playlistId)) return send(res, 400, { error: 'Unsupported playlist.' });
+
+  const apiKey = process.env.YOUTUBE_API_KEY;
+  if (!apiKey) {
+    return send(res, 503, { error: 'YouTube playlist service is not configured. Add YOUTUBE_API_KEY to Vercel and redeploy.' });
+  }
+
   try {
-    const clientVersion = '2.20261201.00.00';
-    const context = { client: { clientName: 'WEB', clientVersion, hl: 'en', gl: 'US' } };
-    const headers = {
-      'content-type': 'application/json',
-      'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36',
-      'origin': 'https://www.youtube.com',
-      'referer': 'https://www.youtube.com/',
-      'x-youtube-client-name': '1',
-      'x-youtube-client-version': clientVersion
-    };
-    const browse = async body => {
-      const response = await fetch('https://www.youtube.com/youtubei/v1/browse?prettyPrint=false', {
-        method: 'POST', headers, body: JSON.stringify(body), signal: AbortSignal.timeout(10000)
-      });
-      if (!response.ok) throw new Error('YouTube returned ' + response.status);
-      return response.json();
-    };
-    const videos = [], seen = new Set();
-    let data = null, continuation = null, pages = 0;
-    try {
-      data = await browse({ context, browseId: 'VL' + playlistId });
-      collectPlaylistVideos(data, videos, seen);
-      continuation = findPlaylistContinuation(data);
-    } catch (error) {
-      console.warn('YouTube Innertube browse failed:', error.message);
-    }
+    const videos = [];
+    const seen = new Set();
+    let pageToken = '';
+    let pageCount = 0;
+    let totalResults = 0;
 
-    // YouTube sometimes returns a playlist shell to the WEB browse client.
-    // Parse the public playlist page as a second source before giving up.
-    if (!videos.length) {
-      const page = await fetch('https://www.youtube.com/playlist?list=' + encodeURIComponent(playlistId), {
-        headers: { 'user-agent': headers['user-agent'], 'accept-language': 'en-US,en;q=0.9' },
-        signal: AbortSignal.timeout(10000)
+    // YouTube returns at most 50 playlist items per page. Follow every nextPageToken
+    // so the carousel receives the full public playlist rather than only page one.
+    do {
+      const params = new URLSearchParams({
+        part: 'snippet,contentDetails',
+        playlistId,
+        maxResults: '50',
+        key: apiKey
       });
-      if (page.ok) {
-        const html = await page.text();
-        const initial = parseInitialYouTubeData(html);
-        if (initial) {
-          collectPlaylistVideos(initial, videos, seen);
-          continuation = findPlaylistContinuation(initial) || continuation;
-        }
+      if (pageToken) params.set('pageToken', pageToken);
+
+      const response = await fetch('https://youtube.googleapis.com/youtube/v3/playlistItems?' + params.toString(), {
+        headers: { accept: 'application/json' },
+        signal: AbortSignal.timeout(12000)
+      });
+      const payload = await response.json();
+      if (!response.ok) {
+        const reason = payload?.error?.errors?.[0]?.reason || payload?.error?.status || 'youtube_api_error';
+        const message = payload?.error?.message || 'YouTube Data API request failed.';
+        console.error('YouTube Data API playlist error:', response.status, reason, message);
+        return send(res, response.status === 403 ? 502 : 502, {
+          error: 'YouTube could not return this playlist.',
+          detail: reason === 'quotaExceeded' ? 'The YouTube Data API daily quota has been reached.' :
+            reason === 'keyInvalid' ? 'The YouTube API key is invalid.' :
+            reason === 'accessNotConfigured' ? 'YouTube Data API v3 is not enabled for this Google Cloud project.' :
+            message
+        });
       }
-    }
 
-    while (continuation && pages < 15) {
-      const next = await browse({ context, continuation });
-      const before = videos.length;
-      collectPlaylistVideos(next, videos, seen);
-      const nextToken = findPlaylistContinuation(next);
-      pages += 1;
-      if (videos.length === before || nextToken === continuation) break;
-      continuation = nextToken;
-    }
+      totalResults = Number(payload?.pageInfo?.totalResults || totalResults);
+      for (const item of (Array.isArray(payload?.items) ? payload.items : [])) {
+        const id = item?.contentDetails?.videoId || item?.snippet?.resourceId?.videoId;
+        if (!id || seen.has(id)) continue;
+        seen.add(id);
+        const snippet = item.snippet || {};
+        const thumbs = snippet.thumbnails || {};
+        const thumbnail = thumbs.maxres?.url || thumbs.standard?.url || thumbs.high?.url ||
+          thumbs.medium?.url || thumbs.default?.url || ('https://i.ytimg.com/vi/' + id + '/hqdefault.jpg');
+        videos.push({
+          id,
+          title: snippet.title || 'FROGINALS video',
+          thumbnail
+        });
+      }
 
-    // Public playlist RSS is a reliable fallback when YouTube changes its page renderer.
+      pageToken = payload?.nextPageToken || '';
+      pageCount += 1;
+      // Guard against a broken pagination token loop without silently claiming completeness.
+      if (pageCount >= 100 && pageToken) break;
+    } while (pageToken);
+
     if (!videos.length) {
-      const rss = await fetch('https://www.youtube.com/feeds/videos.xml?playlist_id=' + encodeURIComponent(playlistId), {
-        headers: { 'user-agent': headers['user-agent'], 'accept': 'application/atom+xml,application/xml,text/xml' },
-        signal: AbortSignal.timeout(10000)
-      });
-      if (rss.ok) collectPlaylistRss(await rss.text(), videos, seen);
+      return send(res, 404, { error: 'No playable videos were found in this playlist. Check that it is public and contains videos.' });
     }
 
-    if (!videos.length) throw new Error('YouTube returned no playlist videos. Check that the playlist is public and the playlist ID is correct.');
+    const complete = !pageToken;
     res.setHeader('Cache-Control', 's-maxage=900, stale-while-revalidate=3600');
-    return send(res, 200, { playlistId, videos, complete: !continuation, count: videos.length });
+    return send(res, 200, {
+      playlistId,
+      videos,
+      complete,
+      count: videos.length,
+      totalResults,
+      pagesFetched: pageCount
+    });
   } catch (error) {
-    console.error('YouTube playlist fetch:', error.message);
-    return send(res, 502, { error: 'Unable to load this YouTube playlist right now.', detail: error.message });
+    console.error('YouTube Data API playlist fetch:', error.message);
+    return send(res, 502, {
+      error: 'Unable to load this YouTube playlist right now.',
+      detail: error.name === 'TimeoutError' ? 'The YouTube playlist request timed out.' : error.message
+    });
   }
 }
 
