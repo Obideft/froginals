@@ -82,7 +82,65 @@ async function discordCallback(req, res) {
   }
 }
 
+
+const YOUTUBE_PLAYLISTS = new Set(['PLZ5wEP2iGJ4I', 'PLMfx2xirAzF8']);
+function collectPlaylistVideos(node, videos, seen) {
+  if (!node || typeof node !== 'object') return;
+  if (Array.isArray(node)) { for (const item of node) collectPlaylistVideos(item, videos, seen); return; }
+  if (node.playlistVideoRenderer) {
+    const v = node.playlistVideoRenderer, id = v.videoId;
+    if (id && !seen.has(id)) {
+      seen.add(id);
+      const runs = v.title && v.title.runs;
+      const title = runs ? runs.map(x => x.text || '').join('') : (v.title && v.title.simpleText) || 'FROGINALS video';
+      const thumbs = v.thumbnail && v.thumbnail.thumbnails || [];
+      videos.push({ id, title, thumbnail: thumbs.length ? thumbs[thumbs.length - 1].url : 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' });
+    }
+  }
+  for (const value of Object.values(node)) collectPlaylistVideos(value, videos, seen);
+}
+function findPlaylistContinuation(node) {
+  if (!node || typeof node !== 'object') return null;
+  if (Array.isArray(node)) { for (const item of node) { const found = findPlaylistContinuation(item); if (found) return found; } return null; }
+  if (node.continuationItemRenderer) return node.continuationItemRenderer.continuationEndpoint?.continuationCommand?.token || null;
+  for (const value of Object.values(node)) { const found = findPlaylistContinuation(value); if (found) return found; }
+  return null;
+}
+async function youtubePlaylist(req, res) {
+  if (req.method !== 'GET') { res.setHeader('Allow', 'GET'); return send(res, 405, { error: 'Method not allowed.' }); }
+  const playlistId = String(req.query?.playlistId || '');
+  if (!YOUTUBE_PLAYLISTS.has(playlistId)) return send(res, 400, { error: 'Unsupported playlist.' });
+  try {
+    const context = { client: { clientName: 'WEB', clientVersion: '2.20241202.01.00', hl: 'en', gl: 'US' } };
+    const browse = async body => {
+      const response = await fetch('https://www.youtube.com/youtubei/v1/browse?prettyPrint=false', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'user-agent': 'Mozilla/5.0 (compatible; FROGINALSPlaylist/1.0)', 'x-youtube-client-name': '1', 'x-youtube-client-version': '2.20241202.01.00' },
+        body: JSON.stringify(body)
+      });
+      if (!response.ok) throw new Error('YouTube returned ' + response.status);
+      return response.json();
+    };
+    let data = await browse({ context, browseId: 'VL' + playlistId });
+    const videos = [], seen = new Set();
+    let continuation = null, pages = 0;
+    while (data && pages < 50) {
+      collectPlaylistVideos(data, videos, seen);
+      continuation = findPlaylistContinuation(data);
+      if (!continuation) break;
+      data = await browse({ context, continuation });
+      pages += 1;
+    }
+    res.setHeader('Cache-Control', 's-maxage=900, stale-while-revalidate=3600');
+    return send(res, 200, { playlistId, videos, complete: !continuation, count: videos.length });
+  } catch (error) {
+    console.error('YouTube playlist fetch:', error.message);
+    return send(res, 502, { error: 'Unable to load this YouTube playlist right now.', detail: error.message });
+  }
+}
+
 module.exports = async function handler(req, res) {
+  if (String(req.query?.action || '') === 'youtube-playlist') return youtubePlaylist(req, res);
   const action = String(req.query?.action || '');
   if (action === 'start') return discordStart(req, res);
   if (action === 'callback') return discordCallback(req, res);
