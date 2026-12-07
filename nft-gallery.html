@@ -27,6 +27,22 @@
     .eyebrow{font:9px/2 "Press Start 2P",monospace}
     h1{margin:20px 0;font:clamp(25px,6vw,62px)/1.35 "Press Start 2P",monospace;letter-spacing:-2px;text-shadow:4px 4px #fff1d6,7px 7px #171717}
     .intro p{max-width:690px;margin:0 auto;font-size:clamp(15px,2vw,19px);font-weight:700;line-height:1.8}
+    .mint-hub{max-width:1120px;margin:8px auto 42px;padding:clamp(22px,4vw,42px) clamp(16px,4vw,38px);border:4px solid #171717;border-radius:14px;background:linear-gradient(135deg,#171717,#292016 65%,#171717);color:#fff1d6;box-shadow:9px 9px 0 rgba(23,23,23,.3);text-align:center}
+    .mint-hub-kicker{margin:0 0 15px;color:#ffd447;font:clamp(8px,1.2vw,11px)/1.8 "Press Start 2P",monospace}
+    .mint-hub h2{margin:0 0 14px;color:#fff;font:clamp(17px,3vw,28px)/1.55 "Press Start 2P",monospace}
+    .mint-hub-copy{max-width:720px;margin:0 auto;color:#fff1d6;font-size:clamp(14px,1.8vw,17px);font-weight:600;line-height:1.8}
+    .mint-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0}
+    .mint-stat{padding:17px 10px;border:2px solid #ffaa4d;border-radius:8px;background:rgba(255,255,255,.07)}
+    .mint-stat strong{display:block;color:#ffd447;font-size:clamp(21px,3.4vw,34px);font-weight:800;line-height:1.25}
+    .mint-stat span{display:block;margin-top:9px;color:#fff1d6;font:clamp(7px,1vw,9px)/1.8 "Press Start 2P",monospace}
+    .mint-how{max-width:780px;margin:0 auto 25px;padding:18px 20px;border:1px dashed rgba(255,212,71,.7);border-radius:8px;text-align:left}
+    .mint-how h3{margin:0 0 10px;color:#ffd447;font:10px/1.8 "Press Start 2P",monospace}
+    .mint-how ol{margin:0;padding-left:22px}
+    .mint-how li{margin:7px 0;color:#fff1d6;font-size:14px;font-weight:600;line-height:1.65}
+    .mint-hub-button{display:inline-block;max-width:100%;padding:17px 22px;border:3px solid #171717;border-radius:5px;background:#ffd447;color:#171717;box-shadow:5px 5px #ff7900;text-decoration:none;font:clamp(9px,1.4vw,11px)/1.8 "Press Start 2P",monospace;transition:transform .2s,box-shadow .2s}
+    .mint-hub-button:hover{transform:translate(3px,3px);box-shadow:2px 2px #ff7900;background:#53ff89}
+    .mint-fineprint{margin:17px 0 0;color:#d9d0c2;font-size:11px;line-height:1.7}
+    @media(max-width:620px){.mint-stats{grid-template-columns:1fr;gap:9px}.mint-stat{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;text-align:left}.mint-stat span{margin:0;text-align:right}.mint-hub{margin:0 12px 32px;box-shadow:5px 5px 0 rgba(23,23,23,.3)}}
     .gallery-wrap{padding:26px clamp(14px,4vw,54px) 72px}
     .gallery-topline{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1500px;margin:0 auto 20px;padding:13px 16px;border:3px solid #171717;background:#171717;color:#fff1d6;box-shadow:5px 5px #ffaa4d;font:8px/1.8 "Press Start 2P",monospace}
     .gallery-topline strong{color:#ffaa4d}
@@ -69,7 +85,29 @@
     <section class="intro">
       <div class="eyebrow">THE PACK · THE COLLECTION</div>
       <h1>MEET THE<br>FROGINALS!</h1>
-      <p>22 looks. Endless personality. Take a closer look at the FROGINAL DOGS and find your favorite member of the pack.</p>
+      <p>25 looks. Endless personality. Explore the FROGINAL DOGS, find your favorite character, and discover how to join the pack.</p>
+    </section>
+
+    <section class="mint-hub" id="mint" aria-labelledby="mint-hub-title">
+      <p class="mint-hub-kicker">YOUR NEXT STEP STARTS HERE · GRAVEMINT</p>
+      <h2 id="mint-hub-title">GET YOUR FROGINAL</h2>
+      <p class="mint-hub-copy">Found a character you love? Become part of the FROGINAL DOGS pack. Mint directly on Solana through GraveMint and make your own FROGINAL yours.</p>
+      <div class="mint-stats" aria-label="GraveMint collection information">
+        <div class="mint-stat"><strong>4 / 10,070</strong><span>MINTED SO FAR</span></div>
+        <div class="mint-stat"><strong>0.0%</strong><span>COLLECTION PROGRESS</span></div>
+        <div class="mint-stat"><strong>0.015 SOL</strong><span>MINT PRICE EACH</span></div>
+      </div>
+      <div class="mint-how">
+        <h3>HOW TO MINT</h3>
+        <ol>
+          <li>Open the official FROGINAL DOGS mint page on GraveMint.</li>
+          <li>Connect a compatible Solana wallet, such as Phantom.</li>
+          <li>Choose how many NFTs you want and review the final total.</li>
+          <li>Keep extra SOL available for network fees, then approve the transaction in your wallet.</li>
+        </ol>
+      </div>
+      <a class="mint-hub-button" href="https://gravemint.io/mint/3678jb" target="_blank" rel="noopener noreferrer">MINT YOUR FROGINAL ON GRAVEMINT ↗</a>
+      <p class="mint-fineprint">Mint price and availability can change. Always verify the amount, network and transaction details on GraveMint before confirming.</p>
     </section>
 
     <section class="gallery-wrap" aria-label="FROGINAL DOGS NFT collection gallery">
