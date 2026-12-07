@@ -271,6 +271,15 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
     </article>
   </div>
 
+  <div class="froginals-video-overlay" id="froginals-video-overlay" aria-hidden="true">
+    <div class="froginals-video-overlay-backdrop" data-video-close></div>
+    <div class="froginals-video-overlay-panel" role="dialog" aria-modal="true" aria-label="FROGINALS video player">
+      <button class="froginals-video-close" type="button" data-video-close aria-label="Close video">×</button>
+      <div class="froginals-video-screen"><iframe id="froginals-overlay-iframe" title="FROGINALS YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+      <p class="froginals-video-overlay-caption" id="froginals-video-overlay-caption">NOW PLAYING IN THE SWAMP</p>
+    </div>
+  </div>
+
   <article class="social-instagram-card instagram-wide-card">
     <div class="social-card-heading"><span class="social-platform">FROGINALS ON INSTAGRAM</span><span class="social-instagram-mark" aria-hidden="true">◎</span></div>
     <div class="instagram-widget-wrap">
@@ -374,6 +383,31 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
 .playlist-video-card .playlist-play-icon{position:absolute;z-index:2;top:8px;right:8px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:#ff7900;color:#171717;font-size:10px}
 .playlist-video-card:hover img{transform:scale(1.06)}
 @media(max-width:760px){.playlist-carousel-heading{flex-wrap:wrap;padding:12px 12px 8px}.playlist-carousel-heading .playlist-open-hint{display:none}.playlist-video-rail{padding:8px 12px 14px;gap:9px}.playlist-video-card{flex-basis:clamp(145px,62vw,205px)}.playlist-scroll{width:30px;height:30px}}
+
+/* Larger streaming-style carousel cards and in-page video player */
+.playlist-carousel-heading{display:flex;align-items:center;gap:12px}
+.playlist-carousel-heading .playlist-open-hint{margin-left:auto}
+.playlist-carousel-controls{display:flex;gap:8px;flex-shrink:0}
+.playlist-scroll{width:36px;height:36px;border:1px solid rgba(23,23,23,.2);border-radius:50%;background:#fff;color:#171717;font-size:25px;line-height:1;cursor:pointer;transition:background .2s,transform .2s}
+.playlist-scroll:hover{background:#ffd447;transform:scale(1.08)}
+.playlist-video-rail{display:flex;gap:15px;overflow-x:auto;overflow-y:visible;scroll-behavior:smooth;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#ff7900 #eee;padding:18px 20px 25px;min-height:0}
+.playlist-video-card{position:relative;display:block;flex:0 0 clamp(230px,28vw,340px);width:auto;aspect-ratio:16/9;overflow:hidden;padding:0;border:2px solid transparent;border-radius:12px;background:#171717;cursor:pointer;scroll-snap-align:start;isolation:isolate;transition:transform .22s,border-color .22s,box-shadow .22s}
+.playlist-video-card:hover,.playlist-video-card:focus-visible{z-index:2;transform:scale(1.055);border-color:#ff7900;box-shadow:0 14px 30px rgba(0,0,0,.2);outline:none}
+.playlist-video-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .28s}
+.playlist-video-card:hover img{transform:scale(1.06)}
+.playlist-video-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.88),transparent 70%);pointer-events:none}
+.playlist-video-card strong{position:absolute;z-index:1;left:12px;right:12px;bottom:11px;color:#fff;font-size:12px;line-height:1.4;text-align:left;text-shadow:0 1px 4px #000}
+.playlist-video-card .playlist-play-icon{position:absolute;z-index:2;top:10px;right:10px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#ff7900;color:#171717;font-size:13px}
+.froginals-video-overlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:24px}
+.froginals-video-overlay.is-open{display:flex}
+.froginals-video-overlay-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(8px)}
+.froginals-video-overlay-panel{position:relative;z-index:1;width:min(100%,1040px);background:#111;border:1px solid rgba(255,255,255,.16);border-radius:16px;overflow:hidden;box-shadow:0 24px 90px rgba(0,0,0,.55)}
+.froginals-video-screen{aspect-ratio:16/9;background:#000}
+.froginals-video-screen iframe{display:block;width:100%;height:100%;border:0}
+.froginals-video-close{position:absolute;z-index:3;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:#ff7900;color:#171717;font-size:28px;line-height:1;cursor:pointer}
+.froginals-video-overlay-caption{margin:0;padding:13px 18px;color:#ffd447;font:10px 'Press Start 2P',monospace;letter-spacing:.04em}
+body.froginals-video-open{overflow:hidden}
+@media(max-width:760px){.playlist-carousel-heading{flex-wrap:wrap;padding:12px 12px 8px}.playlist-carousel-heading .playlist-open-hint{display:none}.playlist-video-rail{padding:15px 12px 20px;gap:11px}.playlist-video-card{flex-basis:clamp(225px,78vw,310px)}.playlist-scroll{width:32px;height:32px}.froginals-video-overlay{padding:10px}.froginals-video-overlay-panel{border-radius:10px}.froginals-video-close{top:6px;right:6px;width:34px;height:34px}}
 </style>
 <script>
 (function(){
@@ -463,40 +497,78 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
 </script>
 <script>
 (function(){
-  var cards=document.querySelectorAll('.playlist-feature-card[data-playlist-id]');
-  cards.forEach(function(section){
+  var sections=document.querySelectorAll('.playlist-feature-card[data-playlist-id]');
+  var overlay=document.getElementById('froginals-video-overlay');
+  var frame=document.getElementById('froginals-overlay-iframe');
+  var caption=document.getElementById('froginals-video-overlay-caption');
+  function closePlayer(){
+    if(!overlay)return;
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden','true');
+    document.body.classList.remove('froginals-video-open');
+    frame.src='about:blank';
+  }
+  function playVideo(video,playlistId){
+    if(!overlay||!frame)return;
+    frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(video.id)+'?autoplay=1&rel=0&playsinline=1&list='+encodeURIComponent(playlistId);
+    caption.textContent=video.title||'NOW PLAYING IN THE SWAMP';
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden','false');
+    document.body.classList.add('froginals-video-open');
+  }
+  if(overlay){
+    overlay.querySelectorAll('[data-video-close]').forEach(function(el){el.addEventListener('click',closePlayer);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')closePlayer();});
+  }
+  sections.forEach(function(section){
     var playlistId=section.getAttribute('data-playlist-id');
     var rail=section.querySelector('.playlist-video-rail');
     var count=section.querySelector('.playlist-video-count');
     if(!rail||!count)return;
-    section.querySelectorAll('[data-playlist-scroll]').forEach(function(button){button.addEventListener('click',function(){var direction=Number(button.getAttribute('data-playlist-scroll'))||1;rail.scrollBy({left:direction*Math.max(rail.clientWidth*.82,180),behavior:'smooth'});});});
+    section.querySelectorAll('[data-playlist-scroll]').forEach(function(button){
+      button.addEventListener('click',function(){
+        var direction=Number(button.getAttribute('data-playlist-scroll'))||1;
+        rail.scrollBy({left:direction*Math.max(rail.clientWidth*.82,220),behavior:'smooth'});
+      });
+    });
     fetch('/api/discord?action=youtube-playlist&playlistId='+encodeURIComponent(playlistId))
       .then(function(response){if(!response.ok)throw new Error('Playlist feed unavailable');return response.json();})
       .then(function(data){
         if(!Array.isArray(data.videos)||!data.videos.length)throw new Error('No videos returned');
+        var videos=data.videos;
         var featuredId=section.getAttribute('data-featured-video-id');
-        var featuredIndex=data.videos.findIndex(function(video){return video.id===featuredId;});
-        if(featuredIndex>0)data.videos.unshift(data.videos.splice(featuredIndex,1)[0]);
-        count.textContent=data.count+' '+(playlistId==='PLMfx2xirAzF8'?'TRACKS':'EPISODES');
+        var featuredIndex=videos.findIndex(function(video){return video.id===featuredId;});
+        if(featuredIndex>0)videos.unshift(videos.splice(featuredIndex,1)[0]);
+        count.textContent=(data.count||videos.length)+' '+(playlistId==='PLMfx2xirAzF8'?'TRACKS':'EPISODES');
         rail.innerHTML='';
-        data.videos.forEach(function(video){
-          var link=document.createElement('a');
-          link.className='playlist-video-card';
-          link.href='https://www.youtube.com/watch?v='+encodeURIComponent(video.id)+'&list='+encodeURIComponent(playlistId);
-          link.target='_blank';link.rel='noopener noreferrer';
-          link.setAttribute('aria-label','Watch '+video.title+' on YouTube');
+        videos.forEach(function(video){
+          var card=document.createElement('button');
+          card.type='button';
+          card.className='playlist-video-card';
+          card.setAttribute('aria-label','Play '+video.title);
+          card.addEventListener('click',function(){playVideo(video,playlistId);});
           var img=document.createElement('img');
           img.src=video.thumbnail||('https://i.ytimg.com/vi/'+video.id+'/hqdefault.jpg');
           img.alt=video.title;img.loading='lazy';
           var play=document.createElement('span');
           play.className='playlist-play-icon';play.textContent='▶';
           var label=document.createElement('strong');label.textContent=video.title;
-          link.appendChild(img);link.appendChild(play);link.appendChild(label);rail.appendChild(link);
+          card.appendChild(img);card.appendChild(play);card.appendChild(label);rail.appendChild(card);
         });
       })
-      .catch(function(){count.textContent='FEATURED VIDEO · OPEN PLAYLIST FOR ALL';});
+      .catch(function(){
+        count.textContent='PLAYLIST FEED UNAVAILABLE · OPEN PLAYLIST';
+        rail.querySelectorAll('.playlist-fallback-card').forEach(function(card){
+          card.addEventListener('click',function(e){
+            e.preventDefault();
+            var videoId=(card.href.match(/[?&]v=([^&]+)/)||[])[1];
+            if(videoId)playVideo({id:decodeURIComponent(videoId),title:card.querySelector('strong')?.textContent||'FROGINALS VIDEO'},playlistId);
+          });
+        });
+      });
   });
-})();</script>
+})();
+</script>
 </main>
 <footer><span>FROGINALS © 2026 · GOOD FROGS. GOOD DOGE. GOOD PEOPLE.</span><div class="foot-links"><a href="start-here.html">START HERE</a><a href="nft-gallery.html">NFT GALLERY</a><a href="shop.html">SHOP</a><a href="froginal-theses.html">THE VISION</a></div></footer>
 <script>
