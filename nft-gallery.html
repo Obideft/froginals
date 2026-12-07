@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ff7900">
-  <title>FROGINALS NFT GALLERY — Meet the Pack</title>
-  <meta name="description" content="Explore the FROGINAL DOGS NFT gallery. Meet the frog-dog characters from the FROGINALS collection.">
+  <title>FROGINALS NFT GALLERY — Already Got Your FROGINAL?</title>
+  <meta name="description" content="Already own a FROGINAL DOG? Show off your NFT and let the pack know. Explore the collection and mint yours on GraveMint.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;700;800&display=swap" rel="stylesheet">
@@ -26,7 +26,8 @@
     .hero-content{width:min(100%,1420px);margin:0 auto;padding:clamp(35px,6vw,76px) clamp(18px,6vw,82px);color:#fff;position:relative}
     .eyebrow{font:9px/2 "Press Start 2P",monospace;color:#ffd447}
     h1{margin:18px 0;font:clamp(26px,5.5vw,64px)/1.3 "Press Start 2P",monospace;letter-spacing:-2px;color:#fff;text-shadow:3px 3px #171717,6px 6px #ff7900}
-    .hero-content>p{max-width:600px;margin:0 0 22px;font-size:clamp(15px,1.8vw,19px);font-weight:700;line-height:1.7}
+    .hero-holder-title{margin:0 0 10px;color:#ffd447;font:clamp(12px,2vw,18px)/1.7 "Press Start 2P",monospace;text-shadow:2px 2px #171717}
+    .hero-content>p{max-width:650px;margin:0 0 18px;font-size:clamp(15px,1.8vw,19px);font-weight:700;line-height:1.7}
     .hero-stats{display:flex;flex-wrap:wrap;gap:0;width:min(100%,690px);margin:24px 0 20px;border:1px solid rgba(255,212,71,.85);border-radius:9px;overflow:hidden;background:rgba(18,16,14,.78);backdrop-filter:blur(10px)}
     .hero-stats>div{flex:1 1 150px;min-width:0;padding:13px 17px;border-right:1px solid rgba(255,212,71,.45)}
     .hero-stats>div:last-child{border-right:0}
@@ -34,11 +35,11 @@
     .hero-stats strong{color:#ffd447;font-size:clamp(18px,2.4vw,27px);font-weight:800;line-height:1.25;white-space:nowrap}
     .hero-stats span{margin-top:7px;color:#fff1d6;font:7px/1.7 "Press Start 2P",monospace;letter-spacing:.2px}
     .hero-mint-link{display:inline-block;padding:14px 18px;border:2px solid #171717;border-radius:5px;background:#ffd447;color:#171717;box-shadow:4px 4px #ff7900;text-decoration:none;font:9px/1.8 "Press Start 2P",monospace;transition:transform .2s,box-shadow .2s}
-    .hero-mint-link:hover{transform:translate(2px,2px);box-shadow:2px 2px #ff7900;background:#53ff89}
+    .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+    .hero-holder-link{display:inline-block;padding:14px 18px;border:2px solid #ffd447;border-radius:5px;background:rgba(23,23,23,.76);color:#fff1d6;box-shadow:4px 4px rgba(255,212,71,.75);text-decoration:none;font:8px/1.8 "Press Start 2P",monospace;transition:transform .2s,background .2s}
+    .hero-holder-link:hover{transform:translate(2px,2px);background:#34302a}
+    .hero-holder-note{margin:12px 0 0;color:#fff1d6;font-size:12px;font-weight:600;line-height:1.5}
     @media(max-width:620px){.gallery-hero{min-height:570px}.gallery-hero-image{object-position:58% center}.hero-shade{background:linear-gradient(0deg,rgba(15,12,10,.96) 0%,rgba(15,12,10,.82) 55%,rgba(15,12,10,.12) 100%)}.hero-content{padding:34px 18px}.hero-stats{margin:18px 0}.hero-stats>div{flex-basis:33.333%;padding:10px 8px}.hero-stats strong{font-size:15px}.hero-stats span{font-size:6px}}
-    .eyebrow{font:9px/2 "Press Start 2P",monospace}
-    h1{margin:20px 0;font:clamp(25px,6vw,62px)/1.35 "Press Start 2P",monospace;letter-spacing:-2px;text-shadow:4px 4px #fff1d6,7px 7px #171717}
-    .intro p{max-width:690px;margin:0 auto;font-size:clamp(15px,2vw,19px);font-weight:700;line-height:1.8}
     .mint-hub{max-width:1120px;margin:26px auto 30px;padding:24px clamp(16px,3vw,30px);border:3px solid #171717;border-radius:12px;background:linear-gradient(135deg,#171717,#292016 65%,#171717);color:#fff1d6;box-shadow:7px 7px 0 rgba(23,23,23,.25);text-align:center}
     .mint-hub-kicker{margin:0 0 10px;color:#ffd447;font:8px/1.8 "Press Start 2P",monospace}
     .mint-hub h2{margin:0 0 9px;color:#fff;font:clamp(15px,2.4vw,23px)/1.5 "Press Start 2P",monospace}
@@ -93,13 +94,17 @@
       <div class="hero-content">
         <div class="eyebrow">THE PACK · THE COLLECTION</div>
         <h1>MEET THE<br>FROGINALS!</h1>
-        <p>25 looks. Endless personality. Find your favorite character and join the pack.</p>
+        <h2 class="hero-holder-title">ALREADY GOT YOUR FROGINAL?</h2><p>Own a FROGINAL DOG? You’re part of the pack. Show off your NFT and let everyone know you’re a holder. Still looking for yours? Mint one and join us!</p>
         <div class="hero-stats" aria-label="GraveMint collection stats">
           <div><strong>4 / 10,070</strong><span>MINTED</span></div>
           <div><strong>0.0%</strong><span>PROGRESS</span></div>
           <div><strong>0.015 SOL</strong><span>PRICE EACH</span></div>
         </div>
-        <a class="hero-mint-link" href="https://gravemint.io/mint/3678jb" target="_blank" rel="noopener noreferrer">MINT YOUR FROGINAL ↗</a>
+        <div class="hero-actions">
+          <a class="hero-holder-link" href="https://twitter.com/intent/tweet?text=I%27m%20a%20FROGINAL%20DOGS%20holder!%20%F0%9F%90%B8%20Show%20your%20FROGINAL%20and%20join%20the%20pack!%20%23FROGINALS%20%23FROGINALHOLDER" target="_blank" rel="noopener noreferrer">I OWN A FROGINAL — SHOW IT OFF ↗</a>
+          <a class="hero-mint-link" href="https://gravemint.io/mint/3678jb" target="_blank" rel="noopener noreferrer">GET YOUR FROGINAL ↗</a>
+        </div>
+        <p class="hero-holder-note">Already holding one? Post your NFT and tag the pack. #FROGINALS</p>
       </div>
     </section>
 
