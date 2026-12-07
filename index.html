@@ -140,6 +140,27 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
   .brand{width:78px;min-width:65px}
   .brand img{width:175%;max-height:none;top:2px}
 }
+
+/* First-slide NFT calls to action: bold, balanced and unmistakable */
+.hero-nft-actions{display:flex;align-items:stretch;gap:13px;margin-top:23px}
+.hero-nft-actions .button,.hero-nft-actions .button.secondary{
+  min-height:62px;min-width:220px;padding:16px 22px;border:2px solid #171717;
+  border-radius:10px;font:800 10px/1.5 var(--body);letter-spacing:.45px;
+  box-shadow:5px 5px 0 #171717;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.hero-nft-actions .button:not(.secondary){background:#ff7900;color:#171717}
+.hero-nft-actions .button:not(.secondary):hover{background:#ff982e;transform:translate(2px,2px);box-shadow:3px 3px 0 #171717}
+.hero-nft-actions .button.secondary{background:#ffd447;color:#171717}
+.hero-nft-actions .button.secondary:hover{background:#ffe27a;transform:translate(2px,2px);box-shadow:3px 3px 0 #171717}
+@media(max-width:700px){
+ .hero-nft-actions{gap:10px;flex-wrap:wrap}
+ .hero-nft-actions .button,.hero-nft-actions .button.secondary{min-width:0;min-height:54px;flex:1 1 190px;padding:13px 14px;font-size:9px}
+}
+@media(max-width:460px){
+ .hero-nft-actions{display:grid;grid-template-columns:1fr}
+ .hero-nft-actions .button,.hero-nft-actions .button.secondary{width:100%}
+}
+
 </style>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5J8L8FK3');</script>
@@ -168,7 +189,7 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
 <article class="hero-slide-copy is-active" data-slide="0">
 <p class="hero-kicker">A NEW KIND OF DIGITAL PACK</p><h1>MORE THAN<br><span>A PICTURE.</span></h1>
 <p class="hero-copy">Meet the FROGINAL DOGS — a playful universe where digital identity, creativity, community, and real-world connections come together.</p>
-<div class="hero-actions"><a class="button" href="start-here.html">FIND YOUR WAY IN ↗</a><a class="button secondary" href="nft-gallery.html">MEET THE DOGS</a></div>
+<div class="hero-actions hero-nft-actions"><a class="button" href="https://gravemint.io/mint/3678jb" target="_blank" rel="noopener noreferrer">MINT YOUR FROGINAL ↗</a><a class="button secondary" href="nft-gallery.html">LEARN ABOUT THE NFTS ↗</a></div>
 </article>
 <article class="hero-slide-copy" data-slide="1" aria-hidden="true">
 <p class="hero-kicker">A LITTLE SWAMP MAGIC · COMMUNITY GIVEAWAY</p><h1>GET A FREE<br><span>NFT!</span></h1>
