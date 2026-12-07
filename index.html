@@ -245,34 +245,112 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
 <section class="wrap social-hub" id="social-hub">
   <p class="eyebrow">FOLLOW THE FROGINALS JOURNEY</p>
   <h2 class="section-title">THE SWAMP DOESN'T STOP HERE.</h2>
-  <p class="section-copy">Watch the videos, catch the latest posts, and stay connected with the pack.</p>
-  <div class="social-hub-grid">
-    <article class="social-video-card">
-      <div class="social-card-heading"><span class="social-platform">FROGINALS ON YOUTUBE</span><span class="social-live-dot"></span></div>
-      <div class="social-video-frame">
-        <iframe id="froginals-youtube-player" src="https://www.youtube-nocookie.com/embed/R5Hh7_sjYh0?rel=0" title="FROGINALS — Beyond NFTs: Taking FROGINAL DOGS to America" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p class="section-copy">Press play, explore the stories, and catch the latest moments from the pack.</p>
+
+  <article class="social-video-card netflix-video-section">
+    <div class="social-card-heading">
+      <div><span class="social-platform">FROGINALS ORIGINALS</span><p class="video-rail-subtitle">VIDEOS FROM THE SWAMP</p></div>
+      <div class="video-rail-controls">
+        <button class="video-rail-arrow" type="button" data-scroll="left" aria-label="Scroll videos left">‹</button>
+        <button class="video-rail-arrow" type="button" data-scroll="right" aria-label="Scroll videos right">›</button>
       </div>
-      <div class="social-card-copy">
-        <h3 id="froginals-video-title">BEYOND NFTs: TAKING FROGINAL DOGS TO AMERICA</h3>
-        <p id="froginals-video-description">Stories, people, and the bigger vision behind the FROGINALS universe.</p>
-        <a id="froginals-video-link" href="https://www.youtube.com/watch?v=R5Hh7_sjYh0" target="_blank" rel="noopener noreferrer">WATCH ON YOUTUBE ↗</a>
-      </div>
-      <div class="video-carousel" aria-label="Choose a FROGINALS video">
-        <button class="video-thumb is-active" type="button" data-video-id="R5Hh7_sjYh0" data-title="BEYOND NFTs: TAKING FROGINAL DOGS TO AMERICA" data-description="Stories, people, and the bigger vision behind the FROGINALS universe." aria-pressed="true">
-          <img src="https://img.youtube.com/vi/R5Hh7_sjYh0/hqdefault.jpg" alt="Beyond NFTs: Taking FROGINAL DOGS to America video thumbnail" loading="lazy">
-          <span class="video-thumb-play" aria-hidden="true">▶</span><span class="video-thumb-label">BEYOND NFTs</span>
-        </button>
-        <button class="video-thumb" type="button" data-video-id="GkZA6U566ZY" data-title="DOGINALS EXPLAINED — A BEGINNER'S GUIDE" data-description="A friendly introduction to Doginals and the world of on-chain digital inscriptions." aria-pressed="false">
-          <img src="https://img.youtube.com/vi/GkZA6U566ZY/hqdefault.jpg" alt="DOGINALS EXPLAINED beginner guide video thumbnail" loading="lazy">
-          <span class="video-thumb-play" aria-hidden="true">▶</span><span class="video-thumb-label">DOGINALS EXPLAINED</span>
-        </button>
-      </div>
-    </article>
-    <article class="social-instagram-card">
-      <div class="social-card-heading"><span class="social-platform">FROGINALS ON INSTAGRAM</span><span class="social-instagram-mark" aria-hidden="true">◎</span></div>
-      <div class="instagram-widget-wrap">
-        <div class="snapwidget-embed" data-widget-id="21ad1e79-05b1-4f42-b44e-30b9e6bd4738" style="aspect-ratio:750/500; padding-bottom:22px"></div>
-        <script src="https://snapwidget.com/js/snapwidget-embed.js"></script>
+    </div>
+    <div class="social-video-frame">
+      <iframe id="froginals-youtube-player" src="https://www.youtube-nocookie.com/embed/R5Hh7_sjYh0?rel=0" title="FROGINALS — Beyond NFTs: Taking FROGINAL DOGS to America" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-feature-meta">
+      <div><span class="video-now-playing">NOW PLAYING</span><h3 id="froginals-video-title">BEYOND NFTs: TAKING FROGINAL DOGS TO AMERICA</h3><p id="froginals-video-description">Stories, people, and the bigger vision behind the FROGINALS universe.</p></div>
+      <a id="froginals-video-link" href="https://www.youtube.com/watch?v=R5Hh7_sjYh0" target="_blank" rel="noopener noreferrer">OPEN ON YOUTUBE ↗</a>
+    </div>
+    <div class="video-rail" id="froginals-video-rail" aria-label="Browse FROGINALS videos">
+      <button class="video-banner is-active" type="button" data-video-id="R5Hh7_sjYh0" data-title="BEYOND NFTs: TAKING FROGINAL DOGS TO AMERICA" data-description="Stories, people, and the bigger vision behind the FROGINALS universe." aria-pressed="true">
+        <img src="https://img.youtube.com/vi/R5Hh7_sjYh0/hqdefault.jpg" alt="Beyond NFTs: Taking FROGINAL DOGS to America" loading="lazy"><span class="video-banner-shade"></span><span class="video-banner-play">▶</span><span class="video-banner-info"><small>FROGINALS STORIES</small><strong>BEYOND NFTs</strong></span>
+      </button>
+      <button class="video-banner" type="button" data-video-id="GkZA6U566ZY" data-title="DOGINALS EXPLAINED — A BEGINNER'S GUIDE" data-description="A friendly introduction to Doginals and the world of on-chain digital inscriptions." aria-pressed="false">
+        <img src="https://img.youtube.com/vi/GkZA6U566ZY/hqdefault.jpg" alt="DOGINALS EXPLAINED beginner guide" loading="lazy"><span class="video-banner-shade"></span><span class="video-banner-play">▶</span><span class="video-banner-info"><small>SWAMP SCHOOL · EPISODE 001</small><strong>DOGINALS EXPLAINED</strong></span>
+      </button>
+    </div>
+  </article>
+
+  <article class="social-instagram-card instagram-wide-card">
+    <div class="social-card-heading"><span class="social-platform">FROGINALS ON INSTAGRAM</span><span class="social-instagram-mark" aria-hidden="true">◎</span></div>
+    <div class="instagram-widget-wrap">
+      <div class="snapwidget-embed" data-widget-id="21ad1e79-05b1-4f42-b44e-30b9e6bd4738" style="aspect-ratio:750/500; padding-bottom:22px"></div>
+      <script src="https://snapwidget.com/js/snapwidget-embed.js"></script>
+    </div>
+    <div class="social-card-copy">
+      <h3>THE PACK, IN REAL TIME.</h3>
+      <p>Fresh FROGINALS posts, art, and community moments from our Instagram page.</p>
+      <a href="https://www.instagram.com/froginal_dogs/" target="_blank" rel="noopener noreferrer">FOLLOW @FROGINAL_DOGS ↗</a>
+    </div>
+  </article>
+</section>
+<style>
+.social-hub{padding-top:clamp(58px,8vw,104px);padding-bottom:clamp(64px,8vw,110px)}
+.social-video-card,.social-instagram-card{min-width:0;overflow:hidden;border:1px solid rgba(23,23,23,.13);border-radius:20px;background:#fff;box-shadow:0 14px 38px rgba(23,23,23,.07)}
+.netflix-video-section{margin-top:32px}
+.social-card-heading{min-height:66px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(23,23,23,.09)}
+.social-platform{font-family:'Press Start 2P',monospace;font-size:10px;letter-spacing:.04em}
+.video-rail-subtitle{margin:7px 0 0;color:#777;font-size:10px;font-weight:700;letter-spacing:.12em}
+.video-rail-controls{display:flex;gap:8px}
+.video-rail-arrow{width:34px;height:34px;border:1px solid rgba(23,23,23,.18);border-radius:50%;background:#fff;color:#171717;font-size:24px;line-height:1;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.video-rail-arrow:hover{background:#ff7900;border-color:#ff7900}
+.social-video-frame{position:relative;aspect-ratio:16/6.4;background:#171717}
+.social-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-feature-meta{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 24px 12px}
+.video-feature-meta h3{margin:8px 0 6px;font-family:'Press Start 2P',monospace;font-size:clamp(10px,1.1vw,13px);line-height:1.8}
+.video-feature-meta p{margin:0;color:#666;font-size:13px;line-height:1.5}
+.video-now-playing{color:#ff7900;font-size:9px;font-weight:900;letter-spacing:.16em}
+.video-feature-meta>a,.social-card-copy a{flex-shrink:0;display:inline-block;color:#171717;font-weight:800;font-size:11px;letter-spacing:.04em;text-decoration:none;border-bottom:2px solid #ff7900;padding-bottom:5px}
+.video-feature-meta>a:hover,.social-card-copy a:hover{color:#ff7900}
+.video-rail{display:flex;gap:13px;overflow-x:auto;scroll-behavior:smooth;scroll-snap-type:x mandatory;padding:12px 20px 22px;scrollbar-width:thin;scrollbar-color:#ff7900 #eee}
+.video-banner{position:relative;flex:0 0 clamp(190px,25%,270px);aspect-ratio:16/8.7;overflow:hidden;padding:0;border:2px solid transparent;border-radius:11px;background:#171717;cursor:pointer;text-align:left;scroll-snap-align:start;isolation:isolate;transition:transform .2s,border-color .2s}
+.video-banner:hover{transform:translateY(-3px)}
+.video-banner.is-active{border-color:#ff7900;box-shadow:0 0 0 2px rgba(255,121,0,.18)}
+.video-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.video-banner:hover img{transform:scale(1.06)}
+.video-banner-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.05) 95%),linear-gradient(0deg,rgba(0,0,0,.65),transparent 70%)}
+.video-banner-play{position:absolute;top:10px;right:11px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#ff7900;color:#171717;font-size:11px}
+.video-banner-info{position:absolute;left:13px;right:10px;bottom:12px;color:#fff;display:flex;flex-direction:column;gap:7px}
+.video-banner-info small{font-size:8px;font-weight:900;letter-spacing:.13em;color:#ffd447}
+.video-banner-info strong{font-family:'Press Start 2P',monospace;font-size:clamp(9px,.9vw,11px);line-height:1.6}
+.instagram-wide-card{margin-top:28px}
+.instagram-widget-wrap{padding:12px 12px 0;background:#fff;min-height:240px}
+.instagram-widget-wrap .snapwidget-embed{width:100%;max-width:100%;margin:0 auto}
+.social-card-copy{padding:20px 24px 24px}
+.social-card-copy h3{margin:0 0 9px;font-family:'Press Start 2P',monospace;font-size:clamp(11px,1.2vw,14px);line-height:1.8}
+.social-card-copy p{margin:0 0 16px;color:#5c5c5c;line-height:1.65}
+.social-instagram-mark{font-size:27px;line-height:1}
+@media(max-width:760px){.social-video-frame{aspect-ratio:16/9}.video-feature-meta{align-items:flex-start;flex-direction:column;padding:16px 18px 10px}.video-rail{padding:10px 14px 18px}.video-banner{flex-basis:72%;max-width:250px}.social-card-heading{min-height:58px}.instagram-widget-wrap{padding:8px 8px 0}.social-card-copy{padding:18px}}
+</style>
+<script>
+(function(){
+  var player=document.getElementById('froginals-youtube-player');
+  var title=document.getElementById('froginals-video-title');
+  var description=document.getElementById('froginals-video-description');
+  var link=document.getElementById('froginals-video-link');
+  var rail=document.getElementById('froginals-video-rail');
+  if(!player||!rail)return;
+  rail.querySelectorAll('.video-banner').forEach(function(card){
+    card.addEventListener('click',function(){
+      var id=card.getAttribute('data-video-id');
+      player.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+      player.title=card.getAttribute('data-title');
+      title.textContent=card.getAttribute('data-title');
+      description.textContent=card.getAttribute('data-description');
+      link.href='https://www.youtube.com/watch?v='+id;
+      rail.querySelectorAll('.video-banner').forEach(function(item){item.classList.remove('is-active');item.setAttribute('aria-pressed','false');});
+      card.classList.add('is-active');
+      card.setAttribute('aria-pressed','true');
+    });
+  });
+  document.querySelectorAll('.video-rail-arrow').forEach(function(button){
+    button.addEventListener('click',function(){
+      rail.scrollBy({left:button.getAttribute('data-scroll')==='right'?320:-320,behavior:'smooth'});
+    });
+  });
+})();
+</script>
       </div>
       <div class="social-card-copy">
         <h3>THE PACK, IN REAL TIME.</h3>
