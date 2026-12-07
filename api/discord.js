@@ -116,10 +116,10 @@ function decodeXml(value) {
   return String(value || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 }
 function collectPlaylistRss(xml, videos, seen) {
-  const entries = xml.match(/<entry>[\\s\\S]*?<\\/entry>/g) || [];
+  const entries = xml.match(/<entry>[\s\S]*?<\/entry>/g) || [];
   for (const entry of entries) {
-    const idMatch = entry.match(/<yt:videoId>([^<]+)<\\/yt:videoId>/);
-    const titleMatch = entry.match(/<title>([\\s\\S]*?)<\\/title>/);
+    const idMatch = entry.match(/<yt:videoId>([^<]+)<\/yt:videoId>/);
+    const titleMatch = entry.match(/<title>([\s\S]*?)<\/title>/);
     if (!idMatch) continue;
     const id = idMatch[1].trim();
     if (seen.has(id)) continue;
