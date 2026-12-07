@@ -161,6 +161,21 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
  .hero-nft-actions .button,.hero-nft-actions .button.secondary{width:100%}
 }
 
+
+.discord-community-section{padding:clamp(48px,7vw,88px) 5%;background:linear-gradient(135deg,#171717 0%,#25223a 58%,#171717 100%);color:#fff1d6;border-top:4px solid #171717;border-bottom:4px solid #171717}
+.discord-community-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr .9fr;gap:clamp(24px,5vw,58px);align-items:center}
+.discord-community-copy .eyebrow{color:#aeb7ff}
+.discord-community-copy .section-title{color:#fff;font-size:clamp(22px,3.2vw,38px);line-height:1.35;text-shadow:3px 3px #5865f2}
+.discord-community-copy>p:not(.eyebrow):not(.discord-community-note){max-width:620px;color:#e7e5f4;font-size:clamp(15px,1.5vw,18px);font-weight:600;line-height:1.7}
+.discord-community-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.discord-join-button{background:#5865f2;color:#fff;border-color:#101020;box-shadow:5px 5px #101020}
+.discord-join-button:hover{background:#4752c4}
+.discord-community-note{margin:18px 0 0;color:#b9b6cb;font-size:13px;font-weight:600;line-height:1.6}
+.discord-community-art{position:relative;display:block;overflow:hidden;border:3px solid #5865f2;border-radius:12px;background:#101020;box-shadow:8px 8px 0 rgba(88,101,242,.35);text-decoration:none}
+.discord-community-art img{display:block;width:100%;height:auto;min-height:220px;object-fit:cover;transition:transform .35s ease}
+.discord-community-art:hover img{transform:scale(1.035)}
+.discord-art-overlay{position:absolute;inset:auto 0 0;padding:17px 14px;background:linear-gradient(transparent,rgba(10,10,20,.94));color:#fff;font:8px/1.8 var(--pixel);text-align:center}
+@media(max-width:760px){.discord-community-inner{grid-template-columns:1fr}.discord-community-art{max-width:620px;width:100%;margin:0 auto}.discord-community-actions .button{font-size:7px}}
 </style>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5J8L8FK3');</script>
@@ -205,9 +220,23 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
 <button class="hero-arrow" type="button" id="heroNext" aria-label="Next slide">›</button>
 </div></section>
 <div class="ticker" aria-label="FROGINALS values"><span>CREATE · CONNECT · COLLECT · PLAY · LEARN · BUILD · SHOW UP · MAKE IT REAL · CREATE · CONNECT · COLLECT · PLAY · LEARN · BUILD · SHOW UP · MAKE IT REAL · </span></div>
-<section class="wrap" id="vision">
-<div class="story-grid"><div class="story-panel"><p class="eyebrow">THE BIGGER PICTURE</p><h2 class="section-title">A PACK WITH A PURPOSE.</h2><p>FROGINALS started with characters and a community spirit. The vision reaches further: build a recognizable world people can take part in — through art, stories, digital identity, experiences, and ideas brought to life together.</p><p>Not just something to look at. Something to explore, contribute to, and grow with.</p><a class="button" href="froginal-theses.html">EXPLORE THE VISION</a></div><img class="story-art" src="images/BANNER FROGINALS ARMY.png" alt="FROGINALS Army community banner"></div>
-<div class="pillars"><article class="pillar"><span class="num">01 / IDENTITY</span><h3>THE CHARACTERS</h3><p>Distinct FROGINAL DOGS, collectible artwork, and a growing visual universe.</p></article><article class="pillar"><span class="num">02 / PEOPLE</span><h3>THE COMMUNITY</h3><p>A place to meet, share ideas, make friends, and create things together.</p></article><article class="pillar"><span class="num">03 / EXPERIENCE</span><h3>BEYOND THE SCREEN</h3><p>Stories, games, events, merch, and real-world connections that give the universe room to grow.</p></article></div>
+<section class="discord-community-section" id="discord-community">
+<div class="discord-community-inner">
+<div class="discord-community-copy">
+<p class="eyebrow">THE FROGINALS COMMUNITY</p>
+<h2 class="section-title">YOUR PEOPLE ARE IN THE SWAMP.</h2>
+<p>Meet the pack, jump into conversations, share your FROGINAL, ask questions, and follow what we're building together. Whether you're a holder or just discovering FROGINALS, there's a place for you.</p>
+<div class="discord-community-actions">
+<a class="button discord-join-button" href="https://discord.gg/VZT9yENT2" target="_blank" rel="noopener noreferrer">JOIN THE FROGINALS DISCORD ↗</a>
+<a class="button secondary" href="community.html">EXPLORE THE COMMUNITY</a>
+</div>
+<p class="discord-community-note">New here? Say hello, meet the crew, and find your corner of the swamp.</p>
+</div>
+<a class="discord-community-art" href="https://discord.gg/VZT9yENT2" target="_blank" rel="noopener noreferrer" aria-label="Join the FROGINALS Discord community">
+<img src="images/JOIN-DISCORD-BANNER.png" alt="Join the FROGINALS Discord community">
+<span class="discord-art-overlay">COME HANG WITH THE PACK ↗</span>
+</a>
+</div>
 </section>
 <section class="dogs-section" id="the-dogs"><div class="wrap"><div class="section-head"><div><p class="eyebrow">THE ORIGINAL PACK</p><h2 class="section-title">MEET THE FROGINAL DOGS.</h2><p class="section-copy">Every character has its own look. Browse the gallery, find the one that speaks to you, and explore the collection at your own pace.</p></div><a class="text-link" href="nft-gallery.html">OPEN FULL GALLERY ↗</a></div>
 <div class="dog-grid"><a class="dog-card" href="nft-gallery.html"><img src="images/NFTs/0.png" alt="FROGINAL DOG artwork 0"><span>THE PACK · 001</span></a><a class="dog-card" href="nft-gallery.html"><img src="images/NFTs/1.png" alt="FROGINAL DOG artwork 1"><span>THE PACK · 002</span></a><a class="dog-card" href="nft-gallery.html"><img src="images/NFTs/2.png" alt="FROGINAL DOG artwork 2"><span>THE PACK · 003</span></a><a class="dog-card" href="nft-gallery.html"><img src="images/NFTs/3.png" alt="FROGINAL DOG artwork 3"><span>THE PACK · 004</span></a></div><div style="text-align:center"><a class="button secondary" href="mint.html">EXPLORE THE MINT PAGE ↗</a></div>
