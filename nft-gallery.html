@@ -63,6 +63,17 @@
     .nft-id{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 2px 2px;color:#fff1d6;font:7px/1.7 "Press Start 2P",monospace}
     .nft-id span:last-child{color:#ffaa4d}
     @keyframes nftGlitch{0%{transform:translate(0,0) rotate(0) scale(1)}20%{transform:translate(-2px,1px) rotate(-.5deg) scale(1.015);clip-path:inset(0 0 5% 0)}40%{transform:translate(2px,-1px) rotate(.5deg) scale(1.02);clip-path:inset(7% 0 0 0)}60%{transform:translate(-1px,2px) rotate(-.4deg) scale(1.01);clip-path:inset(0 0 2% 0)}80%{transform:translate(1px,-1px) rotate(.4deg) scale(1.02)}100%{transform:translate(0,0) rotate(0) scale(1)}}
+    .swamp-gate{max-width:1120px;margin:0 auto 34px;padding:clamp(25px,4vw,42px) clamp(16px,4vw,42px);border:4px solid #171717;border-radius:12px;background:linear-gradient(135deg,#ffd447 0%,#ff9b27 55%,#ff7900 100%);color:#171717;box-shadow:7px 7px 0 rgba(23,23,23,.3);text-align:center}
+    .swamp-gate-kicker{margin:0 0 12px;font:8px/1.8 "Press Start 2P",monospace}
+    .swamp-gate h2{margin:0 0 12px;font:clamp(17px,3vw,29px)/1.5 "Press Start 2P",monospace}
+    .swamp-gate-copy{max-width:760px;margin:0 auto 18px;font-size:clamp(14px,1.8vw,17px);font-weight:700;line-height:1.7}
+    .swamp-gate-rule{display:inline-block;margin:0 auto 20px;padding:12px 16px;border:2px solid #171717;border-radius:6px;background:#171717;color:#ffd447;font:8px/1.9 "Press Start 2P",monospace}
+    .swamp-gate-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+    .swamp-gate-actions a{display:inline-block;padding:13px 17px;border:3px solid #171717;border-radius:5px;background:#53ff89;color:#171717;box-shadow:4px 4px #171717;text-decoration:none;font:8px/1.8 "Press Start 2P",monospace;transition:transform .2s,box-shadow .2s}
+    .swamp-gate-actions a.secondary{background:#fff1d6}
+    .swamp-gate-actions a:hover{transform:translate(2px,2px);box-shadow:2px 2px #171717}
+    .swamp-gate-note{margin:16px 0 0;font-size:11px;font-weight:700;line-height:1.6}
+    @media(max-width:620px){.swamp-gate{margin:0 12px 28px;padding:24px 15px}.swamp-gate-rule{font-size:7px}.swamp-gate-actions a{font-size:7px}}
     .mint-cta{padding:0 18px 65px;text-align:center}
     .mint-cta a{display:inline-block;max-width:100%;padding:17px 20px;border:3px solid #171717;background:#53ff89;color:#171717;box-shadow:6px 6px #171717;text-decoration:none;font:10px/1.9 "Press Start 2P",monospace;transition:transform .2s,box-shadow .2s}
     .mint-cta a:hover{transform:translate(3px,3px);box-shadow:3px 3px #171717;background:#c3ff53}
@@ -127,7 +138,7 @@
     </section>
 
     <section class="gallery-wrap" aria-label="FROGINAL DOGS NFT collection gallery">
-      <div class="gallery-topline"><span>FROGINAL DOGS</span><strong>25 NFTS ON DISPLAY</strong></div>
+      <div class="gallery-topline"><span>FROGINAL DOGS</span><strong>24 NFTS ON DISPLAY</strong></div>
       <div class="nft-grid" id="nftGrid">
         <article class="nft-card"><img class="nft-art" src="images/NFTs/0.png" alt="FROGINAL DOG NFT number 0" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#000</span></div></article>
         <article class="nft-card"><img class="nft-art" src="images/NFTs/1.png" alt="FROGINAL DOG NFT number 1" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#001</span></div></article>
@@ -153,8 +164,19 @@
         <article class="nft-card"><img class="nft-art" src="images/NFTs/502.png" alt="FROGINAL DOG NFT number 502" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#502</span></div></article>
         <article class="nft-card"><img class="nft-art" src="images/NFTs/6228.png" alt="FROGINAL DOG NFT number 6228" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#6228</span></div></article>
         <article class="nft-card"><img class="nft-art" src="images/NFTs/6233.png" alt="FROGINAL DOG NFT number 6233" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#6233</span></div></article>
-        <article class="nft-card"><img class="nft-art" src="images/NFTs/6237.png" alt="FROGINAL DOG NFT number 6237" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#6237</span></div></article>
       </div>
+    </section>
+
+    <section class="swamp-gate" id="enter-the-swamp" aria-labelledby="swamp-gate-title">
+      <p class="swamp-gate-kicker">NOT JUST A COLLECTION · IT'S YOUR PASS</p>
+      <h2 id="swamp-gate-title">READY TO ENTER THE SWAMP?</h2>
+      <p class="swamp-gate-copy">The Swamp is the FROGINALS DOGS holder space. To enter, you must own at least one FROGINAL DOGS NFT in your Solana wallet. Your NFT is your pass — no NFT, no holder access.</p>
+      <div class="swamp-gate-rule">1 FROGINAL DOG NFT = SWAMP ACCESS</div>
+      <div class="swamp-gate-actions">
+        <a href="https://discord.gg/VZT9yENT2" target="_blank" rel="noopener noreferrer">I'M A HOLDER — ENTER THE SWAMP ↗</a>
+        <a class="secondary" href="https://gravemint.io/mint/3678jb" target="_blank" rel="noopener noreferrer">I NEED MY NFT — MINT HERE ↗</a>
+      </div>
+      <p class="swamp-gate-note">Already own one? Join the Discord and follow the holder-verification instructions to get access. Still need an NFT? Mint one first, then come back and claim your place in the pack.</p>
     </section>
 
     <section class="mint-cta"><a href="https://gravemint.io/mint/3678jb" target="_blank" rel="noopener noreferrer">MINT YOUR FROGINAL ↗</a></section>
