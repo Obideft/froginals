@@ -247,30 +247,29 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
   <h2 class="section-title">THE SWAMP DOESN'T STOP HERE.</h2>
   <p class="section-copy">Press play, explore the stories, and catch the latest moments from the pack.</p>
 
-  <article class="social-video-card netflix-video-section">
-    <div class="social-card-heading">
-      <div><span class="social-platform">FROGINALS ORIGINALS</span><p class="video-rail-subtitle">VIDEOS FROM THE SWAMP</p></div>
-      <div class="video-rail-controls">
-        <button class="video-rail-arrow" type="button" data-scroll="left" aria-label="Scroll videos left">‹</button>
-        <button class="video-rail-arrow" type="button" data-scroll="right" aria-label="Scroll videos right">›</button>
+  <div class="froginals-playlist-library" aria-label="FROGINALS YouTube playlists">
+    <article class="playlist-feature-card">
+      <div class="playlist-feature-heading">
+        <div><span class="social-platform">SWAMP SCHOOL</span><h3>LEARN THE LORE. KNOW THE SWAMP.</h3><p>Episodes, explainers, and everything you need to understand the FROGINALS universe.</p></div>
+        <a href="https://www.youtube.com/playlist?list=PLZ5wEP2iGJ4I" target="_blank" rel="noopener noreferrer">VIEW PLAYLIST ↗</a>
       </div>
-    </div>
-    <div class="social-video-frame">
-      <iframe id="froginals-youtube-player" src="https://www.youtube-nocookie.com/embed/R5Hh7_sjYh0?rel=0" title="FROGINALS — Beyond NFTs: Taking FROGINAL DOGS to America" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-    </div>
-    <div class="video-feature-meta">
-      <div><span class="video-now-playing">NOW PLAYING</span><h3 id="froginals-video-title">BEYOND NFTs: TAKING FROGINAL DOGS TO AMERICA</h3><p id="froginals-video-description">Stories, people, and the bigger vision behind the FROGINALS universe.</p></div>
-      <a id="froginals-video-link" href="https://www.youtube.com/watch?v=R5Hh7_sjYh0" target="_blank" rel="noopener noreferrer">OPEN ON YOUTUBE ↗</a>
-    </div>
-    <div class="video-rail" id="froginals-video-rail" aria-label="Browse FROGINALS videos">
-      <button class="video-banner is-active" type="button" data-video-id="R5Hh7_sjYh0" data-title="BEYOND NFTs: TAKING FROGINAL DOGS TO AMERICA" data-description="Stories, people, and the bigger vision behind the FROGINALS universe." aria-pressed="true">
-        <img src="https://img.youtube.com/vi/R5Hh7_sjYh0/hqdefault.jpg" alt="Beyond NFTs: Taking FROGINAL DOGS to America" loading="lazy"><span class="video-banner-shade"></span><span class="video-banner-play">▶</span><span class="video-banner-info"><small>FROGINALS STORIES</small><strong>BEYOND NFTs</strong></span>
-      </button>
-      <button class="video-banner" type="button" data-video-id="GkZA6U566ZY" data-title="DOGINALS EXPLAINED — A BEGINNER'S GUIDE" data-description="A friendly introduction to Doginals and the world of on-chain digital inscriptions." aria-pressed="false">
-        <img src="https://img.youtube.com/vi/GkZA6U566ZY/hqdefault.jpg" alt="DOGINALS EXPLAINED beginner guide" loading="lazy"><span class="video-banner-shade"></span><span class="video-banner-play">▶</span><span class="video-banner-info"><small>SWAMP SCHOOL · EPISODE 001</small><strong>DOGINALS EXPLAINED</strong></span>
-      </button>
-    </div>
-  </article>
+      <div class="playlist-player-frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLZ5wEP2iGJ4I&rel=0" title="FROGINALS Swamp School YouTube playlist" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <p class="playlist-player-hint">Browse the playlist and choose any episode directly in the YouTube player.</p>
+    </article>
+
+    <article class="playlist-feature-card music-playlist-card">
+      <div class="playlist-feature-heading">
+        <div><span class="social-platform">FROGINALS MUSIC</span><h3>TURN UP THE SWAMP.</h3><p>Original FROGINALS tracks, community anthems, and music from the pack.</p></div>
+        <a href="https://www.youtube.com/playlist?list=PLMfx2xirAzF8" target="_blank" rel="noopener noreferrer">VIEW PLAYLIST ↗</a>
+      </div>
+      <div class="playlist-player-frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLMfx2xirAzF8&rel=0" title="FROGINALS music YouTube playlist" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <p class="playlist-player-hint">Pick a track from the playlist and let the swamp soundtrack roll.</p>
+    </article>
+  </div>
 
   <article class="social-instagram-card instagram-wide-card">
     <div class="social-card-heading"><span class="social-platform">FROGINALS ON INSTAGRAM</span><span class="social-instagram-mark" aria-hidden="true">◎</span></div>
@@ -286,7 +285,20 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
   </article>
 </section>
 <style>
-.social-hub{padding-top:clamp(58px,8vw,104px);padding-bottom:clamp(64px,8vw,110px)}
+.social-hub{padding-top:clamp(58px,8vw,104px);padding-bottom:clamp(64px,8vw,110px)}\n
+.froginals-playlist-library{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:32px;align-items:start}
+.playlist-feature-card{min-width:0;overflow:hidden;border:1px solid rgba(23,23,23,.13);border-radius:18px;background:#fff;box-shadow:0 14px 38px rgba(23,23,23,.07)}
+.playlist-feature-heading{min-height:142px;padding:22px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:14px}
+.playlist-feature-heading h3{margin:12px 0 7px;font-family:'Press Start 2P',monospace;font-size:clamp(10px,1.1vw,13px);line-height:1.8}
+.playlist-feature-heading p{margin:0;color:#666;font-size:13px;line-height:1.55}
+.playlist-feature-heading>a{display:inline-block;color:#171717;font-weight:800;font-size:10px;letter-spacing:.05em;text-decoration:none;border-bottom:2px solid #ff7900;padding-bottom:5px}
+.playlist-feature-heading>a:hover{color:#ff7900}
+.playlist-player-frame{position:relative;aspect-ratio:16/9;background:#171717}
+.playlist-player-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.playlist-player-hint{margin:0;padding:12px 18px 15px;color:#777;font-size:11px;line-height:1.5}
+.music-playlist-card .social-platform{color:#a24cce}
+@media(max-width:760px){.froginals-playlist-library{grid-template-columns:1fr;gap:18px}.playlist-feature-heading{min-height:0;padding:19px}}
+
 .social-video-card,.social-instagram-card{min-width:0;overflow:hidden;border:1px solid rgba(23,23,23,.13);border-radius:20px;background:#fff;box-shadow:0 14px 38px rgba(23,23,23,.07)}
 .netflix-video-section{margin-top:32px}
 .social-card-heading{min-height:66px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(23,23,23,.09)}
