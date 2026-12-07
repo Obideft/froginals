@@ -32,6 +32,55 @@ footer{background:var(--ink);color:#eee;padding:30px 5%;display:flex;justify-con
 @media(max-width:700px){header{position:relative;flex-wrap:wrap}.brand{margin:auto}.menu-toggle{display:block;margin-left:auto}.nav{display:none;width:100%;justify-content:center;padding-top:10px}.nav.open{display:flex}.nav a{font-size:7px;padding:9px}.story-grid{grid-template-columns:1fr}.pillars{grid-template-columns:1fr}.destination-grid{grid-template-columns:1fr 1fr}.dog-grid{grid-template-columns:repeat(2,1fr)}.wrap{padding-top:60px;padding-bottom:60px}}
 @media(max-width:460px){.topline{font-size:7px}.hero h1{letter-spacing:-2px}.hero-actions .button{width:100%}.journey-grid,.destination-grid{grid-template-columns:1fr}.dog-grid{gap:10px}.dog-card{padding:6px}.footer{display:block}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-visual img,.ticker span{animation:none}.dog-card,.destination,.button{transition:none}}
+
+/* Homepage hero: fixed slide geometry, clean white typography, glass buttons */
+.hero{height:440px;min-height:440px;padding:28px 5% 62px;text-align:left}
+.hero-inner{width:100%;height:340px;min-height:340px;grid-template-columns:minmax(0,1fr) .72fr;gap:24px;align-items:center;text-align:left}
+.hero-content{width:100%;min-width:0}
+.hero-slide-copy{width:100%;max-width:720px}
+.hero-slide-copy h1,.hero h1{color:#fff;text-shadow:none;letter-spacing:0}
+.hero-slide-copy h1 span,.hero h1 span{color:#fff}
+.hero-slide-copy .hero-kicker,.hero-slide-copy .hero-copy{color:#fff}
+.hero-slide-copy .hero-kicker{font-size:8px;letter-spacing:.5px;margin-bottom:14px}
+.hero-slide-copy .hero-copy{max-width:610px;font-size:clamp(14px,1.35vw,17px);font-weight:500;line-height:1.5}
+.hero-slide-copy.is-active{animation:heroCopyIn .35s ease both}
+.hero-actions .button,.hero-actions .button.secondary{min-height:44px;padding:10px 15px;border:1.5px solid rgba(255,255,255,.95);border-radius:8px;background:rgba(255,255,255,.13);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 5px 18px rgba(0,0,0,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:700 9px/1.5 var(--body);letter-spacing:.35px;transition:background .2s,transform .2s,box-shadow .2s}
+.hero-actions .button:hover,.hero-actions .button.secondary:hover{background:rgba(255,255,255,.25);transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 22px rgba(0,0,0,.18)}
+.hero-visual{width:60%;max-width:205px;height:220px;display:flex;align-items:center;justify-content:center}
+.hero-visual img{width:100%;height:205px;object-fit:contain}
+.hero-stamp{display:none}
+.hero.is-giveaway .hero-visual{visibility:hidden;display:flex}
+.hero-controls{position:absolute;left:50%;bottom:15px;transform:translateX(-50%);margin:0}
+.hero-arrow{border:1.5px solid rgba(255,255,255,.9);border-radius:7px;background:rgba(255,255,255,.13);color:#fff;box-shadow:none;backdrop-filter:blur(10px)}
+.hero-dot{border-color:#fff;background:rgba(255,255,255,.45)}
+.hero-dot[aria-current="true"]{background:#fff;border-color:#fff}
+.hero-bg{background-size:cover;background-position:center center}
+@media(max-width:900px){
+ .hero{height:440px;min-height:440px;padding:24px 5% 60px}
+ .hero-inner{height:340px;min-height:340px;grid-template-columns:minmax(0,1fr) .45fr;gap:10px;text-align:left}
+ .hero-copy{margin-left:0;margin-right:0}
+ .hero-actions{justify-content:flex-start}
+ .hero-visual{width:100%;max-width:155px}
+}
+@media(max-width:700px){
+ .hero{height:470px;min-height:470px;padding:24px 6% 62px}
+ .hero-inner{height:365px;min-height:365px;grid-template-columns:minmax(0,1fr);gap:0;text-align:left;align-items:start}
+ .hero-slide-copy{max-width:100%}
+ .hero-slide-copy h1,.hero h1{font-size:clamp(24px,7vw,34px);line-height:1.3}
+ .hero-slide-copy .hero-copy{font-size:14px;line-height:1.5;max-width:100%}
+ .hero-slide-copy .hero-kicker{font-size:7px}
+ .hero-actions{justify-content:flex-start;gap:8px}
+ .hero-actions .button,.hero-actions .button.secondary{font-size:8px;padding:9px 11px;min-height:42px}
+ .hero-visual{display:none}
+ .hero.is-giveaway .hero-visual{display:none}
+ .hero-controls{bottom:14px}
+}
+@media(max-width:380px){
+ .hero{height:490px;min-height:490px}
+ .hero-inner{height:385px;min-height:385px}
+ .hero-actions .button,.hero-actions .button.secondary{width:auto;flex:1}
+}
+
 </style>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5J8L8FK3');</script>
