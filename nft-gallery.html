@@ -19,39 +19,47 @@
     .header-links{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px}
     .header-links a{padding:10px 13px;border:3px solid #171717;background:#ffd447;color:#171717;box-shadow:3px 3px #171717;text-decoration:none;font:8px/1.6 "Press Start 2P",monospace;transition:transform .2s,box-shadow .2s}
     .header-links a:hover{transform:translate(2px,2px);box-shadow:1px 1px #171717;background:#53ff89}
-    .intro{padding:clamp(48px,8vw,88px) 18px 35px;text-align:center;background-image:radial-gradient(#ff9d2e 2px,transparent 2px);background-size:22px 22px}
-    .gallery-banner{width:100%;overflow:hidden;border-bottom:4px solid #171717;background:#171717;line-height:0}
-    .gallery-banner img{display:block;width:100%;height:auto;max-height:460px;object-fit:cover;object-position:center 48%}
-    @media(max-width:760px){.gallery-banner img{max-height:300px;object-fit:cover;object-position:center}}
-    @media(max-width:520px){.gallery-banner img{max-height:220px}}
+    .gallery-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(470px,55vw,680px);overflow:hidden;border-bottom:4px solid #171717;background:#171717}
+    .gallery-hero-image,.hero-shade{position:absolute;inset:0;width:100%;height:100%}
+    .gallery-hero-image{z-index:-2;object-fit:cover;object-position:center 42%}
+    .hero-shade{z-index:-1;background:linear-gradient(90deg,rgba(15,12,10,.91) 0%,rgba(15,12,10,.72) 42%,rgba(15,12,10,.15) 100%),linear-gradient(0deg,rgba(15,12,10,.6),transparent 48%)}
+    .hero-content{width:min(100%,1420px);margin:0 auto;padding:clamp(35px,6vw,76px) clamp(18px,6vw,82px);color:#fff;position:relative}
+    .eyebrow{font:9px/2 "Press Start 2P",monospace;color:#ffd447}
+    h1{margin:18px 0;font:clamp(26px,5.5vw,64px)/1.3 "Press Start 2P",monospace;letter-spacing:-2px;color:#fff;text-shadow:3px 3px #171717,6px 6px #ff7900}
+    .hero-content>p{max-width:600px;margin:0 0 22px;font-size:clamp(15px,1.8vw,19px);font-weight:700;line-height:1.7}
+    .hero-stats{display:flex;flex-wrap:wrap;gap:0;width:min(100%,690px);margin:24px 0 20px;border:1px solid rgba(255,212,71,.85);border-radius:9px;overflow:hidden;background:rgba(18,16,14,.78);backdrop-filter:blur(10px)}
+    .hero-stats>div{flex:1 1 150px;min-width:0;padding:13px 17px;border-right:1px solid rgba(255,212,71,.45)}
+    .hero-stats>div:last-child{border-right:0}
+    .hero-stats strong,.hero-stats span{display:block}
+    .hero-stats strong{color:#ffd447;font-size:clamp(18px,2.4vw,27px);font-weight:800;line-height:1.25;white-space:nowrap}
+    .hero-stats span{margin-top:7px;color:#fff1d6;font:7px/1.7 "Press Start 2P",monospace;letter-spacing:.2px}
+    .hero-mint-link{display:inline-block;padding:14px 18px;border:2px solid #171717;border-radius:5px;background:#ffd447;color:#171717;box-shadow:4px 4px #ff7900;text-decoration:none;font:9px/1.8 "Press Start 2P",monospace;transition:transform .2s,box-shadow .2s}
+    .hero-mint-link:hover{transform:translate(2px,2px);box-shadow:2px 2px #ff7900;background:#53ff89}
+    @media(max-width:620px){.gallery-hero{min-height:570px}.gallery-hero-image{object-position:58% center}.hero-shade{background:linear-gradient(0deg,rgba(15,12,10,.96) 0%,rgba(15,12,10,.82) 55%,rgba(15,12,10,.12) 100%)}.hero-content{padding:34px 18px}.hero-stats{margin:18px 0}.hero-stats>div{flex-basis:33.333%;padding:10px 8px}.hero-stats strong{font-size:15px}.hero-stats span{font-size:6px}}
     .eyebrow{font:9px/2 "Press Start 2P",monospace}
     h1{margin:20px 0;font:clamp(25px,6vw,62px)/1.35 "Press Start 2P",monospace;letter-spacing:-2px;text-shadow:4px 4px #fff1d6,7px 7px #171717}
     .intro p{max-width:690px;margin:0 auto;font-size:clamp(15px,2vw,19px);font-weight:700;line-height:1.8}
-    .mint-hub{max-width:1120px;margin:8px auto 42px;padding:clamp(22px,4vw,42px) clamp(16px,4vw,38px);border:4px solid #171717;border-radius:14px;background:linear-gradient(135deg,#171717,#292016 65%,#171717);color:#fff1d6;box-shadow:9px 9px 0 rgba(23,23,23,.3);text-align:center}
-    .mint-hub-kicker{margin:0 0 15px;color:#ffd447;font:clamp(8px,1.2vw,11px)/1.8 "Press Start 2P",monospace}
-    .mint-hub h2{margin:0 0 14px;color:#fff;font:clamp(17px,3vw,28px)/1.55 "Press Start 2P",monospace}
-    .mint-hub-copy{max-width:720px;margin:0 auto;color:#fff1d6;font-size:clamp(14px,1.8vw,17px);font-weight:600;line-height:1.8}
-    .mint-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0}
-    .mint-stat{padding:17px 10px;border:2px solid #ffaa4d;border-radius:8px;background:rgba(255,255,255,.07)}
-    .mint-stat strong{display:block;color:#ffd447;font-size:clamp(21px,3.4vw,34px);font-weight:800;line-height:1.25}
-    .mint-stat span{display:block;margin-top:9px;color:#fff1d6;font:clamp(7px,1vw,9px)/1.8 "Press Start 2P",monospace}
-    .mint-how{max-width:780px;margin:0 auto 25px;padding:18px 20px;border:1px dashed rgba(255,212,71,.7);border-radius:8px;text-align:left}
-    .mint-how h3{margin:0 0 10px;color:#ffd447;font:10px/1.8 "Press Start 2P",monospace}
-    .mint-how ol{margin:0;padding-left:22px}
-    .mint-how li{margin:7px 0;color:#fff1d6;font-size:14px;font-weight:600;line-height:1.65}
-    .mint-hub-button{display:inline-block;max-width:100%;padding:17px 22px;border:3px solid #171717;border-radius:5px;background:#ffd447;color:#171717;box-shadow:5px 5px #ff7900;text-decoration:none;font:clamp(9px,1.4vw,11px)/1.8 "Press Start 2P",monospace;transition:transform .2s,box-shadow .2s}
-    .mint-hub-button:hover{transform:translate(3px,3px);box-shadow:2px 2px #ff7900;background:#53ff89}
-    .mint-fineprint{margin:17px 0 0;color:#d9d0c2;font-size:11px;line-height:1.7}
-    @media(max-width:620px){.mint-stats{grid-template-columns:1fr;gap:9px}.mint-stat{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;text-align:left}.mint-stat span{margin:0;text-align:right}.mint-hub{margin:0 12px 32px;box-shadow:5px 5px 0 rgba(23,23,23,.3)}}
-    .gallery-wrap{padding:26px clamp(14px,4vw,54px) 72px}
+    .mint-hub{max-width:1120px;margin:26px auto 30px;padding:24px clamp(16px,3vw,30px);border:3px solid #171717;border-radius:12px;background:linear-gradient(135deg,#171717,#292016 65%,#171717);color:#fff1d6;box-shadow:7px 7px 0 rgba(23,23,23,.25);text-align:center}
+    .mint-hub-kicker{margin:0 0 10px;color:#ffd447;font:8px/1.8 "Press Start 2P",monospace}
+    .mint-hub h2{margin:0 0 9px;color:#fff;font:clamp(15px,2.4vw,23px)/1.5 "Press Start 2P",monospace}
+    .mint-hub-copy{max-width:720px;margin:0 auto;color:#fff1d6;font-size:14px;font-weight:600;line-height:1.65}
+    .mint-how{max-width:900px;margin:17px auto;padding:13px 17px;border:1px dashed rgba(255,212,71,.7);border-radius:8px;text-align:left}
+    .mint-how h3{margin:0 0 8px;color:#ffd447;font:8px/1.8 "Press Start 2P",monospace}
+    .mint-how ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 24px;margin:0;padding-left:20px}
+    .mint-how li{margin:3px 0;color:#fff1d6;font-size:12px;font-weight:600;line-height:1.55}
+    .mint-hub-button{display:inline-block;max-width:100%;padding:13px 18px;border:2px solid #171717;border-radius:5px;background:#ffd447;color:#171717;box-shadow:4px 4px #ff7900;text-decoration:none;font:8px/1.8 "Press Start 2P",monospace;transition:transform .2s,box-shadow .2s}
+    .mint-hub-button:hover{transform:translate(2px,2px);box-shadow:2px 2px #ff7900;background:#53ff89}
+    .mint-fineprint{margin:12px 0 0;color:#d9d0c2;font-size:10px;line-height:1.6}
+    @media(max-width:620px){.mint-hub{margin:18px 12px 22px;padding:20px 14px}.mint-how ol{grid-template-columns:1fr}.mint-how li{font-size:12px}}
+    .gallery-wrap{padding:18px clamp(12px,3vw,42px) 48px}
     .gallery-topline{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1500px;margin:0 auto 20px;padding:13px 16px;border:3px solid #171717;background:#171717;color:#fff1d6;box-shadow:5px 5px #ffaa4d;font:8px/1.8 "Press Start 2P",monospace}
     .gallery-topline strong{color:#ffaa4d}
-    .nft-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.7vw,22px);max-width:1500px;margin:0 auto}
-    .nft-card{position:relative;min-width:0;padding:9px;border:4px solid #ffaa4d;border-radius:8px;background:#171717;box-shadow:5px 5px 0 rgba(23,23,23,.28);overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+    .nft-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(9px,1.2vw,16px);max-width:1500px;margin:0 auto}
+    .nft-card{position:relative;min-width:0;padding:6px;border:3px solid #ffaa4d;border-radius:8px;background:#171717;box-shadow:5px 5px 0 rgba(23,23,23,.28);overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
     .nft-card:hover,.nft-card:focus-within{z-index:2;transform:translateY(-5px) rotate(-1deg);border-color:#ffd447;box-shadow:0 0 0 3px #171717,0 0 22px rgba(255,170,77,.75),8px 10px 0 rgba(23,23,23,.4)}
     .nft-art{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:3px;background:#fff1d6;user-select:none;-webkit-user-drag:none;transition:filter .15s ease}
     .nft-card:hover .nft-art,.nft-card:focus-within .nft-art{animation:nftGlitch .48s steps(2,end) infinite;filter:saturate(1.3) contrast(1.08)}
-    .nft-id{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 3px 3px;color:#fff1d6;font:8px/1.7 "Press Start 2P",monospace}
+    .nft-id{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 2px 2px;color:#fff1d6;font:7px/1.7 "Press Start 2P",monospace}
     .nft-id span:last-child{color:#ffaa4d}
     @keyframes nftGlitch{0%{transform:translate(0,0) rotate(0) scale(1)}20%{transform:translate(-2px,1px) rotate(-.5deg) scale(1.015);clip-path:inset(0 0 5% 0)}40%{transform:translate(2px,-1px) rotate(.5deg) scale(1.02);clip-path:inset(7% 0 0 0)}60%{transform:translate(-1px,2px) rotate(-.4deg) scale(1.01);clip-path:inset(0 0 2% 0)}80%{transform:translate(1px,-1px) rotate(.4deg) scale(1.02)}100%{transform:translate(0,0) rotate(0) scale(1)}}
     .mint-cta{padding:0 18px 65px;text-align:center}
@@ -62,9 +70,9 @@
     .lightbox.is-open{display:flex}
     .lightbox img{display:block;max-width:min(88vw,760px);max-height:82vh;object-fit:contain;border:5px solid #ffaa4d;border-radius:8px;box-shadow:0 0 0 4px #171717,0 0 35px rgba(255,170,77,.4)}
     .lightbox-close{position:absolute;top:18px;right:18px;width:48px;height:48px;border:3px solid #171717;background:#ffd447;color:#171717;font-size:30px;font-weight:900;cursor:pointer}
-    @media(max-width:1050px){.nft-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-    @media(max-width:760px){.site-header{align-items:flex-start}.brand{font-size:8px}.brand img{width:55px;height:48px}.header-links a{font-size:7px;padding:8px}.nft-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    @media(max-width:520px){.site-header{flex-direction:column;align-items:center}.header-links{justify-content:center}.nft-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.nft-card{padding:6px;border-width:3px}.nft-id{font-size:7px}.gallery-topline{font-size:7px}}
+    @media(max-width:1100px){.nft-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+    @media(max-width:760px){.site-header{align-items:flex-start}.brand{font-size:8px}.brand img{width:55px;height:48px}.header-links a{font-size:7px;padding:8px}.nft-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    @media(max-width:520px){.site-header{flex-direction:column;align-items:center}.header-links{justify-content:center}.nft-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.nft-card{padding:4px;border-width:2px}.nft-id{font-size:6px}.gallery-topline{font-size:7px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
   </style>
 </head>
@@ -79,24 +87,27 @@
   </header>
 
   <main>
-    <section class="gallery-banner" aria-label="Meet the FROGINALS community">
-      <img src="images/meet%20the%20froginals.png" alt="Meet the FROGINALS community showing off their FROGINAL DOGS NFTs" fetchpriority="high">
-    </section>
-    <section class="intro">
-      <div class="eyebrow">THE PACK · THE COLLECTION</div>
-      <h1>MEET THE<br>FROGINALS!</h1>
-      <p>25 looks. Endless personality. Explore the FROGINAL DOGS, find your favorite character, and discover how to join the pack.</p>
+    <section class="gallery-hero" aria-label="Meet the FROGINALS community">
+      <img class="gallery-hero-image" src="images/meet%20the%20froginals.png" alt="Meet the FROGINALS community showing off their FROGINAL DOGS NFTs" fetchpriority="high">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <div class="eyebrow">THE PACK · THE COLLECTION</div>
+        <h1>MEET THE<br>FROGINALS!</h1>
+        <p>25 looks. Endless personality. Find your favorite character and join the pack.</p>
+        <div class="hero-stats" aria-label="GraveMint collection stats">
+          <div><strong>4 / 10,070</strong><span>MINTED</span></div>
+          <div><strong>0.0%</strong><span>PROGRESS</span></div>
+          <div><strong>0.015 SOL</strong><span>PRICE EACH</span></div>
+        </div>
+        <a class="hero-mint-link" href="https://gravemint.io/mint/3678jb" target="_blank" rel="noopener noreferrer">MINT YOUR FROGINAL ↗</a>
+      </div>
     </section>
 
     <section class="mint-hub" id="mint" aria-labelledby="mint-hub-title">
       <p class="mint-hub-kicker">YOUR NEXT STEP STARTS HERE · GRAVEMINT</p>
       <h2 id="mint-hub-title">GET YOUR FROGINAL</h2>
       <p class="mint-hub-copy">Found a character you love? Become part of the FROGINAL DOGS pack. Mint directly on Solana through GraveMint and make your own FROGINAL yours.</p>
-      <div class="mint-stats" aria-label="GraveMint collection information">
-        <div class="mint-stat"><strong>4 / 10,070</strong><span>MINTED SO FAR</span></div>
-        <div class="mint-stat"><strong>0.0%</strong><span>COLLECTION PROGRESS</span></div>
-        <div class="mint-stat"><strong>0.015 SOL</strong><span>MINT PRICE EACH</span></div>
-      </div>
+
       <div class="mint-how">
         <h3>HOW TO MINT</h3>
         <ol>
