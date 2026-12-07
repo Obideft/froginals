@@ -112,6 +112,21 @@ function findPlaylistContinuation(node) {
   for (const value of Object.values(node)) { const found = findPlaylistContinuation(value); if (found) return found; }
   return null;
 }
+function decodeXml(value) {
+  return String(value || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+}
+function collectPlaylistRss(xml, videos, seen) {
+  const entries = xml.match(/<entry>[\\s\\S]*?<\\/entry>/g) || [];
+  for (const entry of entries) {
+    const idMatch = entry.match(/<yt:videoId>([^<]+)<\\/yt:videoId>/);
+    const titleMatch = entry.match(/<title>([\\s\\S]*?)<\\/title>/);
+    if (!idMatch) continue;
+    const id = idMatch[1].trim();
+    if (seen.has(id)) continue;
+    seen.add(id);
+    videos.push({ id, title: decodeXml(titleMatch?.[1] || 'FROGINALS video'), thumbnail: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' });
+  }
+}
 function parseInitialYouTubeData(html) {
   const marker = 'var ytInitialData = ';
   const start = html.indexOf(marker);
@@ -178,6 +193,15 @@ async function youtubePlaylist(req, res) {
       pages += 1;
       if (videos.length === before || nextToken === continuation) break;
       continuation = nextToken;
+    }
+
+    // Public playlist RSS is a reliable fallback when YouTube changes its page renderer.
+    if (!videos.length) {
+      const rss = await fetch('https://www.youtube.com/feeds/videos.xml?playlist_id=' + encodeURIComponent(playlistId), {
+        headers: { 'user-agent': headers['user-agent'], 'accept': 'application/atom+xml,application/xml,text/xml' },
+        signal: AbortSignal.timeout(10000)
+      });
+      if (rss.ok) collectPlaylistRss(await rss.text(), videos, seen);
     }
 
     if (!videos.length) throw new Error('YouTube returned no playlist videos. Check that the playlist is public and the playlist ID is correct.');
