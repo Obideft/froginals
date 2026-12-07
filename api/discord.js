@@ -87,13 +87,14 @@ const YOUTUBE_PLAYLISTS = new Set(['PLZ5wEP2iGJ4I', 'PLMfx2xirAzF8']);
 function collectPlaylistVideos(node, videos, seen) {
   if (!node || typeof node !== 'object') return;
   if (Array.isArray(node)) { for (const item of node) collectPlaylistVideos(item, videos, seen); return; }
-  if (node.playlistVideoRenderer) {
-    const v = node.playlistVideoRenderer, id = v.videoId;
+  const v = node.playlistVideoRenderer || node.playlistPanelVideoRenderer;
+  if (v) {
+    const id = v.videoId;
     if (id && !seen.has(id)) {
       seen.add(id);
       const runs = v.title && v.title.runs;
       const title = runs ? runs.map(x => x.text || '').join('') : (v.title && v.title.simpleText) || 'FROGINALS video';
-      const thumbs = v.thumbnail && v.thumbnail.thumbnails || [];
+      const thumbs = v.thumbnail && v.thumbnail.thumbnails || v.videoThumbnail && v.videoThumbnail.thumbnails || [];
       videos.push({ id, title, thumbnail: thumbs.length ? thumbs[thumbs.length - 1].url : 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' });
     }
   }
@@ -102,35 +103,84 @@ function collectPlaylistVideos(node, videos, seen) {
 function findPlaylistContinuation(node) {
   if (!node || typeof node !== 'object') return null;
   if (Array.isArray(node)) { for (const item of node) { const found = findPlaylistContinuation(item); if (found) return found; } return null; }
-  if (node.continuationItemRenderer) return node.continuationItemRenderer.continuationEndpoint?.continuationCommand?.token || null;
+  if (node.continuationItemRenderer) {
+    const token = node.continuationItemRenderer.continuationEndpoint?.continuationCommand?.token;
+    if (token) return token;
+  }
+  if (node.nextContinuationData?.continuation) return node.nextContinuationData.continuation;
+  if (node.reloadContinuationData?.continuation) return node.reloadContinuationData.continuation;
   for (const value of Object.values(node)) { const found = findPlaylistContinuation(value); if (found) return found; }
   return null;
+}
+function parseInitialYouTubeData(html) {
+  const marker = 'var ytInitialData = ';
+  const start = html.indexOf(marker);
+  if (start < 0) return null;
+  const jsonStart = start + marker.length;
+  const end = html.indexOf(';</script>', jsonStart);
+  if (end < 0) return null;
+  try { return JSON.parse(html.slice(jsonStart, end)); } catch { return null; }
 }
 async function youtubePlaylist(req, res) {
   if (req.method !== 'GET') { res.setHeader('Allow', 'GET'); return send(res, 405, { error: 'Method not allowed.' }); }
   const playlistId = String(req.query?.playlistId || '');
   if (!YOUTUBE_PLAYLISTS.has(playlistId)) return send(res, 400, { error: 'Unsupported playlist.' });
   try {
-    const context = { client: { clientName: 'WEB', clientVersion: '2.20241202.01.00', hl: 'en', gl: 'US' } };
+    const clientVersion = '2.20261201.00.00';
+    const context = { client: { clientName: 'WEB', clientVersion, hl: 'en', gl: 'US' } };
+    const headers = {
+      'content-type': 'application/json',
+      'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36',
+      'origin': 'https://www.youtube.com',
+      'referer': 'https://www.youtube.com/',
+      'x-youtube-client-name': '1',
+      'x-youtube-client-version': clientVersion
+    };
     const browse = async body => {
       const response = await fetch('https://www.youtube.com/youtubei/v1/browse?prettyPrint=false', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'user-agent': 'Mozilla/5.0 (compatible; FROGINALSPlaylist/1.0)', 'x-youtube-client-name': '1', 'x-youtube-client-version': '2.20241202.01.00' },
-        body: JSON.stringify(body)
+        method: 'POST', headers, body: JSON.stringify(body), signal: AbortSignal.timeout(10000)
       });
       if (!response.ok) throw new Error('YouTube returned ' + response.status);
       return response.json();
     };
-    let data = await browse({ context, browseId: 'VL' + playlistId });
     const videos = [], seen = new Set();
-    let continuation = null, pages = 0;
-    while (data && pages < 50) {
+    let data = null, continuation = null, pages = 0;
+    try {
+      data = await browse({ context, browseId: 'VL' + playlistId });
       collectPlaylistVideos(data, videos, seen);
       continuation = findPlaylistContinuation(data);
-      if (!continuation) break;
-      data = await browse({ context, continuation });
-      pages += 1;
+    } catch (error) {
+      console.warn('YouTube Innertube browse failed:', error.message);
     }
+
+    // YouTube sometimes returns a playlist shell to the WEB browse client.
+    // Parse the public playlist page as a second source before giving up.
+    if (!videos.length) {
+      const page = await fetch('https://www.youtube.com/playlist?list=' + encodeURIComponent(playlistId), {
+        headers: { 'user-agent': headers['user-agent'], 'accept-language': 'en-US,en;q=0.9' },
+        signal: AbortSignal.timeout(10000)
+      });
+      if (page.ok) {
+        const html = await page.text();
+        const initial = parseInitialYouTubeData(html);
+        if (initial) {
+          collectPlaylistVideos(initial, videos, seen);
+          continuation = findPlaylistContinuation(initial) || continuation;
+        }
+      }
+    }
+
+    while (continuation && pages < 15) {
+      const next = await browse({ context, continuation });
+      const before = videos.length;
+      collectPlaylistVideos(next, videos, seen);
+      const nextToken = findPlaylistContinuation(next);
+      pages += 1;
+      if (videos.length === before || nextToken === continuation) break;
+      continuation = nextToken;
+    }
+
+    if (!videos.length) throw new Error('YouTube returned no playlist videos. Check that the playlist is public and the playlist ID is correct.');
     res.setHeader('Cache-Control', 's-maxage=900, stale-while-revalidate=3600');
     return send(res, 200, { playlistId, videos, complete: !continuation, count: videos.length });
   } catch (error) {
