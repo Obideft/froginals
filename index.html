@@ -81,6 +81,18 @@ footer{background:var(--ink);color:#eee;padding:30px 5%;display:flex;justify-con
  .hero-actions .button,.hero-actions .button.secondary{width:auto;flex:1}
 }
 
+
+/* Match the community page logo size and motion */
+.brand{position:relative;display:block;align-self:stretch;width:clamp(110px,15vw,165px);min-width:90px;flex-shrink:0;z-index:7}
+.brand img{position:absolute;display:block;width:175%;max-width:none;height:auto;left:0;top:2px;object-fit:contain;object-position:top left;transform-origin:top left;opacity:0;filter:drop-shadow(4px 5px 0 rgba(23,23,23,.2));will-change:transform}
+.brand img.logo-settled{animation:logoSway 3.8s ease-in-out infinite}
+@keyframes logoSway{0%,100%{transform:translateX(-7px)}50%{transform:translateX(7px)}}
+.logo-launch{position:fixed;inset:0;z-index:9999;background:#ff7900;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:all;opacity:1}
+.logo-launch img{position:absolute;left:50%;top:50%;display:block;width:min(59.5vw,595px);max-width:none;max-height:80vh;height:auto;object-fit:contain;object-position:center;transform:translate(-50%,-50%);image-rendering:pixelated;filter:drop-shadow(9px 10px 0 #171717);will-change:left,top,width,transform,opacity}
+@media(max-width:700px){.brand{width:95px;min-width:75px}.brand img{width:175%}}
+@media(max-width:460px){.brand{width:78px;min-width:65px}}
+@media(prefers-reduced-motion:reduce){.brand img.logo-settled{animation:none}.logo-launch{display:none}}
+
 </style>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5J8L8FK3');</script>
@@ -92,8 +104,9 @@ footer{background:var(--ink);color:#eee;padding:30px 5%;display:flex;justify-con
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5J8L8FK3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=879534858555420&ev=PageView&noscript=1"></noscript>
 <div class="topline"><span>FROGINALS</span> · GOOD FROGS · GOOD DOGE · GOOD PEOPLE · <span>WELCOME TO THE SWAMP</span></div>
+<div class="logo-launch" id="logoLaunch" aria-hidden="true"><img src="images/Log01.png" alt=""></div>
 <header>
-<a class="brand" href="index.html" aria-label="FROGINALS home"><img src="images/Log01.png" alt="FROGINALS logo"><span>FROGINALS<br>ENTER THE SWAMP</span></a>
+<a class="brand" href="index.html" aria-label="FROGINALS home"><img id="navLogo" src="images/Log01.png" alt="FROGINALS logo" fetchpriority="high"><span>FROGINALS<br>ENTER THE SWAMP</span></a>
 <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">MENU ☰</button>
 <nav class="nav" id="mainNav" aria-label="Main navigation">
 <a href="nft-gallery.html">THE DOGS</a><a href="community.html">COMMUNITY</a><a href="shop.html">SHOP</a><a href="blog.html">JOURNAL</a><a class="nav-cta" href="start-here.html">START HERE</a><a class="nav-discord" href="https://discord.gg/VZT9yENT2" target="_blank" rel="noopener noreferrer">DISCORD ↗</a>
@@ -155,4 +168,36 @@ footer{background:var(--ink);color:#eee;padding:30px 5%;display:flex;justify-con
  if(slider){const copies=[...slider.querySelectorAll('.hero-slide-copy')],backgrounds=[...slider.querySelectorAll('.hero-bg')],dots=[...slider.querySelectorAll('[data-go-slide]')],prev=document.getElementById('heroPrev'),next=document.getElementById('heroNext');let active=0,timer=null;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const show=(index)=>{active=(index+copies.length)%copies.length;slider.classList.toggle('is-giveaway',active===1);copies.forEach((el,i)=>{el.classList.toggle('is-active',i===active);el.setAttribute('aria-hidden',String(i!==active));});backgrounds.forEach((el,i)=>el.classList.toggle('is-active',i===active));dots.forEach((el,i)=>el.setAttribute('aria-current',String(i===active)));};const stop=()=>{if(timer){clearInterval(timer);timer=null;}};const start=()=>{stop();if(!reduced&&!document.hidden)timer=setInterval(()=>show(active+1),7000);};const manual=(index)=>{show(index);start();};prev?.addEventListener('click',()=>manual(active-1));next?.addEventListener('click',()=>manual(active+1));dots.forEach((dot)=>dot.addEventListener('click',()=>manual(Number(dot.dataset.goSlide))));slider.addEventListener('mouseenter',stop);slider.addEventListener('mouseleave',start);slider.addEventListener('focusin',stop);slider.addEventListener('focusout',event=>{if(!slider.contains(event.relatedTarget))start();});document.addEventListener('visibilitychange',()=>document.hidden?stop():start());let touchX=0;slider.addEventListener('touchstart',event=>{touchX=event.changedTouches[0].clientX;},{passive:true});slider.addEventListener('touchend',event=>{const delta=event.changedTouches[0].clientX-touchX;if(Math.abs(delta)>55)manual(active+(delta<0?1:-1));},{passive:true});start();}
 })();
 </script>
+
+<script>
+/* Community-page logo intro and settled sway, matched on homepage */
+window.addEventListener("load", () => {
+  const launch = document.getElementById("logoLaunch");
+  const launchLogo = launch?.querySelector("img");
+  const navLogo = document.getElementById("navLogo");
+  if (!launch || !launchLogo || !navLogo) { launch?.remove(); if (navLogo) { navLogo.style.opacity = "1"; navLogo.classList.add("logo-settled"); } return; }
+  let finished = false;
+  function finishLaunch() { if (finished) return; finished = true; launch.remove(); navLogo.style.opacity = "1"; navLogo.classList.add("logo-settled"); }
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { finishLaunch(); return; }
+  function animateLogo() {
+    if (finished) return;
+    const finalTarget = navLogo.getBoundingClientRect();
+    if (!finalTarget.width || !finalTarget.height) { finishLaunch(); return; }
+    launchLogo.style.width = Math.min(window.innerWidth * .595, 595) + "px";
+    launchLogo.style.height = "auto"; launchLogo.style.maxHeight = "80vh";
+    launchLogo.style.left = "50%"; launchLogo.style.top = "50%"; launchLogo.style.transform = "translate(-50%,-50%)";
+    const startRect = launchLogo.getBoundingClientRect();
+    const animation = launchLogo.animate([
+      {left:startRect.left+"px",top:startRect.top+"px",width:startRect.width+"px",transform:"translate(0,0)",opacity:1},
+      {left:(window.innerWidth/2-startRect.width*.46)+"px",top:(window.innerHeight/2-startRect.height*.46)+"px",width:startRect.width*1.04+"px",transform:"translate(0,0)",opacity:1,offset:.28},
+      {left:finalTarget.left+"px",top:finalTarget.top+"px",width:finalTarget.width+"px",transform:"translate(0,0)",opacity:1}
+    ],{duration:1650,easing:"cubic-bezier(.22,.75,.25,1)",fill:"forwards"});
+    launch.animate([{opacity:1},{opacity:1,offset:.64},{opacity:0}],{duration:1650,easing:"ease-in-out",fill:"forwards"});
+    animation.onfinish = finishLaunch;
+  }
+  requestAnimationFrame(() => requestAnimationFrame(() => window.setTimeout(animateLogo,450)));
+  window.setTimeout(finishLaunch,3000);
+});
+</script>
+
 </body></html>
