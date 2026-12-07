@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff7900">
+  <title>FROGINALS NFT GALLERY — Meet the Pack</title>
+  <meta name="description" content="Explore the FROGINAL DOGS NFT gallery. Meet the frog-dog characters from the FROGINALS collection.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#ff7900;color:#171717;font-family:"Space Grotesk",sans-serif}
+    .site-header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px clamp(16px,5vw,70px);border-bottom:3px solid #171717;background:#ff7900}
+    .brand{display:flex;align-items:center;gap:12px;color:#171717;text-decoration:none;font:10px/1.8 "Press Start 2P",monospace}
+    .brand img{width:76px;height:60px;object-fit:contain}
+    .header-links{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+    .header-links a{padding:10px 13px;border:3px solid #171717;background:#ffd447;color:#171717;box-shadow:3px 3px #171717;text-decoration:none;font:8px/1.6 "Press Start 2P",monospace;transition:transform .2s,box-shadow .2s}
+    .header-links a:hover{transform:translate(2px,2px);box-shadow:1px 1px #171717;background:#53ff89}
+    .intro{padding:clamp(48px,8vw,88px) 18px 35px;text-align:center;background-image:radial-gradient(#ff9d2e 2px,transparent 2px);background-size:22px 22px}
+    .eyebrow{font:9px/2 "Press Start 2P",monospace}
+    h1{margin:20px 0;font:clamp(25px,6vw,62px)/1.35 "Press Start 2P",monospace;letter-spacing:-2px;text-shadow:4px 4px #fff1d6,7px 7px #171717}
+    .intro p{max-width:690px;margin:0 auto;font-size:clamp(15px,2vw,19px);font-weight:700;line-height:1.8}
+    .gallery-wrap{padding:26px clamp(14px,4vw,54px) 72px}
+    .gallery-topline{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1500px;margin:0 auto 20px;padding:13px 16px;border:3px solid #171717;background:#171717;color:#fff1d6;box-shadow:5px 5px #ffaa4d;font:8px/1.8 "Press Start 2P",monospace}
+    .gallery-topline strong{color:#ffaa4d}
+    .nft-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.7vw,22px);max-width:1500px;margin:0 auto}
+    .nft-card{position:relative;min-width:0;padding:9px;border:4px solid #ffaa4d;border-radius:8px;background:#171717;box-shadow:5px 5px 0 rgba(23,23,23,.28);overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+    .nft-card:hover,.nft-card:focus-within{z-index:2;transform:translateY(-5px) rotate(-1deg);border-color:#ffd447;box-shadow:0 0 0 3px #171717,0 0 22px rgba(255,170,77,.75),8px 10px 0 rgba(23,23,23,.4)}
+    .nft-art{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:3px;background:#fff1d6;user-select:none;-webkit-user-drag:none;transition:filter .15s ease}
+    .nft-card:hover .nft-art,.nft-card:focus-within .nft-art{animation:nftGlitch .48s steps(2,end) infinite;filter:saturate(1.3) contrast(1.08)}
+    .nft-id{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 3px 3px;color:#fff1d6;font:8px/1.7 "Press Start 2P",monospace}
+    .nft-id span:last-child{color:#ffaa4d}
+    @keyframes nftGlitch{0%{transform:translate(0,0) rotate(0) scale(1)}20%{transform:translate(-2px,1px) rotate(-.5deg) scale(1.015);clip-path:inset(0 0 5% 0)}40%{transform:translate(2px,-1px) rotate(.5deg) scale(1.02);clip-path:inset(7% 0 0 0)}60%{transform:translate(-1px,2px) rotate(-.4deg) scale(1.01);clip-path:inset(0 0 2% 0)}80%{transform:translate(1px,-1px) rotate(.4deg) scale(1.02)}100%{transform:translate(0,0) rotate(0) scale(1)}}
+    .mint-cta{padding:0 18px 65px;text-align:center}
+    .mint-cta a{display:inline-block;max-width:100%;padding:17px 20px;border:3px solid #171717;background:#53ff89;color:#171717;box-shadow:6px 6px #171717;text-decoration:none;font:10px/1.9 "Press Start 2P",monospace;transition:transform .2s,box-shadow .2s}
+    .mint-cta a:hover{transform:translate(3px,3px);box-shadow:3px 3px #171717;background:#c3ff53}
+    footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px 6%;background:#171717;color:#fff1d6;font:8px/1.8 "Press Start 2P",monospace}
+    .lightbox{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(15,10,8,.9)}
+    .lightbox.is-open{display:flex}
+    .lightbox img{display:block;max-width:min(88vw,760px);max-height:82vh;object-fit:contain;border:5px solid #ffaa4d;border-radius:8px;box-shadow:0 0 0 4px #171717,0 0 35px rgba(255,170,77,.4)}
+    .lightbox-close{position:absolute;top:18px;right:18px;width:48px;height:48px;border:3px solid #171717;background:#ffd447;color:#171717;font-size:30px;font-weight:900;cursor:pointer}
+    @media(max-width:1050px){.nft-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    @media(max-width:760px){.site-header{align-items:flex-start}.brand{font-size:8px}.brand img{width:55px;height:48px}.header-links a{font-size:7px;padding:8px}.nft-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:520px){.site-header{flex-direction:column;align-items:center}.header-links{justify-content:center}.nft-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.nft-card{padding:6px;border-width:3px}.nft-id{font-size:7px}.gallery-topline{font-size:7px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="FROGINALS home"><img src="images/Log01.png" alt="FROGINALS logo"><span>FROGINALS<br>NFT GALLERY</span></a>
+    <nav class="header-links" aria-label="Gallery navigation">
+      <a href="index.html">HOME</a>
+      <a href="mint.html">MINT NFTS</a>
+      <a href="shop.html">SHOP</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="eyebrow">THE PACK · THE COLLECTION</div>
+      <h1>MEET THE<br>FROGINALS!</h1>
+      <p>23 looks. Endless personality. Take a closer look at the FROGINAL DOGS and find your favorite member of the pack.</p>
+    </section>
+
+    <section class="gallery-wrap" aria-label="FROGINAL DOGS NFT collection gallery">
+      <div class="gallery-topline"><span>FROGINAL DOGS</span><strong>23 NFTS ON DISPLAY</strong></div>
+      <div class="nft-grid" id="nftGrid">
+        <article class="nft-card"><img class="nft-art" src="images/NFTs/0.png" alt="FROGINAL DOG NFT number 0" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#000</span></div></article>
+        <article class="nft-card"><img class="nft-art" src="images/NFTs/1.png" alt="FROGINAL DOG NFT number 1" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#001</span></div></article>
+        <article class="nft-card"><img class="nft-art" src="images/NFTs/2.png" alt="FROGINAL DOG NFT number 2" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#002</span></div></article>
+        <article class="nft-card"><img class="nft-art" src="images/NFTs/3.png" alt="FROGINAL DOG NFT number 3" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#003</span></div></article>
+        <article class="nft-card"><img class="nft-art" src="images/NFTs/4.png" alt="FROGINAL DOG NFT number 4" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#004</span></div></article>
+        <article class="nft-card"><img class="nft-art" src="images/NFTs/5.png" alt="FROGINAL DOG NFT number 5" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#005</span></div></article>
+        <article class="nft-card"><img class="nft-art" src="images/NFTs/6.png" alt="FROGINAL DOG NFT number 6" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#006</span></div></article>
+        <article class="nft-card"><img class="nft-art" src="images/NFTs/7.png" alt="FROGINAL DOG NFT number 7" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#007</span></div></article>
+        <article class="nft-card"><img class="nft-art" src="images/NFTs/8.png" alt="FROGINAL DOG NFT number 8" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#008</span></div></article>
+        <article class="nft-card"><img class="nft-art" src="images/NFTs/9.png" alt="FROGINAL DOG NFT number 9" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#009</span></div></article>
+        <article class="nft-card"><img class="nft-art" src="images/NFTs/10.png" alt="FROGINAL DOG NFT number 10" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#010</span></div></article>
+        <article class="nft-card"><img class="nft-art" src="images/NFTs/11.png" alt="FROGINAL DOG NFT number 11" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#011</span></div></article>
+        <article class="nft-card"><img class="nft-art" src="images/NFTs/132.png" alt="FROGINAL DOG NFT number 132" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#132</span></div></article>
+        <article class="nft-card"><img class="nft-art" src="images/NFTs/134.png" alt="FROGINAL DOG NFT number 134" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#134</span></div></article>
+        <article class="nft-card"><img class="nft-art" src="images/NFTs/326.png" alt="FROGINAL DOG NFT number 326" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#326</span></div></article>
+        <article class="nft-card"><img class="nft-art" src="images/NFTs/330.png" alt="FROGINAL DOG NFT number 330" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#330</span></div></article>
+        <article class="nft-card"><img class="nft-art" src="images/NFTs/337.png" alt="FROGINAL DOG NFT number 337" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#337</span></div></article>
+        <article class="nft-card"><img class="nft-art" src="images/NFTs/487.png" alt="FROGINAL DOG NFT number 487" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#487</span></div></article>
+        <article class="nft-card"><img class="nft-art" src="images/NFTs/491.png" alt="FROGINAL DOG NFT number 491" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#491</span></div></article>
+        <article class="nft-card"><img class="nft-art" src="images/NFTs/492.png" alt="FROGINAL DOG NFT number 492" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#492</span></div></article>
+        <article class="nft-card"><img class="nft-art" src="images/NFTs/501.png" alt="FROGINAL DOG NFT number 501" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#501</span></div></article>
+        <article class="nft-card"><img class="nft-art" src="images/NFTs/502.png" alt="FROGINAL DOG NFT number 502" loading="lazy"><div class="nft-id"><span>FROGINAL</span><span>#502</span></div></article>
+      </div>
+    </section>
+
+    <section class="mint-cta"><a href="https://gravemint.io/mint/3678jb" target="_blank" rel="noopener noreferrer">MINT YOUR FROGINAL ↗</a></section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="NFT image preview">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close image preview">×</button>
+    <img id="lightboxImage" src="" alt="">
+  </div>
+
+  <footer><span>FROGINALS © 2026</span><span>GOOD FROGS. GOOD DOGE. 🐸</span></footer>
+
+  <script>
+    (() => {
+      const grid = document.getElementById('nftGrid');
+      const lightbox = document.getElementById('lightbox');
+      const preview = document.getElementById('lightboxImage');
+      const close = document.getElementById('lightboxClose');
+      if (!grid || !lightbox || !preview || !close) return;
+
+      function closePreview() {
+        lightbox.classList.remove('is-open');
+        preview.src = '';
+        document.body.style.overflow = '';
+      }
+
+      grid.addEventListener('click', event => {
+        const image = event.target.closest('.nft-art');
+        if (!image) return;
+        preview.src = image.currentSrc || image.src;
+        preview.alt = image.alt;
+        lightbox.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        close.focus();
+      });
+
+      close.addEventListener('click', closePreview);
+      lightbox.addEventListener('click', event => {
+        if (event.target === lightbox) closePreview();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && lightbox.classList.contains('is-open')) closePreview();
+      });
+    })();
+  </script>
+</body>
+</html>
