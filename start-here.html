@@ -23,6 +23,8 @@ footer{background:var(--ink);color:#eee;padding:28px 5%;display:flex;justify-con
 @media(max-width:700px){.video-journey{padding:18px;margin-bottom:58px}.video-slider-controls{gap:8px;flex-wrap:wrap}.video-nav-button{flex:1 1 calc(50% - 8px);font-size:8px;padding:11px 8px}.video-count{order:-1;width:100%}.video-journey-note{font-size:9px;line-height:1.7}header{min-height:72px;padding:14px 12px;overflow:visible}.brand{width:95px;min-width:75px}.brand img{width:175%;top:2px}.nav{gap:7px}.nav a{font-size:7px;padding:9px}.hero{grid-template-columns:1fr;gap:10px;padding:25px 22px;margin-top:8px}.hero-art{display:none}.hero h1{font-size:clamp(22px,7vw,34px);letter-spacing:0}.hero p{font-size:14px}.benefits{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-actions{gap:12px}.hero-actions a{width:100%;min-height:62px;padding:16px 18px;font-size:12px}.steps,.routes{grid-template-columns:1fr}.step{min-height:0}.safety{grid-template-columns:1fr}.final a{display:block;margin:10px auto;max-width:300px}}
 @media(max-width:460px){.brand{width:78px;min-width:65px}.brand img{width:175%}.benefits{gap:8px}.benefit{padding:10px}.hero-actions a{flex:1 1 145px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-art{animation:none;opacity:1}.hero-actions a.primary-cta{animation:none;transition:none}}
+
+.collect-guide .step p a{color:var(--yellow,#ffd447);text-decoration:underline;text-underline-offset:3px}.step-link{display:inline-block;margin-top:12px;color:var(--yellow,#ffd447);font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.8;text-decoration:none}.step-link:hover{color:#fff}.collect-ready{margin:34px auto 0;padding:clamp(24px,4vw,42px);max-width:900px;text-align:center;background:#171717;border:2px solid #ffd447;border-radius:18px;box-shadow:0 10px 0 rgba(0,0,0,.16)}.ready-eyebrow{margin:0 0 14px;color:#ffd447;font-family:'Press Start 2P',monospace;font-size:10px;letter-spacing:.06em}.collect-ready h3{margin:0 auto 12px;color:#fff;font-family:'Press Start 2P',monospace;font-size:clamp(19px,3vw,30px);line-height:1.55}.collect-ready>p:not(.ready-eyebrow){color:#eee}.ready-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:22px}.ready-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 20px;border:2px solid #ffd447;border-radius:10px;font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.8;text-align:center;text-decoration:none;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}.ready-yes{background:#ff7900;color:#171717;animation:collectWiggle 3.8s ease-in-out infinite}.ready-no{background:transparent;color:#ffd447}.ready-actions a:hover{background:#ffd447;color:#171717;box-shadow:0 0 22px rgba(255,212,71,.38);transform:translateY(-3px)}@keyframes collectWiggle{0%,92%,100%{transform:rotate(0)}94%{transform:rotate(-1.5deg)}96%{transform:rotate(1.5deg)}98%{transform:rotate(-1deg)}}@media(max-width:600px){.ready-actions{flex-direction:column}.ready-actions a{width:100%;font-size:9px}}@media(prefers-reduced-motion:reduce){.ready-yes{animation:none}.ready-actions a{transition:none}}
 </style>
 </head>
 <body>
@@ -62,14 +64,23 @@ footer{background:var(--ink);color:#eee;padding:28px 5%;display:flex;justify-con
 </div>
 <p class="video-journey-note">FOLLOW THE JOURNEY: OLDEST VIDEO FIRST, NEWEST VIDEO LAST.</p>
 </section>
-<section>
-<div class="eyebrow">THE EASY WAY IN</div><h2 class="section-title">FOUR STEPS. YOUR OWN PACE.</h2>
-<p class="section-intro">No complicated onboarding. No pressure to buy anything. Explore what interests you, meet the community, and decide how you want to participate.</p>
+<section class="collect-guide" aria-labelledby="collect-guide-title">
+<div class="eyebrow">YOUR FIRST DIGITAL COLLECTIBLE</div><h2 class="section-title" id="collect-guide-title">FOUR STEPS TO YOUR OWN FROGINAL NFT.</h2>
+<p class="section-intro">Getting started is simple. Set up a Solana wallet, add a little SOL for your collectible and network fee, then mint when you're ready. Take your time and always check what you're approving.</p>
 <div class="steps">
-<article class="step"><div class="step-num">01 / DISCOVER</div><h3>Get the idea</h3><p>Understand what FROGINALS is about and why the project looks beyond profile pictures.</p></article>
-<article class="step"><div class="step-num">02 / EXPLORE</div><h3>Meet the Dogs</h3><p>Browse the characters, artwork, collection story, and the world being built around them.</p></article>
-<article class="step"><div class="step-num">03 / CONNECT</div><h3>Find your people</h3><p>Join the conversation, say hello, share ideas, and get to know the community.</p></article>
-<article class="step"><div class="step-num">04 / TAKE PART</div><h3>Make it yours</h3><p>Choose your next move: learn, create, collect, play, attend, or help build.</p></article>
+<article class="step"><div class="step-num">01 / SET UP</div><h3>Get Phantom Wallet</h3><p>Install the official <a href="https://phantom.com/" target="_blank" rel="noopener noreferrer">Phantom wallet</a> app or browser extension. Create a new wallet and store your Secret Recovery Phrase somewhere private and offline. Never share it with anyone.</p></article>
+<article class="step"><div class="step-num">02 / ADD SOL</div><h3>Get some SOL</h3><p>SOL is the cryptocurrency used on the Solana network. Buy or transfer enough SOL into your Phantom wallet to cover the NFT price and any network fee. Double-check the wallet address before sending.</p></article>
+<article class="step"><div class="step-num">03 / MINT</div><h3>Connect & collect</h3><p>Open the official FROGINALS mint page, choose Phantom when prompted, connect your wallet, and carefully review the mint details and total cost in Phantom before approving.</p><a class="step-link" href="https://gravemint.io/mint/3678jb" target="_blank" rel="noopener noreferrer">OPEN THE FROGINALS MINT PAGE ↗</a></article>
+<article class="step"><div class="step-num">04 / YOUR NFT</div><h3>Welcome to the pack</h3><p>Once the transaction is confirmed, your FROGINAL NFT will appear in your wallet or collectibles view. You now hold a digital collectible on Solana and can explore the community.</p></article>
+</div>
+<div class="collect-ready">
+<p class="ready-eyebrow">YOU'VE GOT THE STEPS. WHAT'S NEXT?</p>
+<h3>ARE YOU READY FOR YOUR FROGINAL?</h3>
+<p>Ready to mint your own digital collectible?</p>
+<div class="ready-actions">
+<a class="ready-yes" href="https://gravemint.io/mint/3678jb" target="_blank" rel="noopener noreferrer">YES — LET'S MINT</a>
+<a class="ready-no" href="info-island-nfts.html">NO — SHOW ME THE WALLET STORY</a>
+</div>
 </div>
 </section>
 <section>
