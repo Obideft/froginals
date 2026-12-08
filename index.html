@@ -629,6 +629,37 @@ body.froginals-video-open{overflow:hidden}
     </article>
   </div>
     <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<script>
+(function(){
+  function loadSocialXPost(){
+    if(window.twttr&&window.twttr.widgets&&window.twttr.widgets.load){
+      window.twttr.widgets.load(document.querySelector('.site-footer .social-x-card'));
+    }
+  }
+  if(document.readyState==='complete')loadSocialXPost();
+  else window.addEventListener('load',loadSocialXPost,{once:true});
+  document.querySelectorAll('.site-footer .social-x-reply-button').forEach(function(button){
+    button.addEventListener('click',function(){
+      var field=document.getElementById(button.getAttribute('data-reply-input'));
+      var comment=field?field.value.trim():'';
+      if(!comment){
+        if(field){
+          field.focus();
+          field.setCustomValidity('Write your comment first.');
+          field.reportValidity();
+          field.addEventListener('input',function(){field.setCustomValidity('');},{once:true});
+        }
+        return;
+      }
+      var url='https://x.com/intent/tweet?'+new URLSearchParams({
+        in_reply_to:button.getAttribute('data-tweet-id'),
+        text:comment
+      }).toString();
+      window.open(url,'_blank','noopener,noreferrer');
+    });
+  });
+})();
+</script>
     <div class="footer-bottom">
       <span>FROGINALS © 2026 · GOOD FROGS. GOOD DOGE. GOOD PEOPLE.</span>
       <div class="foot-links"><a href="start-here.html">START HERE</a><a href="nft-gallery.html">NFT GALLERY</a><a href="shop.html">SHOP</a><a href="froginal-theses.html">THE VISION</a></div>
