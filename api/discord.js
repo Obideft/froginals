@@ -232,7 +232,7 @@ async function discordMembers(req, res) {
   const token = process.env.DISCORD_BOT_TOKEN;
   const guildId = process.env.DISCORD_GUILD_ID;
   const holderRoleId = process.env.DISCORD_HOLDER_ROLE_ID;
-  if (!token || !/^\\d{17,20}$/.test(String(guildId || ''))) return send(res, 503, { success: false, error: 'Discord member directory is not configured.' });
+  if (!token || !/^\d{17,20}$/.test(String(guildId || ''))) return send(res, 503, { success: false, error: 'Discord member directory is not configured.' });
   try {
     const members = [];
     let after = '0';
@@ -269,7 +269,8 @@ async function discordMembers(req, res) {
 }
 
 module.exports = async function handler(req, res) {
-  if (String(req.query?.action || '') === 'youtube-playlist') return youtubePlaylist(req, res);\n  if (String(req.query?.action || '') === 'members') return discordMembers(req, res);
+  if (String(req.query?.action || '') === 'youtube-playlist') return youtubePlaylist(req, res);
+  if (String(req.query?.action || '') === 'members') return discordMembers(req, res);
   const action = String(req.query?.action || '');
   if (action === 'start') return discordStart(req, res);
   if (action === 'callback') return discordCallback(req, res);
