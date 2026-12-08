@@ -148,10 +148,13 @@ body.course-player-open{overflow:hidden}
 .conversion-questions details p a{color:var(--gold);font-weight:700;text-underline-offset:3px}
 .conversion-community{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:28px;padding-top:23px;border-top:1px solid #51452f;text-align:center}
 .conversion-community>span:first-child{color:var(--gold);font:9px/1.8 var(--pixel)}
-.conversion-community>span:nth-child(2){color:#e5dfd5;font-size:14px;line-height:1.6}
-.conversion-community div{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:7px}
-.conversion-community a{padding:11px 15px;border:2px solid var(--gold);border-radius:6px;background:#171717;color:#fff;text-decoration:none;font:8px/1.7 var(--pixel)}
-.conversion-community a:hover{background:var(--gold);color:var(--ink)}
+.conversion-community>span:nth-child(2){color:#e5dfd5;font-size:clamp(16px,2vw,19px);font-weight:700;line-height:1.65;max-width:760px}
+.conversion-community div{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.conversion-community a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 20px;border:2px solid var(--gold);border-radius:8px;background:#171717;color:#fff;text-decoration:none;font:9px/1.7 var(--pixel);transition:transform .18s,background .18s,color .18s,box-shadow .18s}
+.conversion-community a.discord-community-cta{border:3px solid #a78bfa;background:#21183b;color:#fff;font-size:11px;padding:15px 24px;min-height:62px;box-shadow:0 0 0 3px #171717,4px 5px 0 rgba(0,0,0,.4);animation:gravemintCtaWiggle 3.2s ease-in-out infinite}
+.conversion-community a.discord-community-cta:hover,.conversion-community a.discord-community-cta:focus-visible{background:#8b5cf6;color:#fff;border-color:#c4b5fd;box-shadow:0 0 0 3px #171717,0 0 0 6px #a78bfa,0 0 28px 9px rgba(139,92,246,.68),6px 7px 0 #171717;animation:none;transform:translateY(-3px) scale(1.05)}
+.conversion-community a:not(.discord-community-cta):hover{background:var(--gold);color:var(--ink);transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.conversion-community a.discord-community-cta{animation:none;transition:none}}
 @media(max-width:700px){.conversion-hero{min-height:390px}.conversion-art{object-position:62% center}.conversion-shade{background:linear-gradient(90deg,rgba(15,15,18,.94),rgba(15,15,18,.78))}.conversion-copy{width:100%;padding:26px 20px}.conversion-eyebrow,.conversion-faq-kicker{font-size:7px}.conversion-copy>p:not(.conversion-eyebrow){font-size:14px}.conversion-mint{width:100%;min-height:56px;font-size:9px;padding:14px 12px}.conversion-faq{padding:24px 18px}.conversion-questions summary{font-size:14px;padding:14px 42px 14px 13px}.conversion-questions details p{padding:12px 13px 15px}.conversion-community>span:first-child{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.conversion-mint{animation:none;transition:none}}
 
@@ -235,7 +238,7 @@ body.course-player-open{overflow:hidden}
     <div class="conversion-community">
       <span>THE SWAMP IS BETTER WITH YOU IN IT.</span>
       <span>Start with a hello. Bring an idea. Share a laugh. Build something real.</span>
-      <div><a href="https://discord.gg/VZT9yENT2" target="_blank" rel="noopener noreferrer">JOIN DISCORD ↗</a><a href="https://t.me/froginaldogs" target="_blank" rel="noopener noreferrer">JOIN TELEGRAM ↗</a></div>
+      <div><a class="discord-community-cta" href="https://discord.gg/VZT9yENT2" target="_blank" rel="noopener noreferrer">JOIN DISCORD ↗</a><a href="https://t.me/froginaldogs" target="_blank" rel="noopener noreferrer">JOIN TELEGRAM ↗</a></div>
     </div>
   </div>
 </section>
