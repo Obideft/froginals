@@ -221,6 +221,38 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
   .gravemint-hero-title{font-size:22px}
   .gravemint-hero-description{font-size:12px}
 }
+
+/* Homepage Join the Swamp: collection stats, NFT preview gallery and holder gate */
+.home-join-swamp{padding:clamp(46px,6vw,76px) clamp(12px,3vw,34px);background:#fff1d6;border-bottom:4px solid #171717}
+.home-join-inner{max-width:1500px;margin:0 auto}
+.home-join-heading{text-align:center;margin:0 auto 24px}
+.home-join-heading .eyebrow{margin-bottom:12px}
+.home-join-heading .section-copy{margin:12px auto 0;max-width:760px}
+.home-collection-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px auto 30px;max-width:980px}
+.home-collection-stats>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:82px;padding:14px 10px;border:3px solid #171717;border-radius:9px;background:#171717;color:#fff1d6;box-shadow:4px 4px #ff7900;text-align:center}
+.home-collection-stats strong{color:#ffd447;font:clamp(12px,1.5vw,18px)/1.5 "Press Start 2P",monospace}
+.home-collection-stats span{font:7px/1.7 "Press Start 2P",monospace;letter-spacing:.06em}
+.home-nft-gallery-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 15px;padding:13px 16px;border:3px solid #171717;background:#171717;color:#fff1d6;box-shadow:5px 5px #ffaa4d;font:8px/1.8 "Press Start 2P",monospace}
+.home-nft-gallery-head a{color:#ffd447;text-decoration:none;border-bottom:1px solid #ffd447}
+.home-nft-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(7px,1vw,13px);margin:0 auto 34px}
+.home-nft-card{min-width:0;padding:6px;border:3px solid #ffaa4d;border-radius:8px;background:#171717;box-shadow:4px 4px 0 rgba(23,23,23,.18);overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.home-nft-card:hover{transform:translateY(-5px) rotate(-1deg);border-color:#ffd447;box-shadow:0 0 0 2px #171717,0 0 18px rgba(255,170,77,.55)}
+.home-nft-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:3px;background:#fff1d6}
+.home-nft-card span{display:flex;justify-content:space-between;gap:3px;padding:8px 1px 2px;color:#fff1d6;font:6px/1.7 "Press Start 2P",monospace}
+.home-nft-card b{color:#ffaa4d;font-weight:400}
+.home-swamp-gate{max-width:1120px;margin:0 auto;padding:clamp(24px,4vw,40px) clamp(15px,4vw,40px);border:4px solid #171717;border-radius:12px;background:linear-gradient(135deg,#ffd447 0%,#ff9b27 55%,#ff7900 100%);color:#171717;box-shadow:7px 7px rgba(23,23,23,.25);text-align:center}
+.home-swamp-kicker{margin:0 0 12px;font:8px/1.8 "Press Start 2P",monospace}
+.home-swamp-gate h3{margin:0 0 12px;font:clamp(16px,2.8vw,27px)/1.5 "Press Start 2P",monospace}
+.home-swamp-gate>p:not(.home-swamp-kicker){max-width:760px;margin:0 auto 17px;font-size:15px;font-weight:700;line-height:1.7}
+.home-swamp-rule{display:inline-block;margin:0 auto 19px;padding:11px 15px;border:2px solid #171717;border-radius:6px;background:#171717;color:#ffd447;font:8px/1.9 "Press Start 2P",monospace}
+.home-swamp-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.home-swamp-actions a{display:inline-block;padding:13px 17px;border:3px solid #171717;border-radius:5px;background:#53ff89;color:#171717;box-shadow:4px 4px #171717;text-decoration:none;font:8px/1.8 "Press Start 2P",monospace;transition:transform .2s,box-shadow .2s}
+.home-swamp-actions a.home-swamp-secondary{background:#fff1d6}
+.home-swamp-actions a:hover{transform:translate(2px,2px);box-shadow:2px 2px #171717}
+@media(max-width:1100px){.home-nft-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:760px){.home-nft-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.home-nft-card{padding:4px;border-width:2px}.home-nft-card span{font-size:5px}.home-nft-gallery-head{font-size:7px}.home-collection-stats{gap:8px}.home-collection-stats>div{min-height:72px;padding:10px 5px}.home-collection-stats span{font-size:6px}}
+@media(max-width:520px){.home-nft-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.home-nft-gallery-head{align-items:flex-start;flex-direction:column}.home-collection-stats strong{font-size:10px}.home-swamp-actions{flex-direction:column}.home-swamp-actions a{font-size:7px}}
+
 </style>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5J8L8FK3');</script>
@@ -254,23 +286,59 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
   </a>
 </section>
 <div class="ticker" aria-label="FROGINALS values"><span>CREATE · CONNECT · COLLECT · PLAY · LEARN · BUILD · SHOW UP · MAKE IT REAL · CREATE · CONNECT · COLLECT · PLAY · LEARN · BUILD · SHOW UP · MAKE IT REAL · </span></div>
-<section class="discord-community-section" id="discord-community">
-<div class="discord-community-inner">
-<div class="discord-community-copy">
-<p class="eyebrow">THE FROGINALS COMMUNITY</p>
-<h2 class="section-title">YOUR PEOPLE ARE IN THE SWAMP.</h2>
-<p>Meet the pack, jump into conversations, share your FROGINAL, ask questions, and follow what we're building together. Whether you're a holder or just discovering FROGINALS, there's a place for you.</p>
-<div class="discord-community-actions">
-<a class="button discord-join-button" href="https://discord.gg/VZT9yENT2" target="_blank" rel="noopener noreferrer">JOIN THE FROGINALS DISCORD ↗</a>
-<a class="button secondary" href="community.html">EXPLORE THE COMMUNITY</a>
-</div>
-<p class="discord-community-note">New here? Say hello, meet the crew, and find your corner of the swamp.</p>
-</div>
-<a class="discord-community-art" href="https://discord.gg/VZT9yENT2" target="_blank" rel="noopener noreferrer" aria-label="Join the FROGINALS Discord community">
-<img src="images/JOIN-DISCORD-BANNER.png" alt="Join the FROGINALS Discord community">
-<span class="discord-art-overlay">COME HANG WITH THE PACK ↗</span>
-</a>
-</div>
+<section class="home-join-swamp" id="join-the-swamp" aria-labelledby="home-join-title">
+  <div class="home-join-inner">
+    <div class="home-join-heading">
+      <p class="eyebrow">THE COLLECTION · THE PACK · YOUR PLACE</p>
+      <h2 class="section-title" id="home-join-title">JOIN THE SWAMP.</h2>
+      <p class="section-copy">Meet the FROGINAL DOGS. Explore the collection, find the character that speaks to you, and become part of the pack.</p>
+    </div>
+    <div class="home-collection-stats" aria-label="GraveMint collection statistics">
+      <div><strong>4 / 10,070</strong><span>MINTED</span></div>
+      <div><strong>0.0%</strong><span>PROGRESS</span></div>
+      <div><strong>0.015 SOL</strong><span>MINT PRICE</span></div>
+    </div>
+    <div class="home-nft-gallery-head">
+      <span>FROGINAL DOGS NFT GALLERY</span>
+      <a href="nft-gallery.html">EXPLORE FULL GALLERY ↗</a>
+    </div>
+    <div class="home-nft-grid" aria-label="Selected FROGINAL DOGS NFTs">
+        <article class="home-nft-card"><img src="images/NFTs/0.png" alt="FROGINAL DOG NFT #000" loading="lazy"><span>FROGINAL <b>#000</b></span></article>
+        <article class="home-nft-card"><img src="images/NFTs/1.png" alt="FROGINAL DOG NFT #001" loading="lazy"><span>FROGINAL <b>#001</b></span></article>
+        <article class="home-nft-card"><img src="images/NFTs/2.png" alt="FROGINAL DOG NFT #002" loading="lazy"><span>FROGINAL <b>#002</b></span></article>
+        <article class="home-nft-card"><img src="images/NFTs/3.png" alt="FROGINAL DOG NFT #003" loading="lazy"><span>FROGINAL <b>#003</b></span></article>
+        <article class="home-nft-card"><img src="images/NFTs/4.png" alt="FROGINAL DOG NFT #004" loading="lazy"><span>FROGINAL <b>#004</b></span></article>
+        <article class="home-nft-card"><img src="images/NFTs/5.png" alt="FROGINAL DOG NFT #005" loading="lazy"><span>FROGINAL <b>#005</b></span></article>
+        <article class="home-nft-card"><img src="images/NFTs/6.png" alt="FROGINAL DOG NFT #006" loading="lazy"><span>FROGINAL <b>#006</b></span></article>
+        <article class="home-nft-card"><img src="images/NFTs/7.png" alt="FROGINAL DOG NFT #007" loading="lazy"><span>FROGINAL <b>#007</b></span></article>
+        <article class="home-nft-card"><img src="images/NFTs/8.png" alt="FROGINAL DOG NFT #008" loading="lazy"><span>FROGINAL <b>#008</b></span></article>
+        <article class="home-nft-card"><img src="images/NFTs/9.png" alt="FROGINAL DOG NFT #009" loading="lazy"><span>FROGINAL <b>#009</b></span></article>
+        <article class="home-nft-card"><img src="images/NFTs/10.png" alt="FROGINAL DOG NFT #010" loading="lazy"><span>FROGINAL <b>#010</b></span></article>
+        <article class="home-nft-card"><img src="images/NFTs/11.png" alt="FROGINAL DOG NFT #011" loading="lazy"><span>FROGINAL <b>#011</b></span></article>
+        <article class="home-nft-card"><img src="images/NFTs/132.png" alt="FROGINAL DOG NFT #132" loading="lazy"><span>FROGINAL <b>#132</b></span></article>
+        <article class="home-nft-card"><img src="images/NFTs/134.png" alt="FROGINAL DOG NFT #134" loading="lazy"><span>FROGINAL <b>#134</b></span></article>
+        <article class="home-nft-card"><img src="images/NFTs/326.png" alt="FROGINAL DOG NFT #326" loading="lazy"><span>FROGINAL <b>#326</b></span></article>
+        <article class="home-nft-card"><img src="images/NFTs/330.png" alt="FROGINAL DOG NFT #330" loading="lazy"><span>FROGINAL <b>#330</b></span></article>
+        <article class="home-nft-card"><img src="images/NFTs/337.png" alt="FROGINAL DOG NFT #337" loading="lazy"><span>FROGINAL <b>#337</b></span></article>
+        <article class="home-nft-card"><img src="images/NFTs/487.png" alt="FROGINAL DOG NFT #487" loading="lazy"><span>FROGINAL <b>#487</b></span></article>
+        <article class="home-nft-card"><img src="images/NFTs/491.png" alt="FROGINAL DOG NFT #491" loading="lazy"><span>FROGINAL <b>#491</b></span></article>
+        <article class="home-nft-card"><img src="images/NFTs/492.png" alt="FROGINAL DOG NFT #492" loading="lazy"><span>FROGINAL <b>#492</b></span></article>
+        <article class="home-nft-card"><img src="images/NFTs/501.png" alt="FROGINAL DOG NFT #501" loading="lazy"><span>FROGINAL <b>#501</b></span></article>
+        <article class="home-nft-card"><img src="images/NFTs/502.png" alt="FROGINAL DOG NFT #502" loading="lazy"><span>FROGINAL <b>#502</b></span></article>
+        <article class="home-nft-card"><img src="images/NFTs/6228.png" alt="FROGINAL DOG NFT #6228" loading="lazy"><span>FROGINAL <b>#6228</b></span></article>
+        <article class="home-nft-card"><img src="images/NFTs/6233.png" alt="FROGINAL DOG NFT #6233" loading="lazy"><span>FROGINAL <b>#6233</b></span></article>
+    </div>
+    <div class="home-swamp-gate">
+      <p class="home-swamp-kicker">NOT JUST A COLLECTION · IT'S YOUR PASS</p>
+      <h3>READY TO ENTER THE SWAMP?</h3>
+      <p>Own at least one FROGINAL DOGS NFT in your Solana wallet to unlock the holder space. Your NFT is your pass — join the pack and claim your place.</p>
+      <div class="home-swamp-rule">1 FROGINAL DOG NFT = SWAMP ACCESS</div>
+      <div class="home-swamp-actions">
+        <a href="https://obideft.github.io/froginals-prize-wheel-/" target="_blank" rel="noopener noreferrer">I'M A HOLDER — ENTER THE SWAMP ↗</a>
+        <a class="home-swamp-secondary" href="https://gravemint.io/mint/3678jb" target="_blank" rel="noopener noreferrer">GET YOUR FROGINAL ↗</a>
+      </div>
+    </div>
+  </div>
 </section>
 <section class="wrap social-hub" id="social-hub">
   <p class="eyebrow">FOLLOW THE FROGINALS JOURNEY</p>
