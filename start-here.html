@@ -115,6 +115,46 @@ body.course-player-open{overflow:hidden}
 .gravemint-ready-secondary a:hover{color:#ffd447}
 @media(max-width:700px){.gravemint-ready-link,.gravemint-ready-copy{min-height:390px}.gravemint-ready-art{object-position:62% center}.gravemint-ready-shade{background:linear-gradient(90deg,rgba(12,12,16,.9),rgba(12,12,16,.68))}.gravemint-ready-copy{width:100%;padding:25px 20px}.gravemint-ready .ready-eyebrow{font-size:7px}.gravemint-ready-kicker{font-size:7px;letter-spacing:.7px}.gravemint-ready-title{font-size:clamp(18px,6vw,28px)}.gravemint-ready-description{font-size:13px}.gravemint-ready-cta{min-height:54px;margin-top:18px;padding:14px 19px;font-size:11px}.gravemint-ready-secondary{flex-direction:column;gap:7px;text-align:center}}
 @media(prefers-reduced-motion:reduce){.gravemint-ready-cta{animation:none;transition:none}}
+
+/* Single, streamlined mint conversion hub */
+.conversion-hub{margin:36px 0 12px;overflow:hidden;border:3px solid var(--ink);border-radius:18px;background:#171717;box-shadow:7px 7px var(--ink)}
+.conversion-hero{position:relative;isolation:isolate;min-height:390px;display:flex;align-items:center;overflow:hidden;background:#171717}
+.conversion-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 44%;z-index:-2}
+.conversion-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,15,18,.96) 0%,rgba(15,15,18,.88) 48%,rgba(15,15,18,.32) 100%)}
+.conversion-copy{width:min(760px,76%);padding:clamp(26px,5vw,54px);color:#fff}
+.conversion-eyebrow,.conversion-faq-kicker{margin:0 0 16px;color:var(--gold);font:8px/1.9 var(--pixel);letter-spacing:.5px}
+.conversion-copy h2{margin:0 0 15px;color:#fff;font:clamp(21px,4vw,39px)/1.45 var(--pixel)}
+.conversion-copy h2 span{color:var(--gold)}
+.conversion-copy>p:not(.conversion-eyebrow){max-width:620px;margin:0;color:#f2eee8;font-size:16px;line-height:1.7;font-weight:600}
+.conversion-copy>p strong{color:var(--gold)}
+.conversion-mint{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;margin-top:24px;padding:16px 23px;border:3px solid var(--gold);border-radius:10px;background:var(--orange);color:var(--ink);font:10px/1.8 var(--pixel);text-decoration:none;box-shadow:4px 5px 0 rgba(0,0,0,.5);animation:conversionWiggle 3.5s ease-in-out infinite;transition:transform .18s,background .18s,box-shadow .18s}
+.conversion-mint:hover,.conversion-mint:focus-visible{background:var(--gold);transform:translateY(-3px) scale(1.04);box-shadow:0 0 0 3px var(--ink),0 0 24px rgba(255,212,71,.55);outline:none}
+.conversion-mint span{font-size:1.4em}
+@keyframes conversionWiggle{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-1.5deg)}96%{transform:rotate(1.5deg)}}
+.conversion-holder{display:block;width:max-content;max-width:100%;margin-top:17px;color:#fff;text-decoration:none;font-size:13px;font-weight:800;border-bottom:2px solid var(--orange);padding-bottom:4px}
+.conversion-holder:hover{color:var(--gold)}
+.conversion-faq{padding:clamp(24px,4vw,42px);background:#202020;color:#fff}
+.conversion-faq-kicker{margin-bottom:9px}
+.conversion-faq h3{margin:0 0 9px;color:#fff;font:clamp(14px,2.5vw,21px)/1.7 var(--pixel)}
+.conversion-faq-intro{margin:0 0 22px;color:#d9d2c7;font-size:14px;line-height:1.6}
+.conversion-questions{display:grid;gap:9px}
+.conversion-questions details{border:1px solid #66532e;border-radius:9px;background:#292929;overflow:hidden}
+.conversion-questions summary{position:relative;cursor:pointer;list-style:none;padding:16px 48px 16px 17px;color:#fff;font-size:15px;font-weight:800;line-height:1.5}
+.conversion-questions summary::-webkit-details-marker{display:none}
+.conversion-questions summary:after{content:"+";position:absolute;right:17px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:23px;font-weight:500}
+.conversion-questions details[open] summary{color:var(--gold);border-bottom:1px solid #51452f}
+.conversion-questions details[open] summary:after{content:"−"}
+.conversion-questions details p{margin:0;padding:14px 17px 17px;color:#e5dfd5;font-size:14px;line-height:1.7}
+.conversion-questions details p a{color:var(--gold);font-weight:700;text-underline-offset:3px}
+.conversion-community{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:28px;padding-top:23px;border-top:1px solid #51452f;text-align:center}
+.conversion-community>span:first-child{color:var(--gold);font:9px/1.8 var(--pixel)}
+.conversion-community>span:nth-child(2){color:#e5dfd5;font-size:14px;line-height:1.6}
+.conversion-community div{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:7px}
+.conversion-community a{padding:11px 15px;border:2px solid var(--gold);border-radius:6px;background:#171717;color:#fff;text-decoration:none;font:8px/1.7 var(--pixel)}
+.conversion-community a:hover{background:var(--gold);color:var(--ink)}
+@media(max-width:700px){.conversion-hero{min-height:390px}.conversion-art{object-position:62% center}.conversion-shade{background:linear-gradient(90deg,rgba(15,15,18,.94),rgba(15,15,18,.78))}.conversion-copy{width:100%;padding:26px 20px}.conversion-eyebrow,.conversion-faq-kicker{font-size:7px}.conversion-copy>p:not(.conversion-eyebrow){font-size:14px}.conversion-mint{width:100%;min-height:56px;font-size:9px;padding:14px 12px}.conversion-faq{padding:24px 18px}.conversion-questions summary{font-size:14px;padding:14px 42px 14px 13px}.conversion-questions details p{padding:12px 13px 15px}.conversion-community>span:first-child{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.conversion-mint{animation:none;transition:none}}
+
 </style>
 </head>
 <body>
@@ -166,40 +206,38 @@ body.course-player-open{overflow:hidden}
 <article class="step"><div class="step-image-frame" data-zoom-frame><img class="step-art" src="images/start_here/FOUR%20STEPS%20TO%20YOUR%20OWN%20FROGINAL%20NFT/03%20%20MINT%20%E2%80%94%20Connect%20%26%20collect.png" alt="FROGINAL DOG mascot minting a digital collectible" loading="lazy" width="700" height="700"></div><div class="step-num">03 / MINT</div><h3>Connect & collect</h3><p>Open the official FROGINALS mint page, choose Phantom when prompted, connect your wallet, and carefully review the mint details and total cost in Phantom before approving.</p><a class="step-link" href="https://gravemint.io/mint/3678jb" target="_blank" rel="noopener noreferrer">OPEN THE FROGINALS MINT PAGE ↗</a></article>
 <article class="step"><div class="step-image-frame" data-zoom-frame><img class="step-art" src="images/start_here/FOUR%20STEPS%20TO%20YOUR%20OWN%20FROGINAL%20NFT/04%20%20YOUR%20NFT%20%E2%80%94%20Welcome%20to%20the%20pack.png" alt="FROGINAL DOG mascot celebrating its NFT" loading="lazy" width="700" height="700"></div><div class="step-num">04 / YOUR NFT</div><h3>Welcome to the pack</h3><p>Once the transaction is confirmed, your FROGINAL NFT will appear in your wallet or collectibles view. You now hold a digital collectible on Solana and can explore the community.</p></article>
 </div>
-<section class="collect-ready gravemint-ready" aria-label="Ready to mint your FROGINAL DOG">
-  <a class="gravemint-ready-link" href="https://gravemint.io/mint/3678jb" target="_blank" rel="noopener noreferrer" aria-label="Mint your FROGINAL DOG for one dollar on GraveMint">
-    <img class="gravemint-ready-art" src="images/slides/Gravemint-offer-froginals.png" alt="FROGINAL DOGS one-dollar mint offer on GraveMint" loading="lazy">
-    <span class="gravemint-ready-shade" aria-hidden="true"></span>
-    <span class="gravemint-ready-copy">
-      <span class="ready-eyebrow">YOU'VE GOT THE STEPS. WHAT'S NEXT?</span>
-      <span class="gravemint-ready-kicker">OFFICIAL FROGINAL DOGS MINT · GRAVEMINT</span>
-      <span class="gravemint-ready-title">ARE YOU READY FOR YOUR FROGINAL?<strong>FOR JUST $1.</strong></span>
-      <span class="gravemint-ready-description">Ready to mint your own digital collectible? Join the pack and mint your FROGINAL DOG for just $1 in SOL, plus network fees. Your spot in the swamp starts here.</span>
-      <span class="gravemint-ready-cta">MINT NOW ON GRAVEMINT <span aria-hidden="true">↗</span></span>
-    </span>
-  </a>
-  <div class="gravemint-ready-secondary">
-    <span>NOT READY TO MINT YET?</span>
-    <a href="info-island-nfts.html">NO — SHOW ME THE WALLET STORY ↗</a>
+<section class="conversion-hub" aria-labelledby="conversion-title">
+  <div class="conversion-hero">
+    <img class="conversion-art" src="images/slides/Gravemint-offer-froginals.png" alt="FROGINAL DOGS one-dollar mint offer on GraveMint" loading="lazy">
+    <div class="conversion-shade" aria-hidden="true"></div>
+    <div class="conversion-copy">
+      <p class="conversion-eyebrow">YOUR NEXT STEP · OFFICIAL FROGINAL DOGS MINT</p>
+      <h2 id="conversion-title">READY FOR YOUR <span>FROGINAL?</span></h2>
+      <p>Your first digital collectible is closer than you think. Join the pack and mint a FROGINAL DOG for <strong>$1 in SOL, plus network fees.</strong> Take your time, explore the answers below, and decide when you're ready.</p>
+      <a class="conversion-mint" href="https://gravemint.io/mint/3678jb" target="_blank" rel="noopener noreferrer">MINT YOUR FROGINAL — $1 <span aria-hidden="true">↗</span></a>
+      <a class="conversion-holder" href="https://obideft.github.io/froginals-prize-wheel-/" target="_blank" rel="noopener noreferrer">Already a holder? Enter the Swamp ↗</a>
+    </div>
   </div>
-</section>
-</section>
-<section class="home-swamp-gate-section" aria-labelledby="swamp-gate-title">
-<div class="home-swamp-gate">
-  <p class="home-swamp-kicker">NOT JUST A COLLECTION · IT'S YOUR PASS</p>
-  <h3 id="swamp-gate-title">READY TO ENTER THE SWAMP?</h3>
-  <p>Own at least one FROGINAL DOGS NFT in your Solana wallet to unlock the holder space. Your NFT is your pass — join the pack and claim your place.</p>
-  <div class="home-swamp-rule">1 FROGINAL DOG NFT = SWAMP ACCESS</div>
-  <div class="home-swamp-actions">
-    <a href="https://obideft.github.io/froginals-prize-wheel-/" target="_blank" rel="noopener noreferrer">I'M A HOLDER — ENTER THE SWAMP ↗</a>
-    <a class="home-swamp-secondary" href="https://gravemint.io/mint/3678jb" target="_blank" rel="noopener noreferrer">GET YOUR FROGINAL ↗</a>
+  <div class="conversion-faq">
+    <p class="conversion-faq-kicker">NOT SURE YET? WE'VE GOT ANSWERS.</p>
+    <h3>WHAT'S HOLDING YOU BACK?</h3>
+    <p class="conversion-faq-intro">Open a question to get the information you need. No pressure — explore at your own pace.</p>
+    <div class="conversion-questions">
+      <details><summary>What exactly am I buying?</summary><p>You're minting a FROGINAL DOGS digital collectible recorded on the Solana blockchain. It's part of the FROGINALS collection and community.</p></details>
+      <details><summary>Do I need a crypto wallet?</summary><p>Yes. You'll need a Solana-compatible wallet to connect and receive your NFT. Our <a href="info-island-nfts.html">wallet story and beginner guide</a> can help you get set up before minting.</p></details>
+      <details><summary>How much does it cost?</summary><p>The mint price is $1 in SOL per NFT, plus Solana network fees. Make sure your wallet has enough SOL to cover the mint and the fee. The amount of SOL equivalent to $1 can change with the market.</p></details>
+      <details><summary>I've never bought an NFT before. Is it complicated?</summary><p>You don't need experience. Follow the four steps above: set up a wallet, add SOL, connect to the official mint page, and review the transaction before approving it.</p></details>
+      <details><summary>Is this an investment? Can I make a profit?</summary><p>FROGINALS is a digital collectible and community project, not a promise of financial return. NFT values can change, and there are no guaranteed profits, resale prices, or returns. Only spend what you're comfortable risking.</p></details>
+      <details><summary>What do I get as a holder?</summary><p>Your FROGINAL is your collectible and your pass to the holder space. It connects you with the pack and holder experiences. Any specific benefits may evolve, so check the current details rather than assuming future rewards.</p></details>
+      <details><summary>How do I know the mint is safe?</summary><p>Use the official GraveMint link on this page, check the website address and transaction details in your wallet, and only approve what you understand. Never share your Secret Recovery Phrase or private keys with anyone.</p></details>
+      <details><summary>Can I join the community without buying?</summary><p>Absolutely. You can explore the collection and join our <a href="https://discord.gg/VZT9yENT2" target="_blank" rel="noopener noreferrer">Discord</a> or <a href="https://t.me/froginaldogs" target="_blank" rel="noopener noreferrer">Telegram</a> without minting.</p></details>
+    </div>
+    <div class="conversion-community">
+      <span>THE SWAMP IS BETTER WITH YOU IN IT.</span>
+      <span>Start with a hello. Bring an idea. Share a laugh. Build something real.</span>
+      <div><a href="https://discord.gg/VZT9yENT2" target="_blank" rel="noopener noreferrer">JOIN DISCORD ↗</a><a href="https://t.me/froginaldogs" target="_blank" rel="noopener noreferrer">JOIN TELEGRAM ↗</a></div>
+    </div>
   </div>
-</div>
-</section>
-<section class="final">
-<h2>THE SWAMP IS BETTER WITH YOU IN IT.</h2><p>Start with a hello. Bring an idea. Share a laugh. Build something real.</p>
-<a href="https://discord.gg/VZT9yENT2" target="_blank" rel="noopener noreferrer">JOIN THE DISCORD</a>
-<a href="https://t.me/froginaldogs" target="_blank" rel="noopener noreferrer">JOIN TELEGRAM</a>
 </section>
 </main>
 <footer><span>FROGINALS © 2026 · GOOD FROGS. GOOD DOGE.</span><span><a href="index.html">HOME</a> · <a href="nft-gallery.html">NFT GALLERY</a> · <a href="blog.html">JOURNAL</a></span></footer>
