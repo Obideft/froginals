@@ -163,4 +163,26 @@ footer{background:var(--ink);color:#eee;padding:28px 5%;display:flex;justify-con
   document.head.appendChild(tag);
 })();
 </script>
+<script id="step-image-cursor-zoom">
+(function(){
+  var frames=document.querySelectorAll('[data-zoom-frame]');
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  frames.forEach(function(frame){
+    var img=frame.querySelector('.step-art');
+    if(!img||reduced)return;
+    frame.addEventListener('pointermove',function(event){
+      if(event.pointerType==='touch')return;
+      var rect=frame.getBoundingClientRect();
+      var x=Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
+      var y=Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height));
+      var panX=(0.5-x)*24;
+      var panY=(0.5-y)*24;
+      img.style.transform='translate3d('+panX+'px,'+panY+'px,0) scale(1.72)';
+    });
+    frame.addEventListener('pointerleave',function(){
+      img.style.transform='translate3d(0,0,0) scale(1.12)';
+    });
+  });
+})();
+</script>
 </body></html>
