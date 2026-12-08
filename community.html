@@ -19,7 +19,7 @@ h1{font-size:clamp(30px,5vw,54px);line-height:1.08;letter-spacing:-.045em;margin
 .discord-title{display:inline-flex;align-items:center;gap:10px;margin-top:25px;padding:9px 13px;border:1px solid #4553d5;background:#111632;color:#dfe2ff;font:600 10px var(--mono);letter-spacing:.09em}.discord-mark{display:grid;place-items:center;width:24px;height:20px;border-radius:6px;background:#5865f2;color:white;font:700 12px var(--body)}
 .table-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:44px 0 13px}.table-heading h2{margin:0;font-size:19px;letter-spacing:-.02em}.table-heading span{color:var(--muted);font:9px var(--mono);letter-spacing:.08em}
 .table-wrap{overflow-x:auto;border:1px solid var(--line);background:linear-gradient(145deg,#0c1011,#07090a);box-shadow:0 18px 60px rgba(0,0,0,.28)}
-table{width:100%;min-width:650px;border-collapse:collapse;text-align:left}thead{background:#111719}th{padding:15px 17px;color:#9ba9a2;font:600 9px var(--mono);letter-spacing:.11em;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:18px 17px;border-bottom:1px solid #1b2224;font-size:13px;vertical-align:middle}tbody tr:last-child td{border-bottom:0}.empty{text-align:center;padding:44px 20px!important}.empty strong{display:block;color:var(--green);font:600 11px var(--mono);letter-spacing:.07em}.empty span{display:block;max-width:560px;margin:10px auto 0;color:var(--muted);font-size:12px;line-height:1.6}
+.member-cell{display:flex;align-items:center;gap:12px;min-width:190px}.member-avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#1b2522;border:1px solid #34423b}.member-cell strong{font-size:13px}.discord-user{font:11px var(--mono);color:#b9c4ff}.member-badge{display:inline-flex;padding:7px 9px;border:1px solid #8b6d25;background:#28200b;color:#ffd447;font:600 9px var(--mono);letter-spacing:.04em}.no-badge{color:#6f7b75}table{width:100%;min-width:650px;border-collapse:collapse;text-align:left}thead{background:#111719}th{padding:15px 17px;color:#9ba9a2;font:600 9px var(--mono);letter-spacing:.11em;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:18px 17px;border-bottom:1px solid #1b2224;font-size:13px;vertical-align:middle}tbody tr:last-child td{border-bottom:0}.empty{text-align:center;padding:44px 20px!important}.empty strong{display:block;color:var(--green);font:600 11px var(--mono);letter-spacing:.07em}.empty span{display:block;max-width:560px;margin:10px auto 0;color:var(--muted);font-size:12px;line-height:1.6}
 .join{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:25px;padding:19px 20px;border:1px solid #244a38;background:#0a1510}.join strong{display:block;font-size:16px}.join p{margin:5px 0 0;color:var(--muted);font-size:12px}.join a{flex:none;padding:12px 15px;background:var(--green);color:#03120b;font:700 9px var(--mono);text-decoration:none}
 footer{border-top:1px solid var(--line);padding:20px 5%;color:#75827b;font:9px var(--mono)}.footer-inner{width:min(1120px,100%);margin:auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:700px){header{position:relative;flex-wrap:wrap}.brand{width:95px;min-width:75px}.menu-toggle{display:block;margin-left:auto}.nav{display:none;width:100%;justify-content:center;padding-top:10px}.nav.open{display:flex}.nav a{font-size:7px;padding:9px}.table-heading{align-items:flex-start;flex-direction:column}.join{align-items:flex-start;flex-direction:column}.join a{width:100%;text-align:center}main{padding-top:48px}}@media(max-width:460px){.brand{width:78px;min-width:65px}}
@@ -38,18 +38,29 @@ footer{border-top:1px solid var(--line);padding:20px 5%;color:#75827b;font:9px v
 <h1>THE DISCORD<br>COMMUNITY.</h1>
 <p class="intro">Meet the people making the swamp what it is. This is the FROGINALS member board — a place to showcase <strong>Discord members and the badges they earn inside our server.</strong></p>
 <div class="discord-title"><span class="discord-mark">◉</span> DISCORD COMMUNITY MEMBERS</div>
-<div class="table-heading"><h2>MEMBERS &amp; ACHIEVEMENTS</h2><span>MEMBER BADGES · DISCORD</span></div>
+<div class="table-heading"><h2>MEMBERS &amp; ACHIEVEMENTS</h2><span id="memberCount">LOADING DISCORD MEMBERS…</span></div>
 <div class="table-wrap">
 <table aria-label="FROGINALS Discord members and badges">
 <thead><tr><th>MEMBER</th><th>DISCORD</th><th>BADGES EARNED</th></tr></thead>
-<tbody><tr><td class="empty" colspan="3"><strong>THE MEMBER BOARD IS GETTING READY</strong><span>Member names and earned badges will appear here once the Discord achievements are connected. For now, this page is the home for the community showcase.</span></td></tr></tbody>
+<tbody id="membersBody"><tr><td class="empty" colspan="3"><strong>CONNECTING TO DISCORD</strong><span>Loading the live FROGINALS server member list…</span></td></tr></tbody>
 </table>
 </div>
 <section class="join"><div><strong>YOUR PLACE IN THE SWAMP STARTS ON DISCORD.</strong><p>Join the server, meet the community and start earning your badges.</p></div><a href="https://discord.gg/mWdk9UwCyA" target="_blank" rel="noopener noreferrer">JOIN THE DISCORD ↗</a></section>
 </main>
 <footer><div class="footer-inner"><span>FROGINALS © 2026 · GOOD FROGS. GOOD DOGE. GOOD PEOPLE.</span><span>COMMUNITY · DISCORD · ACHIEVEMENTS</span></div></footer>
 <script>
-(()=>{const button=document.getElementById('menuToggle'),nav=document.getElementById('mainNav');if(button&&nav){button.addEventListener('click',()=>{const open=nav.classList.toggle('open');button.setAttribute('aria-expanded',String(open));});nav.addEventListener('click',event=>{if(event.target.closest('a')&&window.matchMedia('(max-width:700px)').matches){nav.classList.remove('open');button.setAttribute('aria-expanded','false');}});}})();
+(()=>{const button=document.getElementById('menuToggle'),nav=document.getElementById('mainNav');if(button&&nav){button.addEventListener('click',()=>{const open=nav.classList.toggle('open');button.setAttribute('aria-expanded',String(open));});nav.addEventListener('click',event=>{if(event.target.closest('a')&&window.matchMedia('(max-width:700px)').matches){nav.classList.remove('open');button.setAttribute('aria-expanded','false');}});}
+const body=document.getElementById('membersBody'),count=document.getElementById('memberCount');
+const esc=value=>String(value==null?'':value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+function empty(title,message){body.innerHTML='<tr><td class="empty" colspan="3"><strong>'+esc(title)+'</strong><span>'+esc(message)+'</span></td></tr>';count.textContent='MEMBERS · DISCORD';}
+async function loadMembers(){try{const response=await fetch('/api/discord-members',{headers:{Accept:'application/json'}});const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||'Could not load Discord members.');
+const members=Array.isArray(data.members)?data.members:[];count.textContent=members.length.toLocaleString()+' MEMBERS · DISCORD';
+if(!members.length){empty('THE SERVER IS WAITING FOR ITS CREW','No public member profiles were returned by Discord yet. Check bot access and try again.');return;}
+body.innerHTML=members.map(member=>'<tr><td><div class="member-cell"><img class="member-avatar" src="'+esc(member.avatar)+'" alt="" loading="lazy"><strong>'+esc(member.display_name)+'</strong></div></td><td><span class="discord-user">@'+esc(member.username)+'</span></td><td>'+(member.is_holder?'<span class="member-badge">FROGINAL HOLDER</span>':'<span class="no-badge">—</span>')+'</td></tr>').join('');
+if(!data.complete)count.textContent+=' · FIRST 20,000';}
+catch(error){empty('DISCORD CONNECTION NEEDS ATTENTION',error.message+' Check the bot token and Server Members Intent in Discord Developer Portal.');}}
+loadMembers();
+})();
 </script>
 </body>
 </html>
