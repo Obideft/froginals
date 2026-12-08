@@ -151,7 +151,7 @@ footer{background:var(--ink);color:#eee;padding:28px 5%;display:flex;justify-con
  function onReady(e){
   videos=(e.target.getPlaylist()||[]).slice(0,3);
   if(videos.length!==3){loading.textContent='PLEASE CHECK THAT THE SWAMP SCHOOL PLAYLIST CONTAINS EXACTLY 3 VIDEOS.';return;}
-  apiReady=true;e.target.cueVideoById(videos[0]);render();
+  apiReady=true;videos.forEach(function(id,i){var thumb=document.querySelector('[data-course-index="'+i+'"] .course-thumb');if(thumb)thumb.style.backgroundImage='linear-gradient(135deg,rgba(23,23,23,.12),rgba(23,23,23,.35)),url(https://img.youtube.com/vi/'+id+'/hqdefault.jpg)';});e.target.cueVideoById(videos[0]);render();
  }
  function onState(e){
   if(e.data===YT.PlayerState.PLAYING)shell.classList.add('is-ready');
