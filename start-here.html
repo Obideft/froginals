@@ -217,7 +217,7 @@ body.course-player-open{overflow:hidden}
    if(i===0||completed.has(i-1))playLesson(i);
   });
  });
- exitButton.addEventListener('click',function(){shell.hidden=true;document.body.classList.remove('course-player-open');});\n prev.addEventListener('click',function(){if(current>0)playLesson(current-1);});
+ exitButton.addEventListener('click',function(){if(playerReady)player.pauseVideo();shell.hidden=true;document.body.classList.remove('course-player-open');});\n prev.addEventListener('click',function(){if(current>0)playLesson(current-1);});
  next.addEventListener('click',function(){if(completed.has(current)&&current<2)playLesson(current+1);});
  window.onYouTubeIframeAPIReady=function(){apiLoaded=true;startPlayer();};
  var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';tag.async=true;document.head.appendChild(tag);
