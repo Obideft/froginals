@@ -14,12 +14,13 @@ a{color:inherit}.topbar{background:var(--ink);color:white;padding:10px 5%;displa
 header{background:var(--orange);border-bottom:var(--line);padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:20px;position:sticky;top:0;z-index:10}
 .brand{position:relative;display:block;align-self:stretch;width:clamp(110px,15vw,165px);min-width:90px;flex-shrink:0;z-index:7}.brand img{position:absolute;display:block;width:175%;max-width:none;height:auto;left:0;top:2px;object-fit:contain;object-position:top left;transform-origin:top left;filter:drop-shadow(4px 5px 0 rgba(23,23,23,.2))}.nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.nav a{font:8px/1.5 var(--pixel);text-decoration:none;padding:11px 13px;border:2px solid var(--ink);background:var(--gold);box-shadow:3px 3px var(--ink)}.nav a.primary{background:var(--ink);color:var(--gold)}
 main{max-width:1180px;margin:auto;padding:34px 22px 80px}.eyebrow{font:9px/1.8 var(--pixel);letter-spacing:.5px;color:#a34c00}.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--orange);border:3px solid var(--ink);border-radius:18px;box-shadow:7px 7px var(--ink);padding:clamp(26px,4vw,48px);margin:14px 0 58px;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.62fr);gap:24px;align-items:center;text-align:left}.hero-copy{min-width:0}.hero-kicker{font:8px/1.8 var(--pixel);letter-spacing:.5px;margin:0 0 16px}.hero h1{font:clamp(23px,4vw,43px)/1.3 var(--pixel);margin:0 0 14px;max-width:760px;letter-spacing:0;color:#fff}.hero h1 span{color:#fff}.hero p{max-width:660px;margin:0;font-size:clamp(14px,1.5vw,17px);font-weight:600;line-height:1.6;color:#fff}.hero-art{display:block;width:100%;max-width:340px;max-height:360px;object-fit:contain;object-position:center right;justify-self:end;margin:0 0 0 auto;filter:none;animation:mascotFade 4.2s ease-in-out infinite}@keyframes mascotFade{0%,100%{opacity:.72}50%{opacity:1}}.benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:23px}.benefit{background:rgba(23,23,23,.9);color:#fff;border:1.5px solid rgba(255,255,255,.75);border-radius:9px;padding:12px 13px;min-width:0}.benefit strong{display:block;color:var(--gold);font-size:12px;margin-bottom:5px}.benefit span{display:block;font-size:11px;line-height:1.45;color:#fff}.hero-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:25px;align-items:center}.hero-actions a{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:68px;padding:18px 27px;border:3px solid var(--gold);border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-size:clamp(12px,1.15vw,15px);font-weight:900;letter-spacing:.6px;text-transform:uppercase;box-shadow:0 0 0 3px var(--ink),5px 6px 0 rgba(0,0,0,.42);text-shadow:1px 2px 0 rgba(0,0,0,.3);transition:background .18s,color .18s,border-color .18s,box-shadow .18s;transform-origin:center}.hero-actions a.primary-cta{animation:gravemintCtaWiggle 3.2s ease-in-out infinite}.hero-actions a:hover,.hero-actions a:focus-visible{background:var(--gold);color:var(--ink);border-color:#fff1a6;box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--gold),0 0 28px 9px rgba(255,212,71,.7),6px 7px 0 var(--ink);text-shadow:none;transform:translateY(-3px) scale(1.07)}.hero-actions a.primary-cta:hover,.hero-actions a.primary-cta:focus-visible{animation:none}.hero-actions a span{font-size:1.3em;transition:transform .18s}.hero-actions a:hover span,.hero-actions a:focus-visible span{transform:translate(3px,-2px)}@keyframes gravemintCtaWiggle{0%,84%,100%{transform:rotate(0) scale(1)}86%{transform:rotate(-2deg) scale(1.035)}89%{transform:rotate(2deg) scale(1.035)}92%{transform:rotate(-1.5deg) scale(1.035)}95%{transform:rotate(1.5deg) scale(1.035)}}
+.video-journey{margin:0 0 72px;padding:clamp(22px,4vw,42px);background:var(--ink);color:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:7px 7px var(--orange)}.video-journey .eyebrow{color:var(--gold);margin-bottom:10px}.video-journey .section-title{color:#fff;margin-bottom:10px}.video-journey .section-intro{color:#e8e1d7;margin-bottom:24px;max-width:780px}.video-player-shell{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#080808;border:3px solid var(--gold);border-radius:13px;box-shadow:0 0 0 3px rgba(255,212,71,.15)}.video-player{position:absolute;inset:0;width:100%;height:100%}.video-player iframe{display:block;width:100%;height:100%;border:0}.video-player-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;background:linear-gradient(135deg,#171717,#30200f);color:var(--gold);font:clamp(9px,1.4vw,13px)/1.8 var(--pixel);pointer-events:none}.video-player-shell.is-ready .video-player-loading{display:none}.video-slider-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px}.video-nav-button{min-height:50px;padding:12px 17px;border:2px solid var(--gold);border-radius:8px;background:var(--orange);color:var(--ink);font:9px/1.6 var(--pixel);cursor:pointer;box-shadow:3px 3px 0 var(--gold);transition:transform .18s,background .18s,box-shadow .18s}.video-nav-button:hover:not(:disabled),.video-nav-button:focus-visible:not(:disabled){background:var(--gold);transform:translateY(-2px);box-shadow:4px 5px 0 var(--orange);outline:none}.video-nav-button:disabled{opacity:.42;cursor:not-allowed}.video-count{color:#fff;text-align:center;font:9px/1.8 var(--pixel);letter-spacing:.3px}.video-journey-note{margin:16px 0 0;text-align:center;color:#d6c7a8;font-size:11px;font-weight:700;letter-spacing:.7px}.video-journey-note:before{content:"";display:inline-block;width:20px;height:2px;background:var(--gold);vertical-align:middle;margin-right:9px}
 .section-title{font:clamp(17px,3vw,25px)/1.6 var(--pixel);margin:0 0 14px}.section-intro{font-size:17px;line-height:1.7;max-width:760px;margin:0 0 28px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0 72px}.step{background:white;border:var(--line);border-radius:14px;padding:22px 18px;box-shadow:5px 5px var(--ink);min-height:210px}.step-num{font:10px var(--pixel);color:#a34c00}.step h3{font-size:19px;margin:17px 0 8px}.step p{font-size:14px;line-height:1.65;margin:0;color:#49433c}
 .routes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:25px 0 72px}.route{border:var(--line);border-radius:16px;padding:25px;background:var(--gold);box-shadow:6px 6px var(--ink);display:flex;flex-direction:column;align-items:flex-start;min-height:255px}.route:nth-child(2){background:var(--green)}.route:nth-child(3){background:#d8dcff}.route:nth-child(4){background:#ffd6ef}.route .tag{font:8px/1.8 var(--pixel);background:var(--ink);color:white;padding:7px 9px}.route h3{font:clamp(14px,2vw,18px)/1.6 var(--pixel);margin:18px 0 10px}.route p{font-size:15px;line-height:1.65;margin:0 0 20px;max-width:500px}.route a{margin-top:auto;display:inline-block;text-decoration:none;font:9px/1.7 var(--pixel);background:var(--ink);color:white;padding:12px 14px;border-radius:5px}
 .safety{background:var(--ink);color:white;padding:28px;border-radius:16px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;margin:0 0 50px}.safety .icon{font-size:30px}.safety h3{font:11px/1.8 var(--pixel);color:var(--gold);margin:0 0 10px}.safety p{margin:0;color:#e8e1d7;line-height:1.7;font-size:14px}.final{text-align:center;background:var(--orange);border:var(--line);border-radius:18px;padding:35px 20px;box-shadow:7px 7px var(--ink)}.final h2{font:clamp(16px,3vw,24px)/1.7 var(--pixel);margin:0 0 15px}.final p{font-weight:600;line-height:1.7}.final a{display:inline-block;margin:10px 6px;padding:14px 17px;background:var(--ink);color:var(--gold);text-decoration:none;font:9px/1.7 var(--pixel);border:2px solid var(--ink)}
 footer{background:var(--ink);color:#eee;padding:28px 5%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:12px}footer a{color:var(--gold)}
-@media(max-width:850px){.steps{grid-template-columns:repeat(2,1fr)}header{align-items:center}.nav{justify-content:flex-end}.brand{width:clamp(110px,15vw,165px);min-width:90px}.brand img{width:175%}.hero{grid-template-columns:minmax(0,1fr) 155px}.benefits{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){header{min-height:72px;padding:14px 12px;overflow:visible}.brand{width:95px;min-width:75px}.brand img{width:175%;top:2px}.nav{gap:7px}.nav a{font-size:7px;padding:9px}.hero{grid-template-columns:1fr;gap:10px;padding:25px 22px;margin-top:8px}.hero-art{display:none}.hero h1{font-size:clamp(22px,7vw,34px);letter-spacing:0}.hero p{font-size:14px}.benefits{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-actions{gap:12px}.hero-actions a{width:100%;min-height:62px;padding:16px 18px;font-size:12px}.steps,.routes{grid-template-columns:1fr}.step{min-height:0}.safety{grid-template-columns:1fr}.final a{display:block;margin:10px auto;max-width:300px}}
+@media(max-width:850px){.video-journey{padding:24px}.steps{grid-template-columns:repeat(2,1fr)}header{align-items:center}.nav{justify-content:flex-end}.brand{width:clamp(110px,15vw,165px);min-width:90px}.brand img{width:175%}.hero{grid-template-columns:minmax(0,1fr) 155px}.benefits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.video-journey{padding:18px;margin-bottom:58px}.video-slider-controls{gap:8px;flex-wrap:wrap}.video-nav-button{flex:1 1 calc(50% - 8px);font-size:8px;padding:11px 8px}.video-count{order:-1;width:100%}.video-journey-note{font-size:9px;line-height:1.7}header{min-height:72px;padding:14px 12px;overflow:visible}.brand{width:95px;min-width:75px}.brand img{width:175%;top:2px}.nav{gap:7px}.nav a{font-size:7px;padding:9px}.hero{grid-template-columns:1fr;gap:10px;padding:25px 22px;margin-top:8px}.hero-art{display:none}.hero h1{font-size:clamp(22px,7vw,34px);letter-spacing:0}.hero p{font-size:14px}.benefits{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-actions{gap:12px}.hero-actions a{width:100%;min-height:62px;padding:16px 18px;font-size:12px}.steps,.routes{grid-template-columns:1fr}.step{min-height:0}.safety{grid-template-columns:1fr}.final a{display:block;margin:10px auto;max-width:300px}}
 @media(max-width:460px){.brand{width:78px;min-width:65px}.brand img{width:175%}.benefits{gap:8px}.benefit{padding:10px}.hero-actions a{flex:1 1 145px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-art{animation:none;opacity:1}.hero-actions a.primary-cta{animation:none;transition:none}}
 </style>
@@ -45,6 +46,21 @@ footer{background:var(--ink);color:#eee;padding:28px 5%;display:flex;justify-con
 <div class="hero-actions"><a class="primary-cta" href="https://gravemint.io/mint/3678jb" target="_blank" rel="noopener noreferrer">GAIN ACCESS NOW <span aria-hidden="true">↗</span></a><a href="nft-gallery.html">TAKE A TOUR IN THE SWAMP <span aria-hidden="true">↗</span></a></div>
 </div>
 <img class="hero-art" src="images/FROGINAL-DOG-MASCOT-WAVING-02.png" alt="FROGINAL DOG mascot waving">
+</section>
+<section class="video-journey" aria-labelledby="video-journey-title">
+<div class="eyebrow">START AT THE BEGINNING · SWAMP SCHOOL</div>
+<h2 class="section-title" id="video-journey-title">THE FROGINALS VIDEO JOURNEY</h2>
+<p class="section-intro">New to the Swamp? Watch the story unfold, from the early days to the latest chapter. Take it one video at a time.</p>
+<div class="video-player-shell">
+<div id="froginal-video-player" class="video-player" aria-label="FROGINALS YouTube playlist player"></div>
+<div class="video-player-loading" id="froginal-video-loading">LOADING THE SWAMP VIDEOS…</div>
+</div>
+<div class="video-slider-controls">
+<button type="button" id="froginal-video-prev" class="video-nav-button" aria-label="Play previous video" disabled>← PREVIOUS VIDEO</button>
+<span id="froginal-video-count" class="video-count" aria-live="polite">PREPARING PLAYLIST…</span>
+<button type="button" id="froginal-video-next" class="video-nav-button" aria-label="Play next video" disabled>NEXT VIDEO →</button>
+</div>
+<p class="video-journey-note">FOLLOW THE JOURNEY: OLDEST VIDEO FIRST, NEWEST VIDEO LAST.</p>
 </section>
 <section>
 <div class="eyebrow">THE EASY WAY IN</div><h2 class="section-title">FOUR STEPS. YOUR OWN PACE.</h2>
@@ -74,4 +90,66 @@ footer{background:var(--ink);color:#eee;padding:28px 5%;display:flex;justify-con
 </section>
 </main>
 <footer><span>FROGINALS © 2026 · GOOD FROGS. GOOD DOGE.</span><span><a href="index.html">HOME</a> · <a href="nft-gallery.html">NFT GALLERY</a> · <a href="blog.html">JOURNAL</a></span></footer>
+<script>
+(function(){
+  var playlistId='PLZ5wEP2iGJ4I';
+  var player=null;
+  var orderedVideos=[];
+  var ready=false;
+  var playerShell=document.querySelector('.video-player-shell');
+  var counter=document.getElementById('froginal-video-count');
+  var previous=document.getElementById('froginal-video-prev');
+  var next=document.getElementById('froginal-video-next');
+  var loading=document.getElementById('froginal-video-loading');
+  function updateControls(){
+    if(!player||!ready)return;
+    var index=player.getPlaylistIndex();
+    if(typeof index!=='number'||index<0)index=0;
+    counter.textContent='VIDEO '+(index+1)+' OF '+orderedVideos.length;
+    previous.disabled=orderedVideos.length<2||index<=0;
+    next.disabled=orderedVideos.length<2||index>=orderedVideos.length-1;
+  }
+  function onYouTubeIframeAPIReady(){
+    player=new YT.Player('froginal-video-player',{
+      width:'100%',height:'100%',
+      playerVars:{listType:'playlist',list:playlistId,controls:1,rel:0,playsinline:1,iv_load_policy:3},
+      events:{
+        onReady:function(event){
+          var ids=event.target.getPlaylist()||[];
+          if(!ids.length){
+            loading.textContent='THE PLAYLIST COULD NOT BE LOADED. OPEN IT ON YOUTUBE.';
+            counter.textContent='PLAYLIST UNAVAILABLE';
+            return;
+          }
+          orderedVideos=ids.slice().reverse();
+          event.target.loadPlaylist({playlist:orderedVideos,index:0});
+          ready=true;
+          playerShell.classList.add('is-ready');
+          updateControls();
+        },
+        onStateChange:function(){updateControls();},
+        onError:function(){
+          loading.textContent='THIS VIDEO IS UNAVAILABLE. TRY THE PLAYLIST ON YOUTUBE.';
+          playerShell.classList.remove('is-ready');
+        }
+      }
+    });
+  }
+  previous.addEventListener('click',function(){
+    if(!ready)return;
+    player.previousVideo();
+    window.setTimeout(updateControls,350);
+  });
+  next.addEventListener('click',function(){
+    if(!ready)return;
+    player.nextVideo();
+    window.setTimeout(updateControls,350);
+  });
+  window.onYouTubeIframeAPIReady=onYouTubeIframeAPIReady;
+  var tag=document.createElement('script');
+  tag.src='https://www.youtube.com/iframe_api';
+  tag.async=true;
+  document.head.appendChild(tag);
+})();
+</script>
 </body></html>
