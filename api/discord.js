@@ -243,7 +243,31 @@ async function discordMembers(req, res) {
       const response = await fetch(endpoint, { headers: { Authorization: 'Bot ' + token, Accept: 'application/json' }, signal: AbortSignal.timeout(12000) });
       if (!response.ok) {
         const detail = await response.text();
-        console.error('Discord member directory:', response.status, detail.slice(0, 300));
+        if (response.status === 401 || response.status === 403) {
+          try {
+            const headers = { Authorization: 'Bot ' + token, Accept: 'application/json' };
+            const [identityResponse, guildResponse] = await Promise.all([
+              fetch('https://discord.com/api/v10/users/@me', { headers, signal: AbortSignal.timeout(8000) }),
+              fetch('https://discord.com/api/v10/guilds/' + encodeURIComponent(guildId), { headers, signal: AbortSignal.timeout(8000) })
+            ]);
+            const identity = identityResponse.ok ? await identityResponse.json() : null;
+            const guild = guildResponse.ok ? await guildResponse.json() : null;
+            console.error('Discord member access diagnostic:', JSON.stringify({
+              botIdentityStatus: identityResponse.status,
+              botUsername: identity?.username || null,
+              botId: identity?.id || null,
+              configuredGuildId: guildId,
+              guildAccessStatus: guildResponse.status,
+              guildName: guild?.name || null,
+              memberListStatus: response.status,
+              memberListError: detail.slice(0, 200)
+            }));
+          } catch (diagnosticError) {
+            console.error('Discord member access diagnostic failed:', diagnosticError.message);
+          }
+        } else {
+          console.error('Discord member directory:', response.status, detail.slice(0, 300));
+        }
         if (response.status === 401 || response.status === 403) return send(res, 502, { success: false, error: 'Discord denied member-list access. Check the bot token and enable Server Members Intent in the Discord Developer Portal.' });
         return send(res, 502, { success: false, error: 'Discord could not return the server member list. Please try again shortly.' });
       }
