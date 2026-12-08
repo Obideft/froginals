@@ -205,8 +205,18 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
 .gravemint-hero-title{font:800 clamp(25px,4vw,55px)/1.18 var(--pixel);letter-spacing:-1.5px;text-shadow:3px 4px 0 rgba(0,0,0,.35)}
 .gravemint-hero-title strong{color:#ffd447;font-weight:inherit}
 .gravemint-hero-description{max-width:540px;margin-top:16px;font-size:clamp(13px,1.35vw,17px);font-weight:600;line-height:1.55;text-shadow:0 2px 8px rgba(0,0,0,.45)}
-.gravemint-hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:22px;min-height:48px;padding:13px 20px;border:2px solid #171717;border-radius:9px;background:#ffd447;color:#171717;box-shadow:4px 4px 0 #171717;font:800 10px/1.4 var(--body);letter-spacing:.45px;transition:transform .2s,background .2s,box-shadow .2s}
-.gravemint-hero-link:hover .gravemint-hero-cta{transform:translate(2px,2px);background:#ffe27a;box-shadow:2px 2px 0 #171717}
+@keyframes gravemintCtaWiggle{
+  0%,84%,100%{transform:rotate(0) scale(1)}
+  86%{transform:rotate(-2deg) scale(1.035)}
+  89%{transform:rotate(2deg) scale(1.035)}
+  92%{transform:rotate(-1.5deg) scale(1.035)}
+  95%{transform:rotate(1.5deg) scale(1.035)}
+}
+.gravemint-hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:14px;margin-top:24px;min-height:62px;padding:17px 30px;border:3px solid #ffd447;border-radius:12px;background:#171717;color:#fff;font:900 clamp(12px,1.15vw,15px)/1.35 var(--body);letter-spacing:.7px;text-transform:uppercase;box-shadow:0 0 0 3px #171717,5px 6px 0 rgba(0,0,0,.42);text-shadow:1px 2px 0 rgba(0,0,0,.3);animation:gravemintCtaWiggle 3.2s ease-in-out infinite;transform-origin:center;transition:background .18s,color .18s,border-color .18s,box-shadow .18s}
+.gravemint-hero-cta span{font-size:1.3em;transition:transform .18s}
+.gravemint-hero-link:hover .gravemint-hero-cta,.gravemint-hero-link:focus-visible .gravemint-hero-cta{background:#ffd447;color:#171717;border-color:#fff1a6;box-shadow:0 0 0 3px #171717,0 0 0 6px #ffd447,0 0 28px 9px rgba(255,212,71,.7),6px 7px 0 #171717;text-shadow:none;animation:none;transform:translateY(-3px) scale(1.07)}
+.gravemint-hero-link:hover .gravemint-hero-cta span,.gravemint-hero-link:focus-visible .gravemint-hero-cta span{transform:translate(3px,-2px)}
+@media(prefers-reduced-motion:reduce){.gravemint-hero-cta{animation:none;transition:none}}
 @media(max-width:700px){
   .gravemint-hero-link img{width:100%;height:auto;max-height:none;min-height:300px;object-fit:cover;object-position:center}
   .gravemint-hero-shade{background:linear-gradient(90deg,rgba(12,12,16,.88),rgba(12,12,16,.58))}
@@ -214,7 +224,7 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
   .gravemint-hero-kicker{font-size:7px;letter-spacing:.7px;margin-bottom:12px}
   .gravemint-hero-title{font-size:clamp(22px,6.6vw,34px);line-height:1.3}
   .gravemint-hero-description{max-width:440px;margin-top:12px;font-size:13px;line-height:1.45}
-  .gravemint-hero-cta{min-height:44px;margin-top:16px;padding:11px 15px;font-size:9px}
+  .gravemint-hero-cta{min-height:54px;margin-top:18px;padding:14px 20px;font-size:11px;gap:10px;border-width:3px}
 }
 @media(max-width:380px){
   .gravemint-hero-link img{min-height:320px}
