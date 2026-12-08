@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171717">
+<title>Before You Mint — FROGINALS</title>
+<meta name="description" content="A quick, friendly wallet and NFT readiness check before minting your FROGINAL digital collectible.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#ff7900;--gold:#ffd447;--ink:#171717;--cream:#fff1d6;--green:#b9f36a;--pixel:"Press Start 2P",monospace;--body:"Space Grotesk",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body)}
+.topbar{padding:11px 5%;background:var(--ink);color:#fff;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:700}.topbar a{color:var(--gold);text-decoration:none}
+main{width:min(850px,calc(100% - 36px));margin:42px auto 70px}
+.panel{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:clamp(22px,5vw,48px);box-shadow:7px 7px var(--ink)}
+.eyebrow{font:9px/1.8 var(--pixel);color:#a34c00}
+h1{font:clamp(22px,4vw,36px)/1.55 var(--pixel);margin:15px 0}
+.intro{font-size:17px;line-height:1.75;color:#403a32}
+.explain{margin:25px 0;padding:20px;border-left:5px solid var(--orange);background:#fff1d6;font-size:15px;line-height:1.75}
+h2{font:12px/1.8 var(--pixel);margin:30px 0 15px}
+.pledges{display:grid;gap:11px}
+.pledge{display:flex;align-items:flex-start;gap:13px;padding:16px;border:2px solid #d8cdbb;border-radius:10px;background:#fff;cursor:pointer;transition:border-color .18s,background .18s}
+.pledge:has(input:checked){border-color:#548b20;background:#f3ffe7}
+.pledge input{width:21px;height:21px;flex:0 0 auto;margin:2px 0 0;accent-color:#548b20}
+.pledge span{font-size:15px;line-height:1.65;font-weight:600}
+.pledge strong{display:block;margin-bottom:3px}
+.note{font-size:12px;line-height:1.65;color:#62594d;margin:17px 0 0}
+.actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:13px;margin-top:30px}
+.actions a,.actions button{min-height:54px;padding:14px 19px;border:2px solid var(--ink);border-radius:8px;font:9px/1.8 var(--pixel);text-align:center;text-decoration:none}
+.back{background:transparent;color:var(--ink)}
+.mint{background:var(--orange);color:var(--ink);cursor:pointer;box-shadow:4px 4px var(--ink);transition:transform .18s,background .18s}
+.mint:disabled{background:#d4d0c9;color:#777;border-color:#999;box-shadow:none;cursor:not-allowed}
+.mint:not(:disabled):hover{background:var(--gold);transform:translateY(-2px)}
+.status{text-align:center;min-height:22px;margin:14px 0 0;font-size:12px;font-weight:700;color:#62594d}
+footer{text-align:center;padding:24px;background:var(--ink);color:#eee;font-size:12px}footer a{color:var(--gold)}
+@media(max-width:560px){.actions{flex-direction:column}.actions a,.actions button{width:100%}.topbar{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="topbar"><span>FROGINALS · YOUR FIRST COLLECTIBLE</span><a href="start-here.html">← BACK TO START HERE</a></div>
+<main>
+<section class="panel">
+<div class="eyebrow">THE SWAMP'S VERY OFFICIAL-LOOKING CHECKLIST</div>
+<h1>BEFORE YOU MINT, LET'S GET WALLET-WISE.</h1>
+<p class="intro">An NFT is a digital token recorded on a blockchain. It can represent a collectible, like a FROGINAL DOG. Your wallet lets you manage your digital assets and approve transactions. That's the simple version — now let's make sure you're comfortable with the basics.</p>
+<div class="explain"><strong>One important distinction:</strong> your wallet address is public, a bit like an account number. Your Secret Recovery Phrase and private keys are secret — they control access to your wallet. Never share them. FROGINALS will never ask you for them.</div>
+<h2>THE FROGINAL MINT-READY PROMISE</h2>
+<p class="intro">Tick each promise when you've read it and understand it. This is a friendly checklist, not a legal agreement or a test. No pressure to mint.</p>
+<div class="pledges">
+<label class="pledge"><input type="checkbox" class="pledge-check"><span><strong>01 · I KNOW WHAT I'M COLLECTING.</strong>I understand an NFT is a blockchain-based digital collectible. Its value can change, and nobody is promising me a profit or resale value.</span></label>
+<label class="pledge"><input type="checkbox" class="pledge-check"><span><strong>02 · MY SECRET PHRASE STAYS SECRET.</strong>I will never share my Secret Recovery Phrase or private keys with anyone — not in a DM, website, screenshot, or support chat.</span></label>
+<label class="pledge"><input type="checkbox" class="pledge-check"><span><strong>03 · NO SEED PHRASE ON THE FRIDGE, BRO.</strong>I'll keep my recovery phrase backed up privately and securely offline — not on a fridge, sticky note in public, or random gadget. I'll follow my wallet provider's security guidance.</span></label>
+<label class="pledge"><input type="checkbox" class="pledge-check"><span><strong>04 · I WILL KEEP MY WALLET DETAILS SAFE.</strong>I know my public wallet address is not my recovery phrase. I'll protect my wallet access and keep a secure backup so I can recover it if needed.</span></label>
+<label class="pledge"><input type="checkbox" class="pledge-check"><span><strong>05 · I CHECK BEFORE I CLICK.</strong>I'll verify I'm on the official mint page, check the NFT price and network fee, and read the transaction in my wallet before I approve anything.</span></label>
+<label class="pledge"><input type="checkbox" class="pledge-check"><span><strong>06 · I'M IN CONTROL.</strong>I know minting is optional. I can stop, disconnect, or leave the page if something looks unfamiliar or doesn't feel right.</span></label>
+</div>
+<p class="note">Quick reminder: never enter your recovery phrase into a mint website. Connecting your wallet should not require revealing it. Only approve transactions you understand.</p>
+<div class="actions">
+<a class="back" href="start-here.html">← BACK TO THE GUIDE</a>
+<button class="mint" id="mint-button" type="button" disabled>I'M MINT-READY — LET'S GO!</button>
+</div>
+<p class="status" id="pledge-status" aria-live="polite">0 OF 6 PROMISES CHECKED · TAKE YOUR TIME.</p>
+</section>
+</main>
+<footer>FROGINALS © 2026 · GOOD FROGS. GOOD DOGE. · <a href="index.html">HOME</a></footer>
+<script>
+(function(){
+ var checks=Array.from(document.querySelectorAll('.pledge-check'));
+ var button=document.getElementById('mint-button');
+ var status=document.getElementById('pledge-status');
+ function update(){
+  var count=checks.filter(function(check){return check.checked;}).length;
+  button.disabled=count!==checks.length;
+  status.textContent=count+' OF '+checks.length+' PROMISES CHECKED'+(count===checks.length?' · SWAMP-READY!':' · TAKE YOUR TIME.');
+ }
+ checks.forEach(function(check){check.addEventListener('change',update);});
+ button.addEventListener('click',function(){
+  if(button.disabled)return;
+  window.location.href='https://gravemint.io/mint/3678jb';
+ });
+ update();
+})();
+</script>
+</body>
+</html>
