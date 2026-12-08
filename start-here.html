@@ -80,6 +80,19 @@ body.course-player-open{overflow:hidden}
  .course-player-overlay .video-player-shell{width:100%;height:auto;max-height:none;min-height:0;aspect-ratio:16/9}
  .course-player-overlay .video-slider-controls{width:100%}
 }
+
+/* Holder access gate, matched to the homepage */
+.home-swamp-gate-section{margin:0 0 58px}
+.home-swamp-gate{max-width:1120px;margin:0 auto;padding:clamp(24px,4vw,40px) clamp(15px,4vw,40px);border:4px solid #171717;border-radius:12px;background:linear-gradient(135deg,#ffd447 0%,#ff9b27 55%,#ff7900 100%);color:#171717;box-shadow:7px 7px rgba(23,23,23,.25);text-align:center}
+.home-swamp-kicker{margin:0 0 12px;font:8px/1.8 "Press Start 2P",monospace}
+.home-swamp-gate h3{margin:0 0 12px;font:clamp(16px,2.8vw,27px)/1.5 "Press Start 2P",monospace}
+.home-swamp-gate>p:not(.home-swamp-kicker){max-width:760px;margin:0 auto 17px;font-size:15px;font-weight:700;line-height:1.7}
+.home-swamp-rule{display:inline-block;margin:0 auto 19px;padding:11px 15px;border:2px solid #171717;border-radius:6px;background:#171717;color:#ffd447;font:8px/1.9 "Press Start 2P",monospace}
+.home-swamp-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.home-swamp-actions a{display:inline-block;padding:13px 17px;border:3px solid #171717;border-radius:5px;background:#53ff89;color:#171717;box-shadow:4px 4px #171717;text-decoration:none;font:8px/1.8 "Press Start 2P",monospace;transition:transform .2s,box-shadow .2s}
+.home-swamp-actions a.home-swamp-secondary{background:#fff1d6}
+.home-swamp-actions a:hover{transform:translate(2px,2px);box-shadow:2px 2px #171717}
+@media(max-width:520px){.home-swamp-actions{flex-direction:column}.home-swamp-actions a{font-size:7px}}
 </style>
 </head>
 <body>
@@ -141,17 +154,18 @@ body.course-player-open{overflow:hidden}
 </div>
 </div>
 </section>
-<section>
-<div class="eyebrow">PICK YOUR OWN ADVENTURE</div><h2 class="section-title">WHERE DO YOU WANT TO START?</h2>
-<p class="section-intro">There isn't one correct path. Choose the door that feels right for you.</p>
-<div class="routes">
-<article class="route"><span class="tag">I'M BRAND NEW</span><h3>SHOW ME WHAT THIS IS</h3><p>Start with the simple explanation, the bigger vision, and the ideas behind FROGINALS.</p><a href="info-island-nfts.html">LEARN THE BASICS ↗</a></article>
-<article class="route"><span class="tag">I'M HERE FOR THE ART</span><h3>LET ME MEET THE PACK</h3><p>Explore the FROGINAL DOGS gallery, get a closer look at the characters, and visit the mint page if you want to collect.</p><a href="nft-gallery.html">EXPLORE THE DOGS ↗</a></article>
-<article class="route"><span class="tag">I WANT TO MEET PEOPLE</span><h3>TAKE ME TO THE COMMUNITY</h3><p>Join the Discord or Telegram, introduce yourself, and find the conversations happening in the Swamp.</p><a href="community.html">MEET THE COMMUNITY ↗</a></article>
-<article class="route"><span class="tag">I WANT TO GET INVOLVED</span><h3>WHAT CAN I DO HERE?</h3><p>Discover community activities, holder resources, events, stories, and ways to contribute beyond collecting.</p><a href="froginalarmy.html">FIND YOUR PLACE ↗</a></article>
+<section class="home-swamp-gate-section" aria-labelledby="swamp-gate-title">
+<div class="home-swamp-gate">
+  <p class="home-swamp-kicker">NOT JUST A COLLECTION · IT'S YOUR PASS</p>
+  <h3 id="swamp-gate-title">READY TO ENTER THE SWAMP?</h3>
+  <p>Own at least one FROGINAL DOGS NFT in your Solana wallet to unlock the holder space. Your NFT is your pass — join the pack and claim your place.</p>
+  <div class="home-swamp-rule">1 FROGINAL DOG NFT = SWAMP ACCESS</div>
+  <div class="home-swamp-actions">
+    <a href="https://obideft.github.io/froginals-prize-wheel-/" target="_blank" rel="noopener noreferrer">I'M A HOLDER — ENTER THE SWAMP ↗</a>
+    <a class="home-swamp-secondary" href="https://gravemint.io/mint/3678jb" target="_blank" rel="noopener noreferrer">GET YOUR FROGINAL ↗</a>
+  </div>
 </div>
 </section>
-<aside class="safety"><div class="icon" aria-hidden="true">🛡️</div><div><h3>YOUR WALLET. YOUR CONTROL.</h3><p>Never share your seed phrase or private keys with anyone. Official FROGINALS pages will never ask for them. Connecting a wallet or signing a message should always be something you understand and choose to do. Check mint details on the official mint page before taking action.</p></div></aside>
 <section class="final">
 <h2>THE SWAMP IS BETTER WITH YOU IN IT.</h2><p>Start with a hello. Bring an idea. Share a laugh. Build something real.</p>
 <a href="https://discord.gg/VZT9yENT2" target="_blank" rel="noopener noreferrer">JOIN THE DISCORD</a>
