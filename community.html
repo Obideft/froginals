@@ -53,7 +53,7 @@ footer{border-top:1px solid var(--line);padding:20px 5%;color:#75827b;font:9px v
 const body=document.getElementById('membersBody'),count=document.getElementById('memberCount');
 const esc=value=>String(value==null?'':value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 function empty(title,message){body.innerHTML='<tr><td class="empty" colspan="3"><strong>'+esc(title)+'</strong><span>'+esc(message)+'</span></td></tr>';count.textContent='MEMBERS · DISCORD';}
-async function loadMembers(){try{const response=await fetch('/api/discord-members',{headers:{Accept:'application/json'}});const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||'Could not load Discord members.');
+async function loadMembers(){try{const response=await fetch('/api/discord?action=members',{headers:{Accept:'application/json'}});const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||'Could not load Discord members.');
 const members=Array.isArray(data.members)?data.members:[];count.textContent=members.length.toLocaleString()+' MEMBERS · DISCORD';
 if(!members.length){empty('THE SERVER IS WAITING FOR ITS CREW','No public member profiles were returned by Discord yet. Check bot access and try again.');return;}
 body.innerHTML=members.map(member=>'<tr><td><div class="member-cell"><img class="member-avatar" src="'+esc(member.avatar)+'" alt="" loading="lazy"><strong>'+esc(member.display_name)+'</strong></div></td><td><span class="discord-user">@'+esc(member.username)+'</span></td><td>'+(member.is_holder?'<span class="member-badge">FROGINAL HOLDER</span>':'<span class="no-badge">—</span>')+'</td></tr>').join('');
