@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101014">
+<meta name="robots" content="noindex,nofollow">
+<title>FROGINALS Community HQ — Preview</title>
+<meta name="description" content="A preview of the FROGINALS community hub, member levels, XP and achievements.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101014;--panel:#19191f;--panel2:#202028;--line:#30303a;--text:#f5f3fa;--muted:#aaa7b5;--purple:#9b7bff;--purple2:#6e4de6;--gold:#ffd76a;--green:#a7f3c0;--pixel:"Press Start 2P",monospace;--body:"Space Grotesk",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#4d2d851f,transparent 38%),radial-gradient(ellipse at 90% 20%,#29204a25,transparent 32%),var(--bg);color:var(--text);font-family:var(--body)}a{color:inherit;text-decoration:none}.shell{width:min(1180px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#101014eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.topnav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font:9px/1.8 var(--pixel);letter-spacing:.3px}.brand img{width:54px;height:54px;object-fit:contain}.navlinks{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:12px;font-weight:800}.navlinks a:hover{color:var(--text)}.discord{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;border:1px solid #9b7bff;border-radius:8px;background:#6d4bd5;color:#fff;font-size:12px;font-weight:900;box-shadow:0 0 22px #7957eb33;transition:.2s}.discord:hover{background:#8b6cff;box-shadow:0 0 30px #8b6cff70;transform:translateY(-2px)}
+main{padding:48px 0 80px}.eyebrow{color:var(--purple);font:9px/1.9 var(--pixel);letter-spacing:1px}.hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px;margin-bottom:30px}.hero h1{margin:13px 0 14px;font-size:clamp(36px,6vw,66px);line-height:.98;letter-spacing:-3px}.hero h1 span{color:var(--purple)}.hero p{max-width:680px;margin:0;color:var(--muted);font-size:16px;line-height:1.7}.hero-tag{padding:12px 15px;border:1px solid #5b4a8b;border-radius:8px;background:#211b32;color:#d9ceff;font:8px/1.8 var(--pixel);white-space:nowrap}
+.preview-note{display:flex;align-items:flex-start;gap:12px;margin:28px 0;padding:15px 17px;border:1px solid #65502c;border-radius:10px;background:#2b2418;color:#f4dfb2;font-size:13px;line-height:1.6}.preview-note strong{color:var(--gold)}.preview-dot{flex:none;width:9px;height:9px;margin-top:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px #ffd76a88}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 34px}.stat{padding:18px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#1e1e26,#17171d)}.stat small{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.stat strong{display:block;margin-top:10px;font-size:28px;line-height:1.1}.stat span{display:block;margin-top:7px;color:#777482;font-size:11px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:42px 0 16px}.section-head h2{margin:0;font-size:22px;letter-spacing:-.5px}.section-head p{margin:6px 0 0;color:var(--muted);font-size:13px}.section-label{color:#858190;font:8px/1.8 var(--pixel)}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.level{padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.level b{display:block;color:var(--purple);font-size:13px}.level strong{display:block;margin:7px 0 5px;font-size:15px}.level small{color:var(--muted);font-size:11px;line-height:1.5}
+.roster-tools{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:18px 0}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{padding:8px 11px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--muted);font-size:11px;font-weight:800;cursor:pointer}.filter.active,.filter:hover{border-color:var(--purple);background:#29213d;color:#fff}.search{width:min(260px,100%);padding:10px 12px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--text);outline:none}.search:focus{border-color:var(--purple)}
+.roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.member{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:17px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#1e1e26,#17171d);transition:border-color .2s,transform .2s}.member:hover{border-color:#66539c;transform:translateY(-2px)}.avatar{display:grid;place-items:center;width:56px;height:56px;border:1px solid #5b4a8b;border-radius:12px;background:linear-gradient(145deg,#34265b,#211b32);font-size:25px}.member-main{min-width:0}.name-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.name{font-size:15px;font-weight:900}.bot-tag{padding:4px 6px;border-radius:4px;background:#34313d;color:#c7c1d4;font-size:8px;font-weight:900;letter-spacing:.5px}.role{margin-top:4px;color:var(--muted);font-size:11px}.xp-line{display:flex;justify-content:space-between;gap:8px;margin-top:11px;color:#aaa6b4;font-size:10px}.bar{height:5px;margin-top:6px;border-radius:8px;background:#34313d;overflow:hidden}.bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--purple2),#c2aaff)}.member-side{text-align:right}.level-pill{display:inline-block;padding:7px 8px;border:1px solid #65539a;border-radius:6px;background:#29213d;color:#d8ccff;font-size:10px;font-weight:900}.xp-total{margin-top:7px;color:var(--muted);font-size:10px}.achievement-list{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}.achievement{padding:4px 6px;border:1px solid #46404f;border-radius:5px;color:#c9c3d4;font-size:9px}
+.empty{grid-column:1/-1;padding:30px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center;font-size:13px}
+.achievement-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.achievement-card{padding:17px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.achievement-icon{font-size:23px}.achievement-card h3{margin:10px 0 6px;font-size:14px}.achievement-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.join{margin-top:48px;padding:30px;border:1px solid #58458c;border-radius:14px;background:radial-gradient(ellipse at top right,#6846b52a,transparent 55%),#191720;display:flex;align-items:center;justify-content:space-between;gap:24px}.join h2{margin:0 0 8px;font-size:24px}.join p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}.join .discord{flex:none}
+footer{padding:24px 0;border-top:1px solid var(--line);color:#777482;font-size:11px}.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero-tag{justify-self:start}.stats{grid-template-columns:repeat(2,1fr)}.levels{grid-template-columns:repeat(2,1fr)}.roster{grid-template-columns:1fr}.achievement-grid{grid-template-columns:1fr}.join{align-items:flex-start;flex-direction:column}.navlinks{gap:10px}.navlinks>a:not(.discord){display:none}}
+@media(max-width:440px){.shell{width:calc(100% - 28px)}.topnav{min-height:66px}.brand{font-size:7px}.brand img{width:44px;height:44px}.discord{padding:10px 11px;font-size:10px}.hero h1{letter-spacing:-2px}.member{grid-template-columns:46px minmax(0,1fr) auto;gap:10px;padding:13px}.avatar{width:46px;height:46px}.name{font-size:13px}.search{width:100%}.roster-tools{align-items:stretch;flex-direction:column}.join{padding:22px}}
+</style>
+</head>
+<body>
+<header><div class="shell topnav">
+<a class="brand" href="index.html"><img src="images/Log01.png" alt="FROGINALS logo"><span>FROGINALS<br>COMMUNITY HQ</span></a>
+<nav class="navlinks" aria-label="Main navigation"><a href="index.html">Home</a><a href="start-here.html">Start here</a><a href="nft-gallery.html">The Dogs</a><a class="discord" href="https://discord.gg/mWdk9UwCyA" target="_blank" rel="noopener">JOIN DISCORD ↗</a></nav>
+</div></header>
+<main class="shell">
+<section class="hero">
+<div><div class="eyebrow">THE PACK · COMMUNITY HQ</div><h1>YOUR PLACE<br>IN THE <span>SWAMP.</span></h1><p>A home for the people who show up, help others, share ideas and build with FROGINALS. Earn XP, unlock levels and collect achievements as the community grows.</p></div>
+<div class="hero-tag">MEMBER LEVELS · XP · ACHIEVEMENTS</div>
+</section>
+<div class="preview-note"><span class="preview-dot"></span><div><strong>EARLY PREVIEW — DEMO PROFILES.</strong> The profiles below are FROGINALS bot concepts used to preview the level system. They are not real Discord members, and the XP, ranks and achievements are illustrative. Live member data will appear here after Discord integration is connected.</div></div>
+<section class="stats" aria-label="Community overview">
+<div class="stat"><small>Community members</small><strong>—</strong><span>Live count coming soon</span></div>
+<div class="stat"><small>Levels unlocked</small><strong>10</strong><span>Planned progression tiers</span></div>
+<div class="stat"><small>Achievements</small><strong>06</strong><span>Starter badge concepts</span></div>
+<div class="stat"><small>Discord status</small><strong style="font-size:20px;color:var(--gold)">PREVIEW</strong><span>Connection not live yet</span></div>
+</section>
+<section>
+<div class="section-head"><div><div class="section-label">01 / PROGRESSION</div><h2>LEVEL UP BY SHOWING UP.</h2><p>Example level structure — final XP thresholds can be tuned when the Discord bot is connected.</p></div></div>
+<div class="levels">
+<div class="level"><b>LVL 01</b><strong>New Tadpole</strong><small>0–99 XP · Your journey starts here</small></div>
+<div class="level"><b>LVL 02</b><strong>Swamp Scout</strong><small>100–249 XP · Find your feet</small></div>
+<div class="level"><b>LVL 03</b><strong>Lily Pad Regular</strong><small>250–499 XP · Become a familiar face</small></div>
+<div class="level"><b>LVL 04+</b><strong>Swamp Legend</strong><small>500+ XP · More tiers to unlock</small></div>
+</div>
+</section>
+<section>
+<div class="section-head"><div><div class="section-label">02 / THE ROSTER</div><h2>MEET THE EARLY CREW.</h2><p>Demo bot profiles showing how member cards, levels and achievements will look.</p></div><div class="section-label">SAMPLE DATA ONLY</div></div>
+<div class="roster-tools"><div class="filters" role="group" aria-label="Filter roster"><button class="filter active" data-filter="all">All profiles</button><button class="filter" data-filter="bot">Bots</button><button class="filter" data-filter="scout">Scouts</button><button class="filter" data-filter="builder">Builders</button></div><input class="search" id="memberSearch" type="search" placeholder="Search demo profiles…" aria-label="Search demo profiles"></div>
+<div class="roster" id="roster">
+<article class="member" data-type="bot" data-role="scout" data-name="Swamp Scout"><div class="avatar">🐸</div><div class="member-main"><div class="name-line"><span class="name">SWAMP SCOUT</span><span class="bot-tag">BOT · DEMO</span></div><div class="role">Welcome guide · Community helper</div><div class="xp-line"><span>Progress to next level</span><span>180 / 250 XP</span></div><div class="bar"><i style="width:72%"></i></div><div class="achievement-list"><span class="achievement">First Welcome</span><span class="achievement">Helpful Hopper</span></div></div><div class="member-side"><span class="level-pill">LVL 02</span><div class="xp-total">180 XP</div></div></article>
+<article class="member" data-type="bot" data-role="builder" data-name="Degen Watcher"><div class="avatar">👁️</div><div class="member-main"><div class="name-line"><span class="name">DEGEN WATCHER</span><span class="bot-tag">BOT · DEMO</span></div><div class="role">Signal spotter · News curator</div><div class="xp-line"><span>Progress to next level</span><span>320 / 500 XP</span></div><div class="bar"><i style="width:64%"></i></div><div class="achievement-list"><span class="achievement">Daily Observer</span><span class="achievement">Signal Finder</span></div></div><div class="member-side"><span class="level-pill">LVL 03</span><div class="xp-total">320 XP</div></div></article>
+<article class="member" data-type="bot" data-role="builder" data-name="Risk Commander"><div class="avatar">🛡️</div><div class="member-main"><div class="name-line"><span class="name">RISK COMMANDER</span><span class="bot-tag">BOT · DEMO</span></div><div class="role">Safety watch · Scam awareness</div><div class="xp-line"><span>Progress to next level</span><span>440 / 500 XP</span></div><div class="bar"><i style="width:88%"></i></div><div class="achievement-list"><span class="achievement">Swamp Guardian</span><span class="achievement">Safety First</span></div></div><div class="member-side"><span class="level-pill">LVL 03</span><div class="xp-total">440 XP</div></div></article>
+<article class="member" data-type="bot" data-role="builder" data-name="Chart Master"><div class="avatar">📊</div><div class="member-main"><div class="name-line"><span class="name">CHART MASTER</span><span class="bot-tag">BOT · DEMO</span></div><div class="role">Data explorer · Market educator</div><div class="xp-line"><span>Progress to next level</span><span>720 / 1,000 XP</span></div><div class="bar"><i style="width:72%"></i></div><div class="achievement-list"><span class="achievement">Data Diver</span><span class="achievement">Knowledge Drop</span></div></div><div class="member-side"><span class="level-pill">LVL 04</span><div class="xp-total">720 XP</div></div></article>
+<article class="member" data-type="bot" data-role="scout" data-name="Quant Frog"><div class="avatar">🧠</div><div class="member-main"><div class="name-line"><span class="name">QUANT FROG</span><span class="bot-tag">BOT · DEMO</span></div><div class="role">Research assistant · Pattern finder</div><div class="xp-line"><span>Progress to next level</span><span>950 / 1,000 XP</span></div><div class="bar"><i style="width:95%"></i></div><div class="achievement-list"><span class="achievement">Deep Diver</span><span class="achievement">Brain of the Bog</span></div></div><div class="member-side"><span class="level-pill">LVL 04</span><div class="xp-total">950 XP</div></div></article>
+</div>
+</section>
+<section>
+<div class="section-head"><div><div class="section-label">03 / BADGES</div><h2>ACHIEVEMENTS WORTH EARNING.</h2><p>Starter badge ideas that can be awarded automatically or by moderators.</p></div></div>
+<div class="achievement-grid">
+<div class="achievement-card"><div class="achievement-icon">🌱</div><h3>First Steps</h3><p>Join the server, say hello and introduce yourself to the pack.</p></div>
+<div class="achievement-card"><div class="achievement-icon">🤝</div><h3>Good Neighbor</h3><p>Help another member, answer a question or make someone feel welcome.</p></div>
+<div class="achievement-card"><div class="achievement-icon">💡</div><h3>Idea Sprout</h3><p>Share a useful idea, creation or contribution with the community.</p></div>
+</div>
+</section>
+<section class="join"><div><h2>YOUR STORY STARTS HERE.</h2><p>Join the Discord, meet the pack and help shape what this community becomes.</p></div><a class="discord" href="https://discord.gg/mWdk9UwCyA" target="_blank" rel="noopener">JOIN THE FROGINALS DISCORD ↗</a></section>
+</main>
+<footer><div class="shell foot"><span>© FROGINALS · COMMUNITY HQ PREVIEW</span><span>Built for the pack. Growing with the pack.</span></div></footer>
+<script>
+const cards=[...document.querySelectorAll('.member')],filters=[...document.querySelectorAll('.filter')],search=document.getElementById('memberSearch');let active='all';
+function update(){const q=search.value.trim().toLowerCase();cards.forEach(card=>{const matchesType=active==='all'||(active==='bot'&&card.dataset.type==='bot')||card.dataset.role===active;const matchesText=card.dataset.name.toLowerCase().includes(q)||card.textContent.toLowerCase().includes(q);card.hidden=!(matchesType&&matchesText)});}
+filters.forEach(button=>button.addEventListener('click',()=>{active=button.dataset.filter;filters.forEach(b=>b.classList.toggle('active',b===button));update()}));search.addEventListener('input',update);
+</script>
+</body>
+</html>
