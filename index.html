@@ -176,6 +176,25 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
 .discord-community-art:hover img{transform:scale(1.035)}
 .discord-art-overlay{position:absolute;inset:auto 0 0;padding:17px 14px;background:linear-gradient(transparent,rgba(10,10,20,.94));color:#fff;font:8px/1.8 var(--pixel);text-align:center}
 @media(max-width:760px){.discord-community-inner{grid-template-columns:1fr}.discord-community-art{max-width:620px;width:100%;margin:0 auto}.discord-community-actions .button{font-size:7px}}
+
+/* Single static GraveMint offer banner — no carousel or slideshow controls */
+.hero.gravemint-hero{
+  display:block;
+  width:100%;
+  height:auto;
+  min-height:0;
+  padding:0;
+  overflow:hidden;
+  background:#171717;
+  border-bottom:4px solid var(--ink);
+}
+.gravemint-hero-link{display:block;width:100%;max-width:1600px;margin:0 auto;line-height:0}
+.gravemint-hero-link img{display:block;width:100%;height:auto;max-height:76vh;object-fit:contain;object-position:center}
+.gravemint-hero-link:focus-visible{outline:4px solid var(--gold);outline-offset:-6px}
+@media(max-width:700px){
+  .hero.gravemint-hero{padding:0;min-height:0;height:auto}
+  .gravemint-hero-link img{max-height:none}
+}
 </style>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5J8L8FK3');</script>
@@ -196,35 +215,11 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
 </nav>
 </header>
 <main>
-<section class="hero" id="homeHero" aria-label="FROGINALS featured stories">
-<div class="hero-bg is-active" data-bg="0" style="background-image:url('images/Froginal Dogs hero slider.png')" aria-hidden="true"></div>
-<div class="hero-bg" data-bg="1" style="background-image:url('images/Froginal-Dogs-give-away-hero-slider.png')" aria-hidden="true"></div>
-<div class="hero-bg" data-bg="2" style="background-image:url('images/Froginal-Dogs-give-away-hero-slider.png')" aria-hidden="true"></div>
-<div class="hero-inner">
-<div class="hero-content" aria-live="polite">
-<article class="hero-slide-copy is-active" data-slide="0">
-<p class="hero-kicker">A NEW KIND OF DIGITAL PACK</p><h1>MORE THAN<br><span>A PICTURE.</span></h1>
-<p class="hero-copy">Meet the FROGINAL DOGS — a playful universe where digital identity, creativity, community, and real-world connections come together.</p>
-<div class="hero-actions hero-nft-actions"><a class="button" href="https://gravemint.io/mint/3678jb" target="_blank" rel="noopener noreferrer">MINT YOUR FROGINAL ↗</a><a class="button secondary" href="nft-gallery.html">LEARN ABOUT THE NFTS ↗</a></div>
-</article>
-<article class="hero-slide-copy" data-slide="1" aria-hidden="true">
-<p class="hero-kicker">A LITTLE SWAMP MAGIC · COMMUNITY GIVEAWAY</p><h1>GET A FREE<br><span>NFT!</span></h1>
-<p class="hero-copy">We're giving away FROGINAL DOGS NFTs! Join the community, complete the simple entry steps, and get your chance to win a piece of the swamp.</p>
-<div class="hero-actions"><a class="button" href="giveaway.html">ENTER THE GIVEAWAY ↗</a><a class="button secondary" href="nft-gallery.html">EXPLORE THE DOGS</a></div>
-</article>
-<article class="hero-slide-copy" data-slide="2" aria-hidden="true">
-<p class="hero-kicker">LIMITED MINT PRICE · JOIN THE PACK</p><h1>YOUR FROGINAL<br><span>FOR JUST $1.</span></h1>
-<p class="hero-copy">Meet the FROGINAL DOGS and become part of the swamp. Mint your NFT for just $1 in SOL, plus network fees, while the collection lasts.</p>
-<div class="hero-actions"><a class="button" href="https://gravemint.io/mint/3678jb" target="_blank" rel="noopener noreferrer">MINT FOR $1 ↗</a><a class="button secondary" href="nft-gallery.html">EXPLORE THE DOGS</a></div>
-</article>
-</div>
-<a class="hero-visual" href="nft-gallery.html" aria-label="Explore the FROGINAL DOG NFT gallery"><img id="heroNftImage" src="images/NFTs/0.png" alt="Featured FROGINAL DOG character"><div class="hero-stamp">GOOD FROGS<br>GOOD DOGE<br>GOOD PEOPLE</div></a>
-</div>
-<div class="hero-controls" aria-label="Hero slideshow controls">
-<button class="hero-arrow" type="button" id="heroPrev" aria-label="Previous slide">‹</button>
-<div class="hero-dots" role="group" aria-label="Choose a slide"><button class="hero-dot" type="button" data-go-slide="0" aria-label="Show welcome slide" aria-current="true"></button><button class="hero-dot" type="button" data-go-slide="1" aria-label="Show giveaway slide" aria-current="false"></button><button class="hero-dot" type="button" data-go-slide="2" aria-label="Show $1 mint deal slide" aria-current="false"></button></div>
-<button class="hero-arrow" type="button" id="heroNext" aria-label="Next slide">›</button>
-</div></section>
+<section class="hero gravemint-hero" aria-label="FROGINAL DOGS GraveMint mint offer">
+  <a class="gravemint-hero-link" href="https://gravemint.io/mint/3678jb" target="_blank" rel="noopener noreferrer" aria-label="Mint FROGINAL DOGS on GraveMint">
+    <img src="images/slides/Gravemint-offer-froginals.png" alt="FROGINAL DOGS mint offer on GraveMint">
+  </a>
+</section>
 <div class="ticker" aria-label="FROGINALS values"><span>CREATE · CONNECT · COLLECT · PLAY · LEARN · BUILD · SHOW UP · MAKE IT REAL · CREATE · CONNECT · COLLECT · PLAY · LEARN · BUILD · SHOW UP · MAKE IT REAL · </span></div>
 <section class="discord-community-section" id="discord-community">
 <div class="discord-community-inner">
@@ -635,8 +630,7 @@ body.froginals-video-open{overflow:hidden}
  if(menuButton&&nav){menuButton.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));});nav.addEventListener('click',event=>{if(event.target.closest('a')&&window.matchMedia('(max-width:700px)').matches){nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}});}
  const nft=document.getElementById('heroNftImage');
  if(nft){const availableNfts=[0,1,2,3,4,5,6,7,8,9,10,11,132,134,326,330,337,487,491,492,501,502];let current=-1;const showRandomNft=()=>{let next;do{next=availableNfts[Math.floor(Math.random()*availableNfts.length)];}while(next===current&&availableNfts.length>1);current=next;nft.src='images/NFTs/'+next+'.png';nft.alt='FROGINAL DOG character '+(next+1);};showRandomNft();nft.parentElement.addEventListener('pointerenter',showRandomNft);nft.parentElement.addEventListener('focus',showRandomNft);nft.addEventListener('error',()=>{nft.src='images/NFTs/0.png';nft.alt='FROGINAL DOG character';});}
- const slider=document.getElementById('homeHero');
- if(slider){const copies=[...slider.querySelectorAll('.hero-slide-copy')],backgrounds=[...slider.querySelectorAll('.hero-bg')],dots=[...slider.querySelectorAll('[data-go-slide]')],prev=document.getElementById('heroPrev'),next=document.getElementById('heroNext');let active=0,timer=null;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const show=(index)=>{active=(index+copies.length)%copies.length;slider.classList.toggle('is-giveaway',active===1);copies.forEach((el,i)=>{el.classList.toggle('is-active',i===active);el.setAttribute('aria-hidden',String(i!==active));});backgrounds.forEach((el,i)=>el.classList.toggle('is-active',i===active));dots.forEach((el,i)=>el.setAttribute('aria-current',String(i===active)));};const stop=()=>{if(timer){clearInterval(timer);timer=null;}};const start=()=>{stop();if(!reduced&&!document.hidden)timer=setInterval(()=>show(active+1),7000);};const manual=(index)=>{show(index);start();};prev?.addEventListener('click',()=>manual(active-1));next?.addEventListener('click',()=>manual(active+1));dots.forEach((dot)=>dot.addEventListener('click',()=>manual(Number(dot.dataset.goSlide))));slider.addEventListener('mouseenter',stop);slider.addEventListener('mouseleave',start);slider.addEventListener('focusin',stop);slider.addEventListener('focusout',event=>{if(!slider.contains(event.relatedTarget))start();});document.addEventListener('visibilitychange',()=>document.hidden?stop():start());let touchX=0;slider.addEventListener('touchstart',event=>{touchX=event.changedTouches[0].clientX;},{passive:true});slider.addEventListener('touchend',event=>{const delta=event.changedTouches[0].clientX-touchX;if(Math.abs(delta)>55)manual(active+(delta<0?1:-1));},{passive:true});start();}
+
 })();
 </script>
 
