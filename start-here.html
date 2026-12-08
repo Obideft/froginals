@@ -47,6 +47,24 @@ footer{background:var(--ink);color:#eee;padding:28px 5%;display:flex;justify-con
 .video-player-shell[hidden],.video-slider-controls[hidden]{display:none}.video-player-shell{margin-top:24px}
 @media(max-width:760px){.course-grid{grid-template-columns:1fr}.course-card{display:grid;grid-template-columns:minmax(115px,.85fr) minmax(0,1.15fr)}.course-thumb{height:100%;min-height:145px;aspect-ratio:auto;flex-direction:column}.course-card-copy{padding:12px}.course-card-copy>p:not(.course-kicker){min-height:0}.course-card h3{font-size:9px}.course-lesson-button{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.course-card,.course-lesson-button,.course-progress-track span{transition:none}}
+
+.course-player-overlay[hidden]{display:none}
+.course-player-overlay{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2vh,20px);padding:clamp(12px,2.5vw,30px);background:rgba(10,10,10,.98);color:#fff;overflow-y:auto}
+.course-player-top{display:flex;justify-content:space-between;align-items:center;gap:14px;width:min(100%,1500px);margin:0 auto}
+.course-player-label{font:clamp(7px,1vw,10px)/1.7 var(--pixel);color:var(--gold);text-align:right}
+.course-exit-button{padding:11px 14px;border:2px solid var(--gold);border-radius:7px;background:#242424;color:#fff;font:8px/1.6 var(--pixel);cursor:pointer}
+.course-exit-button:hover{background:var(--gold);color:var(--ink)}
+.course-player-progress{width:min(100%,1500px);margin:0 auto}
+.course-player-progress-copy{display:flex;justify-content:space-between;gap:12px;color:#eee;font:clamp(7px,.9vw,9px)/1.8 var(--pixel)}
+.course-player-progress-copy strong{color:var(--gold)}
+.course-player-progress-track{height:10px;margin-top:8px;border:1px solid #8c7548;border-radius:99px;background:#252525;overflow:hidden}
+.course-player-progress-track span{display:block;width:0;height:100%;background:var(--orange);transition:width .3s ease}
+.course-player-overlay .video-player-shell{width:min(100%,1500px);height:min(70vh,calc(100vw * .5625));min-height:220px;aspect-ratio:auto;margin:0 auto;border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,212,71,.16)}
+.course-player-overlay .video-player,.course-player-overlay .video-player iframe{width:100%;height:100%}
+.course-player-overlay .video-slider-controls{width:min(100%,1500px);margin:0 auto}
+.course-player-overlay .video-count{flex:1}
+body.course-player-open{overflow:hidden}
+@media(max-width:650px){.course-player-overlay{justify-content:flex-start;padding:12px;gap:14px}.course-player-top{padding-top:4px}.course-player-label{max-width:45%;font-size:7px}.course-player-overlay .video-player-shell{height:56.25vw;min-height:210px;max-height:55vh}.course-player-overlay .video-slider-controls{flex-wrap:wrap}.course-player-overlay .video-count{order:-1;flex-basis:100%}.course-player-overlay .video-nav-button{flex:1}}
 </style>
 </head>
 <body>
@@ -81,8 +99,12 @@ footer{background:var(--ink);color:#eee;padding:28px 5%;display:flex;justify-con
 <article class="course-card is-locked" data-course-index="2" aria-disabled="true"><div class="course-thumb"><span class="course-status">LOCKED</span><span class="course-number">03 / 03</span></div><div class="course-card-copy"><p class="course-kicker">LESSON 03</p><h3>THE LATEST CHAPTER</h3><p>Complete Lesson 2 to unlock the final video.</p><button class="course-lesson-button" type="button" data-play-index="2" disabled>🔒 COMPLETE 2/3 FIRST</button></div></article>
 </div>
 <div class="course-progress" aria-live="polite"><div class="course-progress-top"><span>YOUR COURSE PROGRESS</span><strong id="froginal-course-progress-count">0 / 3 COMPLETED</strong></div><div class="course-progress-track"><span id="froginal-course-progress-fill"></span></div></div>
-<div class="video-player-shell" id="froginal-course-player-shell" hidden><div id="froginal-video-player" class="video-player" aria-label="FROGINALS Swamp School lesson player"></div><div class="video-player-loading" id="froginal-video-loading">PREPARING YOUR LESSON…</div></div>
-<div class="video-slider-controls" id="froginal-course-controls" hidden><button type="button" id="froginal-video-prev" class="video-nav-button" disabled>← PREVIOUS LESSON</button><span id="froginal-video-count" class="video-count" aria-live="polite">LESSON 1 OF 3</span><button type="button" id="froginal-video-next" class="video-nav-button" disabled>NEXT LESSON →</button></div>
+<div class="course-player-overlay" id="froginal-course-player-shell" hidden role="dialog" aria-modal="true" aria-label="Swamp School full-screen course player">
+ <div class="course-player-top"><button type="button" class="course-exit-button" id="froginal-course-exit">✕ CLOSE COURSE</button><span class="course-player-label">FROGINALS SWAMP SCHOOL</span></div>
+ <div class="course-player-progress"><div class="course-player-progress-copy"><span>COURSE COMPLETION</span><strong id="froginal-course-player-percent">0%</strong></div><div class="course-player-progress-track"><span id="froginal-course-player-fill"></span></div></div>
+ <div class="video-player-shell"><div id="froginal-video-player" class="video-player" aria-label="FROGINALS Swamp School lesson player"></div><div class="video-player-loading" id="froginal-video-loading">PREPARING YOUR LESSON…</div></div>
+ <div class="video-slider-controls" id="froginal-course-controls" hidden><button type="button" id="froginal-video-prev" class="video-nav-button" disabled>← PREVIOUS LESSON</button><span id="froginal-video-count" class="video-count" aria-live="polite">LESSON 1 OF 3</span><button type="button" id="froginal-video-next" class="video-nav-button" disabled>NEXT LESSON →</button></div>
+</div>
 <p class="video-journey-note">ONE LESSON AT A TIME · FINISH THE VIDEO TO UNLOCK THE NEXT ONE.</p>
 </section>
 <section class="collect-guide" aria-labelledby="collect-guide-title">
@@ -129,7 +151,7 @@ footer{background:var(--ink);color:#eee;padding:28px 5%;display:flex;justify-con
  var shell=document.getElementById('froginal-course-player-shell'),controls=document.getElementById('froginal-course-controls');
  var loading=document.getElementById('froginal-video-loading'),count=document.getElementById('froginal-video-count');
  var prev=document.getElementById('froginal-video-prev'),next=document.getElementById('froginal-video-next');
- var progressCount=document.getElementById('froginal-course-progress-count'),progressFill=document.getElementById('froginal-course-progress-fill');
+ var progressCount=document.getElementById('froginal-course-progress-count'),progressFill=document.getElementById('froginal-course-progress-fill');\n var playerPercent=document.getElementById('froginal-course-player-percent'),playerFill=document.getElementById('froginal-course-player-fill'),exitButton=document.getElementById('froginal-course-exit');
  function render(){
   cards.forEach(function(card,i){
    var done=completed.has(i),locked=i>0&&!completed.has(i-1),status=card.querySelector('.course-status'),button=card.querySelector('.course-lesson-button');
@@ -140,7 +162,7 @@ footer{background:var(--ink);color:#eee;padding:28px 5%;display:flex;justify-con
    else if(i===0&&!started){status.textContent='START HERE';button.textContent='▶ ENROLL THE COURSE';button.disabled=false;}
    else{status.textContent='UNLOCKED';button.textContent='▶ PLAY LESSON '+(i+1);button.disabled=false;}
   });
-  progressCount.textContent=completed.size+' / 3 COMPLETED';progressFill.style.width=(completed.size/3*100)+'%';
+  progressCount.textContent=completed.size+' / 3 COMPLETED';progressFill.style.width=(completed.size/3*100)+'%';\n  playerPercent.textContent=Math.round(completed.size/3*100)+'%';playerFill.style.width=(completed.size/3*100)+'%';
   count.textContent='LESSON '+(current+1)+' OF 3';prev.disabled=current===0;next.disabled=current>=2||!completed.has(current);
  }
  function paintThumbnails(){
@@ -177,12 +199,12 @@ footer{background:var(--ink);color:#eee;padding:28px 5%;display:flex;justify-con
  }
  function playLesson(i){
   if(!playerReady||i<0||i>2||(i>0&&!completed.has(i-1)))return;
-  started=true;current=i;shell.hidden=false;controls.hidden=false;
+  started=true;current=i;shell.hidden=false;controls.hidden=false;document.body.classList.add('course-player-open');
   loading.textContent='LOADING LESSON '+(i+1)+' OF 3…';shell.classList.remove('is-ready');
   render();player.loadVideoById(videos[i]);player.playVideo();
  }
  function enroll(){
-  started=true;shell.hidden=false;controls.hidden=false;
+  started=true;shell.hidden=false;controls.hidden=false;document.body.classList.add('course-player-open');
   loading.textContent='LOADING YOUR FIRST LESSON…';
   if(playerReady){playLesson(0);return;}
   initRequested=true;startPlayer();
@@ -195,7 +217,7 @@ footer{background:var(--ink);color:#eee;padding:28px 5%;display:flex;justify-con
    if(i===0||completed.has(i-1))playLesson(i);
   });
  });
- prev.addEventListener('click',function(){if(current>0)playLesson(current-1);});
+ exitButton.addEventListener('click',function(){shell.hidden=true;document.body.classList.remove('course-player-open');});\n prev.addEventListener('click',function(){if(current>0)playLesson(current-1);});
  next.addEventListener('click',function(){if(completed.has(current)&&current<2)playLesson(current+1);});
  window.onYouTubeIframeAPIReady=function(){apiLoaded=true;startPlayer();};
  var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';tag.async=true;document.head.appendChild(tag);
