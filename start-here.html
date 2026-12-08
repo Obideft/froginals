@@ -151,7 +151,8 @@ body.course-player-open{overflow:hidden}
  var shell=document.getElementById('froginal-course-player-shell'),controls=document.getElementById('froginal-course-controls');
  var loading=document.getElementById('froginal-video-loading'),count=document.getElementById('froginal-video-count');
  var prev=document.getElementById('froginal-video-prev'),next=document.getElementById('froginal-video-next');
- var progressCount=document.getElementById('froginal-course-progress-count'),progressFill=document.getElementById('froginal-course-progress-fill');\n var playerPercent=document.getElementById('froginal-course-player-percent'),playerFill=document.getElementById('froginal-course-player-fill'),exitButton=document.getElementById('froginal-course-exit');
+ var progressCount=document.getElementById('froginal-course-progress-count'),progressFill=document.getElementById('froginal-course-progress-fill');
+ var playerPercent=document.getElementById('froginal-course-player-percent'),playerFill=document.getElementById('froginal-course-player-fill'),exitButton=document.getElementById('froginal-course-exit');
  function render(){
   cards.forEach(function(card,i){
    var done=completed.has(i),locked=i>0&&!completed.has(i-1),status=card.querySelector('.course-status'),button=card.querySelector('.course-lesson-button');
@@ -162,7 +163,8 @@ body.course-player-open{overflow:hidden}
    else if(i===0&&!started){status.textContent='START HERE';button.textContent='▶ ENROLL THE COURSE';button.disabled=false;}
    else{status.textContent='UNLOCKED';button.textContent='▶ PLAY LESSON '+(i+1);button.disabled=false;}
   });
-  progressCount.textContent=completed.size+' / 3 COMPLETED';progressFill.style.width=(completed.size/3*100)+'%';\n  playerPercent.textContent=Math.round(completed.size/3*100)+'%';playerFill.style.width=(completed.size/3*100)+'%';
+  progressCount.textContent=completed.size+' / 3 COMPLETED';progressFill.style.width=(completed.size/3*100)+'%';
+  playerPercent.textContent=Math.round(completed.size/3*100)+'%';playerFill.style.width=(completed.size/3*100)+'%';
   count.textContent='LESSON '+(current+1)+' OF 3';prev.disabled=current===0;next.disabled=current>=2||!completed.has(current);
  }
  function paintThumbnails(){
@@ -217,7 +219,8 @@ body.course-player-open{overflow:hidden}
    if(i===0||completed.has(i-1))playLesson(i);
   });
  });
- exitButton.addEventListener('click',function(){if(playerReady)player.pauseVideo();shell.hidden=true;document.body.classList.remove('course-player-open');});\n prev.addEventListener('click',function(){if(current>0)playLesson(current-1);});
+ exitButton.addEventListener('click',function(){if(playerReady)player.pauseVideo();shell.hidden=true;document.body.classList.remove('course-player-open');});
+ prev.addEventListener('click',function(){if(current>0)playLesson(current-1);});
  next.addEventListener('click',function(){if(completed.has(current)&&current<2)playLesson(current+1);});
  window.onYouTubeIframeAPIReady=function(){apiLoaded=true;startPlayer();};
  var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';tag.async=true;document.head.appendChild(tag);
