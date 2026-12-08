@@ -124,7 +124,7 @@ footer{background:var(--ink);color:#eee;padding:28px 5%;display:flex;justify-con
 <footer><span>FROGINALS © 2026 · GOOD FROGS. GOOD DOGE.</span><span><a href="index.html">HOME</a> · <a href="nft-gallery.html">NFT GALLERY</a> · <a href="blog.html">JOURNAL</a></span></footer>
 <script>
 (function(){
- var playlistId='PLZ5wEP2iGJ4I',player=null,videos=[],current=0,completed=new Set(),started=false,apiReady=false;
+ var playlistId='PLZ5wEP2iGJ4I',player=null,videos=[],current=0,completed=new Set(),started=false,apiLoaded=false,playerReady=false,initRequested=false;
  var cards=document.querySelectorAll('.course-card'),buttons=document.querySelectorAll('[data-play-index]');
  var shell=document.getElementById('froginal-course-player-shell'),controls=document.getElementById('froginal-course-controls');
  var loading=document.getElementById('froginal-video-loading'),count=document.getElementById('froginal-video-count');
@@ -143,25 +143,63 @@ footer{background:var(--ink);color:#eee;padding:28px 5%;display:flex;justify-con
   progressCount.textContent=completed.size+' / 3 COMPLETED';progressFill.style.width=(completed.size/3*100)+'%';
   count.textContent='LESSON '+(current+1)+' OF 3';prev.disabled=current===0;next.disabled=current>=2||!completed.has(current);
  }
- function play(i){
-  if(!apiReady||i<0||i>2||(i>0&&!completed.has(i-1)))return;
-  started=true;current=i;shell.hidden=false;controls.hidden=false;loading.textContent='LOADING LESSON '+(i+1)+' OF 3…';shell.classList.remove('is-ready');render();
-  player.loadVideoById(videos[i]);player.playVideo();
+ function paintThumbnails(){
+  videos.forEach(function(id,i){
+   var thumb=document.querySelector('[data-course-index="'+i+'"] .course-thumb');
+   if(thumb)thumb.style.backgroundImage='linear-gradient(135deg,rgba(23,23,23,.12),rgba(23,23,23,.35)),url("https://img.youtube.com/vi/'+id+'/hqdefault.jpg")';
+  });
  }
- function onReady(e){
-  videos=(e.target.getPlaylist()||[]).slice(0,3);
-  if(videos.length!==3){loading.textContent='PLEASE CHECK THAT THE SWAMP SCHOOL PLAYLIST CONTAINS EXACTLY 3 VIDEOS.';return;}
-  apiReady=true;videos.forEach(function(id,i){var thumb=document.querySelector('[data-course-index="'+i+'"] .course-thumb');if(thumb)thumb.style.backgroundImage='linear-gradient(135deg,rgba(23,23,23,.12),rgba(23,23,23,.35)),url(https://img.youtube.com/vi/'+id+'/hqdefault.jpg)';});e.target.cueVideoById(videos[0]);render();
+ function startPlayer(){
+  if(!initRequested||!apiLoaded||player)return;
+  loading.textContent='CONNECTING TO SWAMP SCHOOL…';
+  player=new YT.Player('froginal-video-player',{
+   width:'100%',height:'100%',
+   playerVars:{listType:'playlist',list:playlistId,autoplay:0,controls:1,rel:0,playsinline:1,iv_load_policy:3},
+   events:{
+    onReady:function(e){
+     var ids=e.target.getPlaylist()||[];
+     if(ids.length<3){loading.textContent='THE YOUTUBE PLAYLIST DID NOT RETURN 3 VIDEOS. CHECK THAT IT IS PUBLIC OR UNLISTED.';count.textContent='PLAYLIST NOT AVAILABLE';return;}
+     videos=ids.slice(0,3);playerReady=true;paintThumbnails();render();playLesson(0);
+    },
+    onStateChange:function(e){
+     if(e.data===YT.PlayerState.PLAYING)shell.classList.add('is-ready');
+     if(e.data===YT.PlayerState.ENDED){
+      completed.add(current);render();
+      count.textContent=completed.size===3?'COURSE COMPLETED — WELCOME TO THE SWAMP!':'LESSON '+(current+1)+' COMPLETE — NEXT LESSON UNLOCKED!';
+     }
+    },
+    onError:function(e){
+     loading.textContent='YOUTUBE COULD NOT PLAY THIS VIDEO (ERROR '+e.data+'). CHECK THE VIDEO EMBEDDING PERMISSIONS.';
+     count.textContent='VIDEO UNAVAILABLE';
+    }
+   }
+  });
  }
- function onState(e){
-  if(e.data===YT.PlayerState.PLAYING)shell.classList.add('is-ready');
-  if(e.data===YT.PlayerState.ENDED){completed.add(current);render();count.textContent=completed.size===3?'COURSE COMPLETED — WELCOME TO THE SWAMP!':'LESSON '+(current+1)+' COMPLETE — NEXT LESSON UNLOCKED!';}
+ function playLesson(i){
+  if(!playerReady||i<0||i>2||(i>0&&!completed.has(i-1)))return;
+  started=true;current=i;shell.hidden=false;controls.hidden=false;
+  loading.textContent='LOADING LESSON '+(i+1)+' OF 3…';shell.classList.remove('is-ready');
+  render();player.loadVideoById(videos[i]);player.playVideo();
  }
- buttons.forEach(function(b){b.addEventListener('click',function(){var i=Number(b.getAttribute('data-play-index'));if(i===0&&!started)play(0);else if(i===current||i===0||completed.has(i-1))play(i);});});
- prev.addEventListener('click',function(){if(current>0)play(current-1);});
- next.addEventListener('click',function(){if(completed.has(current)&&current<2)play(current+1);});
- window.onYouTubeIframeAPIReady=function(){player=new YT.Player('froginal-video-player',{width:'100%',height:'100%',playerVars:{listType:'playlist',list:playlistId,autoplay:0,controls:1,rel:0,playsinline:1,iv_load_policy:3},events:{onReady:onReady,onStateChange:onState,onError:function(){loading.textContent='THIS LESSON IS UNAVAILABLE. PLEASE TRY AGAIN LATER.';}});};
+ function enroll(){
+  started=true;shell.hidden=false;controls.hidden=false;
+  loading.textContent='LOADING YOUR FIRST LESSON…';
+  if(playerReady){playLesson(0);return;}
+  initRequested=true;startPlayer();
+ }
+ buttons.forEach(function(button){
+  button.addEventListener('click',function(){
+   var i=Number(button.getAttribute('data-play-index'));
+   if(i===0&&!player){enroll();return;}
+   if(i===current&&playerReady){playLesson(i);return;}
+   if(i===0||completed.has(i-1))playLesson(i);
+  });
+ });
+ prev.addEventListener('click',function(){if(current>0)playLesson(current-1);});
+ next.addEventListener('click',function(){if(completed.has(current)&&current<2)playLesson(current+1);});
+ window.onYouTubeIframeAPIReady=function(){apiLoaded=true;startPlayer();};
  var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';tag.async=true;document.head.appendChild(tag);
+ render();
 })();
 </script>
 <script id="step-image-cursor-zoom">
