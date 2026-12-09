@@ -187,14 +187,14 @@ body.course-player-open{overflow:hidden}
 <h2 class="section-title" id="video-journey-title">THE FROGINALS VIDEO JOURNEY</h2>
 <p class="section-intro">Three lessons to get you started. Enroll when you're ready, complete each video, and unlock the next chapter.</p>
 <div class="course-grid" aria-label="Three Swamp School lessons">
-<article class="course-card is-current" data-course-index="0"><div class="course-thumb"><img class="course-thumbnail-image" src="https://img.youtube.com/vi/R5Hh7_sjYh0/hqdefault.jpg" alt="Swamp School lesson 1 thumbnail" loading="lazy"><span class="course-status">START HERE</span><span class="course-number">01 / 03</span></div><div class="course-card-copy"><p class="course-kicker">LESSON 01</p><h3>THE FIRST CHAPTER</h3><p>Start at the beginning of the FROGINALS story.</p><button class="course-lesson-button" type="button" data-play-index="0">▶ ENROLL THE COURSE</button></div></article>
+<article class="course-card is-current" data-course-index="0"><div class="course-thumb"><img class="course-thumbnail-image" src="https://img.youtube.com/vi/GkZA6U566ZY/hqdefault.jpg" alt="Swamp School lesson 1 thumbnail" loading="lazy"><span class="course-status">START HERE</span><span class="course-number">01 / 03</span></div><div class="course-card-copy"><p class="course-kicker">LESSON 01</p><h3>THE FIRST CHAPTER</h3><p>Start at the beginning of the FROGINALS story.</p><button class="course-lesson-button" type="button" data-play-index="0">▶ ENROLL THE COURSE</button></div></article>
 <article class="course-card is-locked" data-course-index="1" aria-disabled="true"><div class="course-thumb"><img class="course-thumbnail-image" src="https://img.youtube.com/vi/gwmfQkMl7LM/hqdefault.jpg" alt="Swamp School lesson 2 thumbnail" loading="lazy"><span class="course-status">LOCKED</span><span class="course-number">02 / 03</span></div><div class="course-card-copy"><p class="course-kicker">LESSON 02</p><h3>THE NEXT CHAPTER</h3><p>Complete Lesson 1 to unlock this video.</p><button class="course-lesson-button" type="button" data-play-index="1" disabled>🔒 COMPLETE 1/3 FIRST</button></div></article>
-<article class="course-card is-locked" data-course-index="2" aria-disabled="true"><div class="course-thumb"><img class="course-thumbnail-image" src="https://img.youtube.com/vi/GkZA6U566ZY/hqdefault.jpg" alt="Swamp School lesson 3 thumbnail" loading="lazy"><span class="course-status">LOCKED</span><span class="course-number">03 / 03</span></div><div class="course-card-copy"><p class="course-kicker">LESSON 03</p><h3>THE LATEST CHAPTER</h3><p>Complete Lesson 2 to unlock the final video.</p><button class="course-lesson-button" type="button" data-play-index="2" disabled>🔒 COMPLETE 2/3 FIRST</button></div></article>
+<article class="course-card is-locked" data-course-index="2" aria-disabled="true"><div class="course-thumb"><img class="course-thumbnail-image" src="https://img.youtube.com/vi/R5Hh7_sjYh0/hqdefault.jpg" alt="Swamp School lesson 3 thumbnail" loading="lazy"><span class="course-status">LOCKED</span><span class="course-number">03 / 03</span></div><div class="course-card-copy"><p class="course-kicker">LESSON 03</p><h3>THE LATEST CHAPTER</h3><p>Complete Lesson 2 to unlock the final video.</p><button class="course-lesson-button" type="button" data-play-index="2" disabled>🔒 COMPLETE 2/3 FIRST</button></div></article>
 </div>
 <div class="course-progress" aria-live="polite"><div class="course-progress-top"><span>YOUR COURSE PROGRESS</span><strong id="froginal-course-progress-count">0 / 3 COMPLETED</strong></div><div class="course-progress-track"><span id="froginal-course-progress-fill"></span></div></div>
 <div class="course-player-overlay" id="froginal-course-player-shell" hidden role="dialog" aria-modal="true" aria-label="Swamp School full-screen course player">
  <div class="course-player-top"><button type="button" class="course-exit-button" id="froginal-course-exit">✕ CLOSE COURSE</button><span class="course-player-label">FROGINALS SWAMP SCHOOL</span></div>
- <div class="course-player-progress"><div class="course-player-progress-copy"><span>COURSE COMPLETION</span><strong id="froginal-course-player-percent">0%</strong></div><div class="course-player-progress-track"><span id="froginal-course-player-fill"></span></div></div>
+ <div class="course-player-progress"><div class="course-player-progress-copy"><span id="froginal-lesson-watch-label">WATCH THIS LESSON TO THE END TO UNLOCK THE NEXT</span><strong id="froginal-course-player-percent">0%</strong></div><div class="course-player-progress-track"><span id="froginal-course-player-fill"></span></div></div>
  <div class="video-player-shell"><div id="froginal-video-player" class="video-player" aria-label="FROGINALS Swamp School lesson player"></div><div class="video-player-loading" id="froginal-video-loading">PREPARING YOUR LESSON…</div></div>
  <div class="video-slider-controls" id="froginal-course-controls" hidden><button type="button" id="froginal-video-prev" class="video-nav-button" disabled>← PREVIOUS LESSON</button><span id="froginal-video-count" class="video-count" aria-live="polite">LESSON 1 OF 3</span><button type="button" id="froginal-video-next" class="video-nav-button" disabled>NEXT LESSON →</button></div>
 </div>
@@ -247,7 +247,7 @@ body.course-player-open{overflow:hidden}
 <script>
 (function(){
  var videos=['GkZA6U566ZY','gwmfQkMl7LM','R5Hh7_sjYh0'];
- var player=null,current=0,completed=new Set(),started=false,apiLoaded=false,playerReady=false,initRequested=false;
+ var player=null,current=0,completed=new Set(),started=false,apiLoaded=false,playerReady=false,initRequested=false,watchTimer=null;
  var cards=document.querySelectorAll('.course-card'),buttons=document.querySelectorAll('[data-play-index]');
  var shell=document.getElementById('froginal-course-player-shell'),controls=document.getElementById('froginal-course-controls');
  var loading=document.getElementById('froginal-video-loading'),count=document.getElementById('froginal-video-count');
@@ -276,7 +276,7 @@ body.course-player-open{overflow:hidden}
   loading.textContent='CONNECTING TO SWAMP SCHOOL…';
   player=new YT.Player('froginal-video-player',{
    width:'100%',height:'100%',videoId:videos[0],
-   playerVars:{autoplay:0,controls:1,rel:0,playsinline:1,iv_load_policy:3,modestbranding:1},
+   playerVars:{autoplay:1,controls:1,rel:0,playsinline:1,iv_load_policy:3,modestbranding:1},
    events:{
     onReady:function(e){
      playerReady=true;
@@ -286,9 +286,14 @@ body.course-player-open{overflow:hidden}
      render();
     },
     onStateChange:function(e){
-     if(e.data===YT.PlayerState.PLAYING){shell.classList.add('is-ready');loading.style.display='none';}
+     if(e.data===YT.PlayerState.PLAYING){shell.classList.add('is-ready');loading.style.display='none';startWatchProgress();}
+     if(e.data===YT.PlayerState.PAUSED||e.data===YT.PlayerState.BUFFERING){stopWatchProgress();}
      if(e.data===YT.PlayerState.ENDED){
+      stopWatchProgress();
+      playerPercent.textContent='100%';playerFill.style.width='100%';
       completed.add(current);render();
+      playerPercent.textContent='100%';playerFill.style.width='100%';
+      document.getElementById('froginal-lesson-watch-label').textContent='LESSON COMPLETE ✓ — NEXT LESSON UNLOCKED';
       count.textContent=completed.size===3?'COURSE COMPLETED — WELCOME TO THE SWAMP!':'LESSON '+(current+1)+' COMPLETE — NEXT LESSON UNLOCKED!';
      }
     },
