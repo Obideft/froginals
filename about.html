@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171717">
+<title>About FROGINAL DOGS — The Swamp Story</title>
+<meta name="description" content="Meet the FROGINAL DOGS, discover the vision, and hear the highly questionable origin story of Obideft and the Swamp.">
+<meta property="og:title" content="About FROGINAL DOGS">
+<meta property="og:description" content="A little digital identity, a lot of swamp energy, and one suspicious time-travel incident.">
+<meta property="og:image" content="https://froginals-nu.vercel.app/images/BANNER%20FROGINALS%20ARMY.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#ff7900;--gold:#ffd447;--ink:#171717;--cream:#fff1d6;--green:#b9f36a;--pixel:"Press Start 2P",monospace;--body:"Space Grotesk",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body)}a{color:inherit}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 5%;background:rgba(255,121,0,.97);border-bottom:3px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:9px/1.8 var(--pixel)}.brand img{width:68px;height:58px;object-fit:contain}
+.nav{display:flex;gap:10px;flex-wrap:wrap}.nav a,.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 14px;border:2px solid var(--ink);background:var(--gold);box-shadow:3px 3px var(--ink);font:8px/1.7 var(--pixel);text-decoration:none;transition:transform .2s,box-shadow .2s}.nav a:hover,.btn:hover{transform:translate(2px,2px);box-shadow:1px 1px var(--ink)}
+.hero{position:relative;overflow:hidden;padding:85px 22px 78px;background:linear-gradient(115deg,rgba(255,121,0,.96),rgba(255,180,44,.9)),url("images/BANNER FROGINALS ARMY.png") center/cover;border-bottom:4px solid var(--ink);text-align:center}
+.hero-inner{max-width:950px;margin:auto}.kicker,.eyebrow{font:8px/1.9 var(--pixel);letter-spacing:.04em;color:#874000}.hero h1{max-width:900px;margin:22px auto;font:clamp(27px,5vw,55px)/1.35 var(--pixel);letter-spacing:-1px;text-shadow:3px 3px var(--cream),5px 5px var(--ink)}.hero p{max-width:690px;margin:0 auto 25px;font-size:clamp(16px,2vw,19px);font-weight:700;line-height:1.7}.hero .btn{background:var(--ink);color:var(--gold);padding:14px 18px}
+.wrap{max-width:1120px;margin:auto;padding:72px 22px}.section-head{max-width:760px;margin-bottom:28px}.section-head h2{font:clamp(19px,3vw,29px)/1.6 var(--pixel);margin:10px 0}.section-head p{font-size:16px;line-height:1.8;color:#51483e}
+.founder-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}.panel{padding:clamp(22px,4vw,36px);background:#fff;border:3px solid var(--ink);border-radius:15px;box-shadow:7px 7px var(--ink)}.panel.dark{background:var(--ink);color:#fff}.panel h3{font:12px/1.8 var(--pixel);margin:0 0 17px}.panel p{font-size:16px;line-height:1.85;margin:12px 0}.panel .tag{display:inline-block;margin-bottom:14px;padding:7px 9px;background:var(--gold);color:var(--ink);font:7px/1.7 var(--pixel)}
+.origin{background:#171717;color:#fff;border-top:4px solid var(--ink);border-bottom:4px solid var(--ink)}.origin .eyebrow{color:var(--gold)}.origin .section-head p{color:#ddd}.origin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.origin-card{padding:26px;background:#242424;border:2px solid rgba(255,121,0,.8);border-radius:13px}.origin-card h3{font:11px/1.8 var(--pixel);color:var(--gold);margin:0 0 12px}.origin-card p{font-size:15px;line-height:1.8;color:#eee;margin:10px 0}.origin-card .disclaimer{font-size:12px;color:#ffbf76;font-style:italic}
+.vision-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.vision-card{padding:23px;border:3px solid var(--ink);border-radius:13px;background:var(--gold);box-shadow:5px 5px var(--ink)}.vision-card:nth-child(2){background:var(--green)}.vision-card:nth-child(3){background:#d8dcff}.vision-card h3{font:10px/1.8 var(--pixel);margin:0 0 12px}.vision-card p{font-size:14px;line-height:1.75;margin:0}
+.cta{background:var(--orange);border-top:4px solid var(--ink);text-align:center}.cta .wrap{padding-top:65px;padding-bottom:65px}.cta h2{font:clamp(18px,3vw,28px)/1.7 var(--pixel);max-width:760px;margin:0 auto 16px}.cta p{font-size:16px;line-height:1.8;max-width:640px;margin:0 auto 24px}
+footer{background:var(--ink);color:#eee;padding:25px 5%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px}footer a{color:var(--gold);text-decoration:none}footer .links{display:flex;gap:15px;flex-wrap:wrap}
+@media(max-width:720px){header{position:relative;flex-wrap:wrap;justify-content:center}.brand{justify-content:center}.nav{justify-content:center}.hero{padding:60px 20px}.founder-grid,.origin-grid{grid-template-columns:1fr}.vision-grid{grid-template-columns:1fr}.wrap{padding:55px 18px}footer{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="index.html"><img src="images/Log01.png" alt="FROGINALS logo"><span>FROGINAL DOGS</span></a>
+<nav class="nav" aria-label="Main navigation"><a href="index.html">HOME</a><a href="index.html#products-tab">THE DOGS</a><a href="index.html#community-tab">COMMUNITY</a><a href="shop.html">SHOP</a></nav>
+</header>
+<main>
+<section class="hero">
+<div class="hero-inner">
+<p class="kicker">THE OFFICIAL(ISH) SWAMP HISTORY</p>
+<h1>NOT JUST AN NFT.<br>A QUESTIONABLE HISTORICAL EVENT.</h1>
+<p>Meet FROGINAL DOGS: digital identity, community, creativity, and a founder story that may require its own documentary fact-checker.</p>
+<a class="btn" href="#origin">UNLOCK THE LORE ↓</a>
+</div>
+</section>
+<section class="wrap">
+<div class="section-head"><p class="eyebrow">01 / THE PROJECT</p><h2>WELCOME TO THE SWAMP</h2><p>FROGINAL DOGS is a collection of 10,070 unique frog-dog characters built around digital identity, creativity, community, and the belief that the internet could use a little more personality.</p></div>
+<div class="founder-grid">
+<article class="panel dark"><span class="tag">FOUNDER & CHIEF SWAMP OFFICER</span><h3>OBIDEFT</h3><p>Meet Obideft: founder, visionary, professional swamp enthusiast, bold babe, and proud owner of a moustache with more ambition than most startup teams.</p><p>Some founders are driven by market opportunity. Others by a desire to change the world. Obideft wanted to build a universe people could belong to — and, allegedly, make sure the milk situation was taken care of.</p></article>
+<article class="panel"><span class="tag">THE BIGGER IDEA</span><h3>MORE THAN PIXELS</h3><p>Behind the jokes, FROGINAL DOGS is about building something that can grow beyond profile pictures: recognizable digital identity, creative IP, community experiences, merchandise, education, and real-world connections.</p><p>We want to turn a collection into a living project — one where holders and curious newcomers can participate, create, connect, and help shape what comes next.</p></article>
+</div>
+</section>
+<section class="origin" id="origin">
+<div class="wrap">
+<div class="section-head"><p class="eyebrow">02 / THE EXTREMELY RELIABLE LORE</p><h2>EVERY LEGEND HAS AN ORIGIN STORY.</h2><p>Ours features a mysterious offer, a milk-related hiring decision, and a fashion designer who apparently ignored the laws of time.</p></div>
+<div class="origin-grid">
+<article class="origin-card"><h3>SABRINA CARDONE — THE FIRST ALLY</h3><p>Legend has it Sabrina Cardone arrived at a crucial moment with a scenario — or perhaps an opportunity — that caught Obideft's attention. She helped him bring shape to the early FROGINAL DOGS vision.</p><p>Obideft hired her. Was it her talent, her timing, or his famously enthusiastic appreciation for milk and Big Mama's legendary milk chats? The official records are suspiciously quiet.</p><p class="disclaimer">This is playful FROGINALS universe lore, not a verified biography.</p></article>
+<article class="origin-card"><h3>WEBSTER KARDASHIEN — FASHION FROM 2045</h3><p>Every ambitious project needs a designer. Obideft simply couldn't find the right one in the present, so naturally he recruited Webster Kardashien from the year 2045.</p><p>Through an unexplained time-travel incident, Webster arrived in our timeline and designed some truly unforgettable baby diapers for him. The designs were ahead of their time. Literally.</p><p class="disclaimer">No time machines were harmed in the making of this origin story. Probably.</p></article>
+</div>
+</div>
+</section>
+<section class="wrap">
+<div class="section-head"><p class="eyebrow">03 / WHAT WE'RE BUILDING</p><h2>FROM IDEAS TO REALITY.</h2><p>The jokes are part of the culture. The ambition behind the project is real.</p></div>
+<div class="vision-grid">
+<article class="vision-card"><h3>DIGITAL IDENTITY</h3><p>Collectibles can be more than profile pictures. They can represent identity, creativity, and belonging online.</p></article>
+<article class="vision-card"><h3>COMMUNITY & CULTURE</h3><p>A place for holders, creators, collectors, and newcomers to meet, learn, collaborate, and make things happen.</p></article>
+<article class="vision-card"><h3>REAL-WORLD CONNECTION</h3><p>Explore merchandise, events, partnerships, education, and opportunities that bring the FROGINALS universe beyond the screen.</p></article>
+</div>
+</section>
+<section class="cta">
+<div class="wrap"><p class="eyebrow">04 / YOUR INVITATION</p><h2>THE SWAMP IS OPEN.</h2><p>Whether you're a seasoned crypto degen, a curious newcomer, an NFT collector, or someone who took a very wrong turn on the internet — there's room in the swamp.</p><a class="btn" href="index.html#community-tab">JOIN THE COMMUNITY ↗</a></div>
+</section>
+</main>
+<footer><span>FROGINALS © 2026 · GOOD FROGS. GOOD DOGE. GOOD PEOPLE.</span><div class="links"><a href="index.html">HOME</a><a href="nft-gallery.html">NFT GALLERY</a><a href="shop.html">SHOP</a><a href="froginal-theses.html">THE VISION</a></div></footer>
+</body>
+</html>
