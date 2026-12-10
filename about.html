@@ -77,6 +77,39 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:18px;fl
 @media(max-width:700px){.hero-slider{height:780px;min-height:780px}.hero-slide{background-position:58% center}.hero-shade{background:linear-gradient(90deg,rgba(5,6,12,.72),rgba(5,6,12,.2)),linear-gradient(0deg,rgba(5,6,12,.82),transparent 55%)}.hero-topline{top:17px;flex-wrap:wrap;font-size:7px}.hero-topline span:last-child{display:none}.hero-editorial{top:46%;transform:translateY(-30%);display:block}.hero-slider h1{font-size:clamp(52px,13vw,86px)}.hero-side-note{display:none}.hero-bottomline{bottom:20px}.hero-bottomline>span:first-child{display:none}.hero-bottomline>span:last-child{font-size:7px}.hero-controls{margin-left:auto}.hero-slider .hero-actions{gap:8px}.hero-slider .button{padding:0 12px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){.hero-slide{transition:none;transform:none}}
 
+
+/* Match the homepage's oversized animated-nav logo proportions */
+.site-header .brand{
+  position:relative;
+  display:block;
+  align-self:stretch;
+  width:clamp(110px,15vw,165px);
+  min-width:90px;
+  min-height:62px;
+  flex-shrink:0;
+  z-index:7;
+}
+.site-header .brand img{
+  position:absolute;
+  display:block;
+  width:175%;
+  max-width:none;
+  height:auto;
+  left:0;
+  top:2px;
+  object-fit:contain;
+  object-position:top left;
+  opacity:1;
+  filter:drop-shadow(4px 5px 0 rgba(23,23,23,.2));
+}
+@media(max-width:700px){
+  .site-header .brand{width:95px;min-width:75px;min-height:58px}
+  .site-header .brand img{width:175%}
+}
+@media(max-width:460px){
+  .site-header .brand{width:78px;min-width:65px;min-height:54px}
+}
+
 </style>
 </head>
 <body>
