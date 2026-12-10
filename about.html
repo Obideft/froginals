@@ -124,12 +124,28 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:18px;fl
 .obideft-video-note{grid-column:2;color:#aebbd0;font-size:12px;letter-spacing:.04em;margin:0}
 @media(max-width:760px){.obideft-video .wrap{grid-template-columns:1fr}.obideft-video-note{grid-column:1}.obideft-video-frame{box-shadow:8px 8px 0 rgba(255,121,0,.18)}}
 
+
+/* Independent DOGE-inspired initiative feature */
+.doge-initiative{position:relative;overflow:hidden;background:linear-gradient(120deg,#101116 0%,#17213a 58%,#101116 100%);border-top:1px solid rgba(255,255,255,.15);border-bottom:1px solid rgba(255,255,255,.15)}
+.doge-initiative .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.doge-initiative .eyebrow{color:var(--gold)}
+.doge-initiative h2{margin:14px 0 20px;font:700 clamp(30px,4.5vw,56px)/1.02 var(--display);letter-spacing:-.065em;text-transform:uppercase}
+.doge-initiative h2 em{font-style:normal;color:var(--gold)}
+.doge-initiative p{color:#d4d8e2;font-size:15px;line-height:1.85}
+.doge-initiative .initiative-tag{display:inline-block;margin:8px 0 18px;padding:9px 12px;border:1px solid var(--gold);color:var(--gold);font:700 9px var(--display);letter-spacing:.16em;text-transform:uppercase}
+.doge-initiative .initiative-art{position:relative;padding:12px;border:1px solid rgba(255,212,71,.55);background:rgba(255,255,255,.04);box-shadow:14px 14px 0 rgba(255,121,0,.18)}
+.doge-initiative .initiative-art img{width:100%;aspect-ratio:4/5;max-height:520px;object-fit:cover;object-position:center}
+.doge-initiative .initiative-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.doge-initiative .initiative-actions .button.primary{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.doge-initiative .independence-note{margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16);color:#aeb8cb;font-size:11px;line-height:1.7}
+@media(max-width:760px){.doge-initiative .wrap{grid-template-columns:1fr}.doge-initiative .initiative-art{max-width:540px;margin:auto}.doge-initiative .initiative-art img{aspect-ratio:16/10}}
+
 </style>
 </head>
 <body>
 <header class="site-header">
 <a class="brand" href="index.html" aria-label="FROGINALS home"><img src="images/Log01.png" alt="FROGINALS logo"></a>
-<nav class="nav" aria-label="Main navigation"><a href="index.html">HOME</a><a href="index.html#products-tab">THE DOGS</a><a href="index.html#community-tab">COMMUNITY</a><a href="shop.html">SHOP</a></nav>
+<nav class="nav" aria-label="Main navigation"><a href="index.html">HOME</a><a href="index.html#products-tab">THE DOGS</a><a href="#doge-initiative">THE INITIATIVE</a><a href="index.html#community-tab">COMMUNITY</a><a href="shop.html">SHOP</a></nav>
 </header>
 <main>
 <section class="hero hero-slider" aria-label="FROGINALS editorial showcase">
@@ -179,6 +195,28 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:18px;fl
     <p class="obideft-video-note">A little look into the Obideft creative universe. Press play — the side quests are part of the story.</p>
   </div>
 </section>
+
+<section class="doge-initiative" id="doge-initiative">
+  <div class="wrap">
+    <div class="doge-initiative-copy">
+      <p class="eyebrow">03 / THE BIGGER INITIATIVE</p>
+      <span class="initiative-tag">INDEPENDENT · COMMUNITY-LED · FUTURE-FOCUSED</span>
+      <h2>THINK BIGGER.<br><em>BUILD BETTER.</em></h2>
+      <p>FROGINALS is more than a collection. It is an independent initiative inspired by the bold, disruptive DOGE mindset associated with Elon Musk: challenge outdated thinking, question unnecessary complexity, embrace technology, and turn ambitious ideas into real-world progress.</p>
+      <p>We bring that spirit into our own lane — digital identity, creative culture, community, education, entrepreneurship, and experiences that connect the online world with the real one. Less talk about what might be possible. More building, testing, learning, and doing.</p>
+      <p>Our ambition is to make FROGINALS a platform for people who think independently, move with purpose, and want to help shape what comes next.</p>
+      <div class="initiative-actions">
+        <a class="button primary" href="investor.html">EXPLORE THE INVESTOR BRIEF ↗</a>
+        <a class="button secondary" href="investor.html#connect">PARTNERSHIPS &amp; INVESTORS ↗</a>
+      </div>
+      <p class="independence-note">FROGINALS is an independent community-led project. It is not affiliated with, endorsed by, or operated by Elon Musk, the U.S. Department of Government Efficiency (DOGE), or any government agency. “Inspired by” describes a creative philosophy, not an official partnership or endorsement.</p>
+    </div>
+    <figure class="initiative-art">
+      <img src="images/blog/Elon%20Musk%20Froginal%20Swamp%20Schoool.png" alt="FROGINALS Elon Musk-inspired swamp school illustration from the investor vision page" loading="lazy">
+    </figure>
+  </div>
+</section>
+
 <section class="origin" id="origin">
 <div class="wrap">
 <div class="section-head"><p class="eyebrow">02 / THE EXTREMELY RELIABLE LORE</p><h2>EVERY LEGEND HAS AN ORIGIN STORY.</h2><p>Ours features a mysterious offer, a milk-related hiring decision, and a fashion designer who apparently ignored the laws of time.</p></div>
@@ -212,6 +250,6 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:18px;fl
 <div class="wrap"><p class="eyebrow">04 / YOUR INVITATION</p><h2>THE SWAMP IS OPEN.</h2><p>Whether you're a seasoned crypto degen, a curious newcomer, an NFT collector, or someone who took a very wrong turn on the internet — there's room in the swamp.</p><a class="button" href="index.html#community-tab">JOIN THE COMMUNITY ↗</a></div>
 </section>
 </main>
-<footer><span>FROGINALS © 2026 · GOOD FROGS. GOOD DOGE. GOOD PEOPLE.</span><div class="links"><a href="index.html">HOME</a><a href="nft-gallery.html">NFT GALLERY</a><a href="shop.html">SHOP</a><a href="froginal-theses.html">THE VISION</a></div></footer>
+<footer><span>FROGINALS © 2026 · GOOD FROGS. GOOD DOGE. GOOD PEOPLE.</span><div class="links"><a href="index.html">HOME</a><a href="nft-gallery.html">NFT GALLERY</a><a href="shop.html">SHOP</a><a href="froginal-theses.html">THE VISION</a><a href="investor.html">INVESTOR BRIEF</a></div></footer>
 </body>
 </html>
