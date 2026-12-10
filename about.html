@@ -47,6 +47,36 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:18px;fl
 @media(max-width:800px){.hero-inner{grid-template-columns:1fr}.hero{min-height:auto;padding-top:72px;padding-bottom:60px}.hero-art{min-height:270px}.hero-art img{width:220px;max-height:260px}.hero-art-photo img{width:100%;max-height:360px;aspect-ratio:4/5}.hero-art-photo{min-height:360px}.hero-art .orbit{width:220px}.art-label{right:8%;bottom:0}.intro-grid,.origin-grid{grid-template-columns:1fr}.vision-grid{grid-template-columns:1fr}.founder-strip{grid-template-columns:100px 1fr}.founder-mark{min-height:110px}}
 @media(max-width:560px){.site-header{position:relative;flex-direction:column;padding:14px 16px}.nav{justify-content:center}.nav a{min-height:36px;padding:0 10px;font-size:9px}.hero h1{font-size:clamp(40px,13vw,62px)}.wrap{padding-top:68px;padding-bottom:68px}.founder-strip{grid-template-columns:1fr}.founder-mark{min-height:85px}.founder-strip p{font-size:13px}footer{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* FULL-BLEED FUTURE-LUXURY EDITORIAL COVER SLIDER */
+.hero-slider{min-height:min(850px,calc(100svh - 70px));height: min(850px,calc(100svh - 70px));padding:0;display:block;background:#101116;isolation:isolate}
+.hero-slides,.hero-slide,.hero-shade{position:absolute;inset:0}
+.hero-slide{opacity:0;background-image:var(--slide-image);background-size:cover;background-position:center 38%;transform:scale(1.045);transition:opacity 1s ease,transform 7.5s ease}
+.hero-slide.is-active{opacity:1;transform:scale(1)}
+.hero-shade{z-index:1;background:linear-gradient(90deg,rgba(5,6,12,.84) 0%,rgba(5,6,12,.56) 43%,rgba(5,6,12,.08) 100%),linear-gradient(0deg,rgba(5,6,12,.72),transparent 35%,rgba(5,6,12,.25))}
+.hero-topline,.hero-editorial,.hero-bottomline,.hero-progress{position:absolute;z-index:2;left:clamp(22px,5vw,76px);right:clamp(22px,5vw,76px)}
+.hero-topline{top:25px;display:flex;justify-content:space-between;align-items:center;gap:15px;padding-bottom:17px;border-bottom:1px solid rgba(255,255,255,.45);font:700 9px var(--display);letter-spacing:.2em}
+.hero-wordmark{font-size:13px;letter-spacing:.16em;text-decoration:none}
+.hero-editorial{top:50%;transform:translateY(-44%);display:flex;align-items:flex-end;justify-content:space-between;gap:35px}
+.hero-copy-block{max-width:790px}
+.hero-slider .kicker{color:var(--gold);font-size:10px;letter-spacing:.25em}
+.hero-slider h1{max-width:900px;margin:22px 0 18px;font:500 clamp(54px,9.4vw,132px)/.83 "Space Grotesk",sans-serif;letter-spacing:-.095em;text-transform:uppercase}
+.hero-slider h1 em{font-style:normal;color:var(--gold)}
+.hero-slider .hero-copy{max-width:550px;margin:0;color:rgba(255,255,255,.9);font-size:clamp(14px,1.35vw,18px);line-height:1.75}
+.hero-slider .hero-actions{margin-top:27px}
+.hero-slider .button{min-height:48px}
+.hero-side-note{display:flex;align-items:center;gap:12px;writing-mode:vertical-rl;transform:rotate(180deg);font:700 9px var(--display);letter-spacing:.2em;color:rgba(255,255,255,.85)}
+.hero-side-rule{width:1px;height:70px;background:var(--gold)}
+.hero-bottomline{bottom:26px;display:flex;align-items:center;justify-content:space-between;gap:15px;font:700 8px var(--display);letter-spacing:.17em;color:rgba(255,255,255,.8)}
+.hero-controls{display:flex;align-items:center;gap:16px}
+.hero-arrow{width:42px;height:42px;border:1px solid rgba(255,255,255,.6);border-radius:50%;background:rgba(10,10,14,.25);color:#fff;font-size:19px;cursor:pointer;transition:background .2s,border-color .2s}
+.hero-arrow:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.hero-count{min-width:42px;text-align:center}.hero-count b{color:var(--gold)}
+.hero-progress{bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,.2)}
+.hero-progress span{display:block;width:25%;height:100%;background:var(--gold);transition:width .45s}
+@media(max-width:700px){.hero-slider{height:780px;min-height:780px}.hero-slide{background-position:58% center}.hero-shade{background:linear-gradient(90deg,rgba(5,6,12,.72),rgba(5,6,12,.2)),linear-gradient(0deg,rgba(5,6,12,.82),transparent 55%)}.hero-topline{top:17px;flex-wrap:wrap;font-size:7px}.hero-topline span:last-child{display:none}.hero-editorial{top:46%;transform:translateY(-30%);display:block}.hero-slider h1{font-size:clamp(52px,13vw,86px)}.hero-side-note{display:none}.hero-bottomline{bottom:20px}.hero-bottomline>span:first-child{display:none}.hero-bottomline>span:last-child{font-size:7px}.hero-controls{margin-left:auto}.hero-slider .hero-actions{gap:8px}.hero-slider .button{padding:0 12px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.hero-slide{transition:none;transform:none}}
+
 </style>
 </head>
 <body>
@@ -55,17 +85,30 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:18px;fl
 <nav class="nav" aria-label="Main navigation"><a href="index.html">HOME</a><a href="index.html#products-tab">THE DOGS</a><a href="index.html#community-tab">COMMUNITY</a><a href="shop.html">SHOP</a></nav>
 </header>
 <main>
-<section class="hero">
-<div class="hero-inner">
-<div>
-<p class="kicker">THE OFFICIAL(ISH) SWAMP HISTORY · EST. IN PURE CHAOS</p>
-<h1>NOT JUST AN NFT.<br><em>A WHOLE UNIVERSE.</em></h1>
-<p class="hero-copy">Meet FROGINAL DOGS: digital identity, community, creativity, and a founder story that may require its own documentary fact-checker. Big ideas. Questionable decisions. Excellent frogs.</p>
-<div class="hero-actions"><a class="button primary" href="#origin">EXPLORE THE ORIGIN ↓</a><a class="button secondary" href="index.html#community-tab">JOIN THE SWAMP ↗</a></div>
+<section class="hero hero-slider" aria-label="FROGINALS editorial showcase">
+<div class="hero-slides" aria-live="polite">
+<article class="hero-slide is-active" style="--slide-image:url('images/about/Frog%20Mascot%20Family%20Portrait.png')" data-kicker="THE SWAMP FAMILY · COVER STORY" data-title="THE FUTURE<br>HAS A <em>NEW FACE.</em>" data-copy="Meet the characters rewriting the rules of digital identity. A little absurd, unapologetically bold, and dressed for the next century." data-label="FROGINALS · ISSUE 001"></article>
+<article class="hero-slide" style="--slide-image:url('images/about/FROGINALS%20Neon%20NFT%20Gallery.png')" data-kicker="DIGITAL CULTURE · THE COLLECTION" data-title="PIXELS<br>WITH <em>PRESENCE.</em>" data-copy="Not just collectibles. A visual universe built around identity, creativity, community, and unmistakable frog-dog energy." data-label="THE COLLECTION · 10,070 CHARACTERS"></article>
+<article class="hero-slide" style="--slide-image:url('images/about/FROGINALS%20Global%20Summit%20Showcase.png')" data-kicker="GLOBAL AMBITION · REAL-WORLD ENERGY" data-title="FROM THE SWAMP<br>TO <em>EVERYWHERE.</em>" data-copy="Events, conversations, partnerships, and new connections. The FROGINALS story was never meant to stay inside a screen." data-label="FROM IDEAS TO REALITY"></article>
+<article class="hero-slide" style="--slide-image:url('images/about/WEBSTER%20KARDSHIEN%20HAS%20ARRIVED%20FROM%202045.png')" data-kicker="FASHION FROM TOMORROW · 2045" data-title="DRESSED<br>FOR <em>WHAT'S NEXT.</em>" data-copy="A future-luxury universe where couture meets internet culture, confidence meets comedy, and ordinary is simply not invited." data-label="FUTURE LUXURY POP · 2045"></article>
 </div>
-<div class="hero-art hero-art-photo"><span class="orbit"></span><img src="images/about/Frog%20Mascot%20Family%20Portrait.png" alt="FROGINALS character family in a futuristic editorial portrait"><span class="art-label">FUTURE LUXURY POP · 2045</span></div>
+<div class="hero-shade"></div>
+<div class="hero-topline"><a class="hero-wordmark" href="index.html">FROGINAL DOGS</a><span>THE SWAMP CHRONICLES&nbsp; / &nbsp;VOL. 01</span><span>EST. IN PURE CHAOS</span></div>
+<div class="hero-editorial">
+<div class="hero-copy-block">
+<p class="kicker" id="hero-kicker">THE SWAMP FAMILY · COVER STORY</p>
+<h1 id="hero-title">THE FUTURE<br>HAS A <em>NEW FACE.</em></h1>
+<p class="hero-copy" id="hero-copy">Meet the characters rewriting the rules of digital identity. A little absurd, unapologetically bold, and dressed for the next century.</p>
+<div class="hero-actions"><a class="button primary" href="#origin">DISCOVER THE STORY ↘</a><a class="button secondary" href="index.html#community-tab">JOIN THE SWAMP ↗</a></div>
 </div>
+<div class="hero-side-note"><span class="hero-side-rule"></span><span id="hero-label">FROGINALS · ISSUE 001</span></div>
+</div>
+<div class="hero-bottomline"><span>AN UNREASONABLY AMBITIOUS INTERNET UNIVERSE</span><div class="hero-controls"><button class="hero-arrow" type="button" id="hero-prev" aria-label="Previous scene">←</button><span class="hero-count"><b id="hero-current">01</b> / 04</span><button class="hero-arrow" type="button" id="hero-next" aria-label="Next scene">→</button></div><span>SCROLL TO EXPLORE ↓</span></div>
+<div class="hero-progress"><span id="hero-progress"></span></div>
 </section>
+<script>
+(()=>{const slides=[...document.querySelectorAll('.hero-slide')];if(!slides.length)return;const kicker=document.getElementById('hero-kicker'),title=document.getElementById('hero-title'),copy=document.getElementById('hero-copy'),label=document.getElementById('hero-label'),count=document.getElementById('hero-current'),progress=document.getElementById('hero-progress'),hero=document.querySelector('.hero-slider');let index=0,timer;function show(n){index=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('is-active',i===index));const s=slides[index];kicker.textContent=s.dataset.kicker;title.innerHTML=s.dataset.title;copy.textContent=s.dataset.copy;label.textContent=s.dataset.label;count.textContent=String(index+1).padStart(2,'0');progress.style.width=((index+1)/slides.length*100)+'%'}function restart(){clearInterval(timer);timer=setInterval(()=>show(index+1),7000)}document.getElementById('hero-prev').addEventListener('click',()=>{show(index-1);restart()});document.getElementById('hero-next').addEventListener('click',()=>{show(index+1);restart()});hero.addEventListener('mouseenter',()=>clearInterval(timer));hero.addEventListener('mouseleave',restart);restart()})();
+</script>
 <section class="wrap">
 <div class="section-head"><p class="eyebrow">01 / THE PROJECT</p><h2>WELCOME TO THE SWAMP.</h2><p>FROGINAL DOGS is a collection of 10,070 unique frog-dog characters built around digital identity, creativity, community, and the belief that the internet could use a little more personality.</p></div>
 <div class="intro-grid">
