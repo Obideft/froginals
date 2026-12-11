@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" shape-rendering="crispEdges">
+<defs>
+ <pattern id="water" width="64" height="48" patternUnits="userSpaceOnUse"><rect width="64" height="48" fill="#073b2d"/><path d="M4 8h20v4H4zm32 24h16v4H36zM12 40h8v3h-8z" fill="#0d5940"/><path d="M42 6h8v3h-8z" fill="#1b7650" opacity=".7"/></pattern>
+ <pattern id="grass" width="48" height="40" patternUnits="userSpaceOnUse"><rect width="48" height="40" fill="#426d2c"/><path d="M4 8h8v4H4zm24 20h12v4H28zM16 2h4v7h-4z" fill="#5c8b35"/><path d="M8 28h4v6H8zm30-22h5v5h-5z" fill="#294f26"/></pattern>
+ <pattern id="mud" width="32" height="24" patternUnits="userSpaceOnUse"><rect width="32" height="24" fill="#61452c"/><path d="M0 0h12v4H0zm18 12h14v4H18z" fill="#7a5634"/></pattern>
+</defs>
+<rect width="1200" height="760" fill="url(#water)"/>
+<!-- outer banks -->
+<path d="M0 0h350l-24 56-70 24-30 74-110 30-18 100-98 38zM1200 0H870l30 72 90 20 30 90 100 20 20 110 60 28zM0 760V580l80-30 30-80 120-10 45-90 90-20 20 130-80 60-40 100-100 20-50 100zM1200 760V560l-80-20-30-90-120-15-50-80-110-10-20 120 90 50 40 110 100 20 60 115z" fill="url(#grass)" stroke="#1c4024" stroke-width="12"/>
+<!-- central island -->
+<path d="M230 230l90-70 120 10 70-45 140 25 90-30 115 60 95 30 45 100-30 95 45 85-90 85-130-15-90 45-130-30-110 20-110-70-100-10-50-100z" fill="url(#mud)" stroke="#3b2d20" stroke-width="18"/>
+<path d="M250 225l90-60 120 10 70-40 140 20 90-25 115 55 95 30 38 90-25 90 38 75-80 75-125-15-90 40-125-25-105 15-105-65-90-10-45-85z" fill="url(#grass)" stroke="#6c8e3c" stroke-width="8"/>
+<!-- smaller islands -->
+<path d="M420 85l45-35 65 8 28 40-35 36-72-4zM830 570l55-35 70 12 18 52-50 38-75-12zM70 390l45-28 55 8 18 45-42 35-60-12zM1030 300l40-32 60 12 20 45-50 35-60-15z" fill="url(#mud)" stroke="#314e27" stroke-width="8"/>
+<!-- paths and bridges -->
+<path d="M365 350l90-24 90 16 80-20 80 28-55 22-90-10-85 20-85-12zM630 535l20-75 30-40 24 18-22 48-12 65z" fill="#9a7542" stroke="#61452c" stroke-width="6"/>
+<path d="M150 205h100v16H150zm12 20h100v14H162zm900 280h90v16h-90zm-5 18h90v14h-90z" fill="#8c592e" stroke="#4d351f" stroke-width="5"/>
+<!-- logs -->
+<g fill="#754628" stroke="#422d1e" stroke-width="8"><path d="M75 600l110-55 18 24-110 58z"/><path d="M950 140l125-62 18 26-126 64z"/></g>
+<g fill="#b47a42"><circle cx="91" cy="606" r="10"/><circle cx="970" cy="151" r="10"/></g>
+<!-- lily pads -->
+<g fill="#4e9a38" stroke="#1f5c31" stroke-width="5"><path d="M530 105a30 30 0 1 0 54-17l-24 17z"/><path d="M700 640a34 34 0 1 0 62-19l-29 19z"/><path d="M1050 420a28 28 0 1 0 50-16l-24 16z"/><path d="M180 475a25 25 0 1 0 46-14l-22 14z"/><path d="M890 80a24 24 0 1 0 44-13l-21 13z"/></g>
+<!-- reeds, cattails, flowers -->
+<g stroke="#173f26" stroke-width="7" stroke-linecap="square"><path d="M290 105l-8-55m8 55l24-50m-24 50l-35-38M930 610l-6-60m6 60l28-48m-28 48l-32-35M1100 520l-4-55m4 55l25-42M130 330l-6-55m6 55l26-43"/></g>
+<g fill="#a66a35"><rect x="278" y="39" width="13" height="25"/><rect x="922" y="526" width="13" height="26"/><rect x="1093" y="465" width="13" height="25"/></g>
+<g fill="#ffd447"><rect x="330" y="250" width="10" height="10"/><rect x="345" y="260" width="8" height="8"/><rect x="790" y="270" width="10" height="10"/><rect x="805" y="280" width="8" height="8"/><rect x="510" y="600" width="10" height="10"/><rect x="525" y="590" width="8" height="8"/><rect x="1000" y="210" width="10" height="10"/></g>
+<g fill="#e16d43"><rect x="385" y="185" width="18" height="12"/><rect x="390" y="175" width="8" height="10"/><rect x="855" y="500" width="18" height="12"/><rect x="860" y="490" width="8" height="10"/><rect x="165" y="535" width="16" height="12"/></g>
+<!-- stepping stones -->
+<g fill="#9b8a65" stroke="#655a42" stroke-width="4"><rect x="475" y="430" width="28" height="16"/><rect x="520" y="420" width="22" height="14"/><rect x="570" y="435" width="25" height="15"/><rect x="730" y="390" width="26" height="16"/><rect x="770" y="405" width="22" height="14"/></g>
+</svg>
