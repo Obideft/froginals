@@ -233,10 +233,18 @@ async function communityNftAssignments(members) {
   const collection = process.env.FROGINAL_COLLECTION_ADDRESS || 'DEADY34TucemEebp6PJwmggAGDUmpSMoS4CcESKNBPRh';
   if (!apiKey || !Array.isArray(members) || !members.length) return {};
   const table = 'froginalarmy_community_nft_assignments';
-  const existing = await supabase(table + '?select=discord_user_id,nft_mint,nft_name,nft_image_url', 'GET');
+  let existing;
+  try {
+    existing = await supabase(table + '?select=discord_user_id,nft_mint,nft_name,nft_image_url', 'GET');
+  } catch (error) {
+    console.error('Community NFT assignment Supabase read failed:', error.message, error.cause?.code || '');
+    throw new Error('Supabase assignment read failed: ' + error.message);
+  }
   const byUser = new Map((Array.isArray(existing) ? existing : []).map(row => [String(row.discord_user_id), row]));
   const used = new Set((Array.isArray(existing) ? existing : []).map(row => String(row.nft_mint)));
-  const response = await fetch('https://mainnet.helius-rpc.com/?api-key=' + encodeURIComponent(apiKey), {
+  let response;
+  try {
+    response = await fetch('https://mainnet.helius-rpc.com/?api-key=' + encodeURIComponent(apiKey), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({
@@ -244,10 +252,22 @@ async function communityNftAssignments(members) {
       params: { groupKey: 'collection', groupValue: collection, page: 1, limit: 1000,
         options: { showCollectionMetadata: true } }
     }),
-    signal: AbortSignal.timeout(15000)
-  });
-  if (!response.ok) throw new Error('Helius collection lookup failed (' + response.status + ').');
-  const payload = await response.json();
+      signal: AbortSignal.timeout(15000)
+    });
+  } catch (error) {
+    console.error('Community NFT assignment Helius fetch failed:', error.message, error.cause?.code || '');
+    throw new Error('Helius collection request failed: ' + error.message);
+  }
+  if (!response.ok) {
+    console.error('Community NFT assignment Helius HTTP error:', response.status);
+    throw new Error('Helius collection lookup failed (' + response.status + ').');
+  }
+  let payload;
+  try { payload = await response.json(); }
+  catch (error) {
+    console.error('Community NFT assignment Helius JSON parse failed:', error.message);
+    throw new Error('Helius returned invalid JSON.');
+  }
   if (payload.error || !payload.result || !Array.isArray(payload.result.items)) throw new Error('Helius returned an unexpected collection response.');
   const assets = payload.result.items.filter(asset =>
     asset && asset.burnt !== true && typeof asset.id === 'string' &&
@@ -286,7 +306,7 @@ async function communityNftAssignments(members) {
     } catch (error) {
       // A concurrent request may have claimed this NFT. Keep it unassigned here;
       // the next refresh will read the winning row and retry with the remaining pool.
-      console.error('Community NFT assignment skipped:', error.message);
+      console.error('Community NFT assignment Supabase write failed:', error.message, error.status || '', error.cause?.code || '');
     }
   }
   return Object.fromEntries(byUser);
