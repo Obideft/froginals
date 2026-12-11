@@ -227,6 +227,71 @@ async function youtubePlaylist(req, res) {
   }
 }
 
+
+async function communityNftAssignments(members) {
+  const apiKey = process.env.HELIUS_API_KEY;
+  const collection = process.env.FROGINAL_COLLECTION_ADDRESS || 'DEADY34TucemEebp6PJwmggAGDUmpSMoS4CcESKNBPRh';
+  if (!apiKey || !Array.isArray(members) || !members.length) return {};
+  const table = 'froginalarmy_community_nft_assignments';
+  const existing = await supabase(table + '?select=discord_user_id,nft_mint,nft_name,nft_image_url', 'GET');
+  const byUser = new Map((Array.isArray(existing) ? existing : []).map(row => [String(row.discord_user_id), row]));
+  const used = new Set((Array.isArray(existing) ? existing : []).map(row => String(row.nft_mint)));
+  const response = await fetch('https://mainnet.helius-rpc.com/?api-key=' + encodeURIComponent(apiKey), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      jsonrpc: '2.0', id: 'froginals-community-nft-map', method: 'getAssetsByGroup',
+      params: { groupKey: 'collection', groupValue: collection, page: 1, limit: 1000,
+        options: { showCollectionMetadata: true } }
+    }),
+    signal: AbortSignal.timeout(15000)
+  });
+  if (!response.ok) throw new Error('Helius collection lookup failed (' + response.status + ').');
+  const payload = await response.json();
+  if (payload.error || !payload.result || !Array.isArray(payload.result.items)) throw new Error('Helius returned an unexpected collection response.');
+  const assets = payload.result.items.filter(asset =>
+    asset && asset.burnt !== true && typeof asset.id === 'string' &&
+    Array.isArray(asset.grouping) && asset.grouping.some(group =>
+      group && group.group_key === 'collection' && group.group_value === collection && group.verified === true
+    )
+  ).map(asset => {
+    const candidates = [asset.content?.links?.image, ...(Array.isArray(asset.content?.files) ? asset.content.files.map(file => file?.uri) : [])];
+    const image = candidates.find(value => { try { return new URL(value).protocol === 'https:'; } catch { return false; } }) || null;
+    return {
+      nft_mint: asset.id,
+      nft_name: String(asset.content?.metadata?.name || 'FROGINAL DOGS').slice(0, 160),
+      nft_image_url: image
+    };
+  }).filter(asset => asset.nft_image_url);
+  if (!assets.length) return Object.fromEntries(byUser);
+  const pool = assets.filter(asset => !used.has(asset.nft_mint));
+  // Shuffle only the unassigned pool. Existing member-to-NFT links never move.
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = crypto.randomInt(i + 1);
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  for (const member of members) {
+    const discordId = String(member.id || '');
+    if (!/^[0-9]{17,20}$/.test(discordId) || byUser.has(discordId) || !pool.length) continue;
+    const asset = pool.shift();
+    try {
+      await supabase(table + '?on_conflict=discord_user_id', 'POST', {
+        discord_user_id: discordId,
+        nft_mint: asset.nft_mint,
+        nft_name: asset.nft_name,
+        nft_image_url: asset.nft_image_url
+      });
+      byUser.set(discordId, asset);
+      used.add(asset.nft_mint);
+    } catch (error) {
+      // A concurrent request may have claimed this NFT. Keep it unassigned here;
+      // the next refresh will read the winning row and retry with the remaining pool.
+      console.error('Community NFT assignment skipped:', error.message);
+    }
+  }
+  return Object.fromEntries(byUser);
+}
+
 async function discordMembers(req, res) {
   if (req.method !== 'GET') { res.setHeader('Allow', 'GET'); return send(res, 405, { success: false, error: 'Method not allowed.' }); }
   const token = process.env.DISCORD_BOT_TOKEN;
@@ -284,6 +349,17 @@ async function discordMembers(req, res) {
       after = String(batch[batch.length - 1].user.id);
     }
     members.sort((a, b) => a.display_name.localeCompare(b.display_name, undefined, { sensitivity: 'base' }));
+    try {
+      const assignments = await communityNftAssignments(members);
+      for (const member of members) {
+        const assigned = assignments[String(member.id)];
+        if (assigned) member.community_nft = assigned;
+      }
+    } catch (assignmentError) {
+      // Keep the Discord directory available while the optional assignment table
+      // is being installed or if the collection index is temporarily unavailable.
+      console.error('Community NFT assignments unavailable:', assignmentError.message);
+    }
     res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
     return send(res, 200, { success: true, count: members.length, complete, members });
   } catch (error) {
