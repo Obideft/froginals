@@ -14,16 +14,29 @@
 .member-avatar{width:52px;height:52px;flex:0 0 52px;object-fit:cover;image-rendering:auto;border:2px solid #ffd447;border-radius:50%;background:#183b29}
 @media(max-width:700px){.map-frog .member-nft-avatar{width:44px;height:44px}.map-frog .frog-sprite{width:46px;height:46px}.member-avatar{width:46px;height:46px;flex-basis:46px}}
 @media(prefers-reduced-motion:reduce){.map-frog{transition:none!important}.map-frog .frog-sprite{transition:none!important}}
+
+/* FROGINALS SWAMP live soundtrack control */
+.world-topline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.swamp-audio-toggle{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid #ffd447;background:#101b12;color:#ffd447;font:700 8px var(--mono);letter-spacing:.06em;cursor:pointer;box-shadow:2px 2px #020702}
+.swamp-audio-toggle:hover{background:#20351f}
+.swamp-audio-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.swamp-audio-toggle .audio-state{color:#00e58b}
+.swamp-audio-toggle[aria-pressed="true"] .audio-state{color:#ffd447}
+@media(max-width:480px){.world-topline{left:10px;top:10px;gap:7px}.swamp-audio-toggle{font-size:7px;padding:7px 8px}}
 </style></head><body>
 <header><a class="brand" href="index.html" aria-label="FROGINALS home"><img src="images/Log01.png" alt="FROGINALS logo" fetchpriority="high"></a><button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">MENU ☰</button><nav class="nav" id="mainNav" aria-label="Main navigation"><a href="nft-gallery.html">THE DOGS</a><a href="shop.html">SHOP</a><a href="blog.html">JOURNAL</a><a href="community.html" aria-current="page">COMMUNITY</a><a class="nav-cta" href="start-here.html">START HERE</a><a class="nav-discord" href="https://discord.gg/mWdk9UwCyA" target="_blank" rel="noopener noreferrer">DISCORD ↗</a></nav></header>
 <main><div class="kicker">FROGINALS / THE PEOPLE BEHIND THE PACK</div><h1>WELCOME TO THE<br>FROGINALS SWAMP.</h1><p class="intro">Every member gets their own place in the swamp, represented by a FROGINAL DOG NFT. Explore the pixel-art world, meet the crew and discover the collection.</p><div class="discord-title"><span class="discord-mark">◉</span> DISCORD COMMUNITY MEMBERS</div>
 <div class="section-head"><div><h2>THE SWAMP, FROM ABOVE</h2><p>Your community as a living pixel-art world. Each hopping NFT represents a Discord member.</p></div><span class="section-meta" id="worldCount">SCOUTING THE SWAMP…</span></div>
-<section class="swamp-world" aria-label="Top-down pixel-art FROGINALS swamp populated by community frog characters"><div class="world-topline">FROGINALS SWAMP // LIVE MAP</div><div class="world-hint">✦ EVERY FROG HAS A STORY</div><div class="frog-map-layer" id="frogMap"><div class="world-empty">THE SWAMP SCOUTS ARE LOOKING FOR THE CREW…</div></div></section>
+<section class="swamp-world" aria-label="Top-down pixel-art FROGINALS swamp populated by community frog characters"><div class="world-topline"><span>FROGINALS SWAMP // LIVE MAP</span><button class="swamp-audio-toggle" id="swampAudioToggle" type="button" aria-pressed="false" aria-label="Play Swamp Jungle Exploration music"><span aria-hidden="true">♫</span><span>FROGINALS SWAMP // LIVE</span><span class="audio-state" id="swampAudioState">▶ PLAY</span></button></div><div class="world-hint">✦ EVERY FROG HAS A STORY</div><div class="frog-map-layer" id="frogMap"><div class="world-empty">THE SWAMP SCOUTS ARE LOOKING FOR THE CREW…</div></div></section>
 
 <div class="table-heading"><h2>MEMBERS &amp; ACHIEVEMENTS</h2><span id="memberCount">LOADING DISCORD MEMBERS…</span></div><div class="table-wrap"><table aria-label="FROGINALS Discord members, NFT avatars and badges"><thead><tr><th>MEMBER / NFT</th><th>DISCORD</th><th>BADGES / HOLDER STATUS</th></tr></thead><tbody id="membersBody"><tr><td class="empty" colspan="3"><strong>CONNECTING TO DISCORD</strong><span>Loading the live FROGINALS server member list…</span></td></tr></tbody></table></div>
 <section class="join"><div><strong>YOUR PLACE IN THE SWAMP STARTS ON DISCORD.</strong><p>Join the server, meet the community and start earning your badges.</p></div><a href="https://discord.gg/mWdk9UwCyA" target="_blank" rel="noopener noreferrer">JOIN THE DISCORD ↗</a></section></main><footer><div class="footer-inner"><span>FROGINALS © 2026 · GOOD FROGS. GOOD DOGE. GOOD PEOPLE.</span><span>COMMUNITY · SWAMP MAP · CHARACTER ARCHIVE</span></div></footer>
 <script>
 (()=> {
+const swampAudio=new Audio('https://raw.githubusercontent.com/Obideft/froginals/main/audio/SWAMP%20Jungle%20Exploration.mp3');
+swampAudio.loop=true;swampAudio.preload='none';swampAudio.volume=0.42;
+const audioToggle=document.getElementById('swampAudioToggle'),audioState=document.getElementById('swampAudioState');
+if(audioToggle){audioToggle.addEventListener('click',async()=>{if(swampAudio.paused){try{await swampAudio.play();audioToggle.setAttribute('aria-pressed','true');audioToggle.setAttribute('aria-label','Mute Swamp Jungle Exploration music');audioState.textContent='♫ PLAYING';}catch(error){audioState.textContent='UNAVAILABLE';audioToggle.setAttribute('aria-label','Music could not be played');}}else{swampAudio.pause();audioToggle.setAttribute('aria-pressed','false');audioToggle.setAttribute('aria-label','Play Swamp Jungle Exploration music');audioState.textContent='▶ PLAY';}});swampAudio.addEventListener('ended',()=>{audioToggle.setAttribute('aria-pressed','false');audioState.textContent='▶ PLAY';});}
 const button=document.getElementById('menuToggle'),nav=document.getElementById('mainNav');
 if(button&&nav){button.addEventListener('click',()=>{const open=nav.classList.toggle('open');button.setAttribute('aria-expanded',String(open));});nav.addEventListener('click',e=>{if(e.target.closest('a')&&innerWidth<=700){nav.classList.remove('open');button.setAttribute('aria-expanded','false');}});}
 const body=document.getElementById('membersBody'),count=document.getElementById('memberCount'),map=document.getElementById('frogMap'),worldCount=document.getElementById('worldCount');
