@@ -269,6 +269,22 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
 <!-- Meta Pixel -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','879534858555420');fbq('track','PageView');</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YDJTEW8JYM"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-YDJTEW8JYM');</script>
+<style>
+/* Tiny random funny-video player revealed from the homepage logo */
+.brand-wrap{position:relative;align-self:stretch;display:flex;align-items:stretch;flex:0 0 clamp(110px,15vw,165px);width:clamp(110px,15vw,165px);min-width:90px;z-index:40}
+.brand-wrap>.brand{width:100%;min-width:0;flex:1}
+.brand-video-pop{position:absolute;left:0;top:calc(100% + 9px);width:206px;padding:6px;background:#171717;border:2px solid #ffd447;border-radius:8px;box-shadow:4px 5px 0 rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(-5px);transition:opacity .18s ease,transform .18s ease,visibility .18s;z-index:100}
+.brand-wrap:hover .brand-video-pop,.brand-wrap:focus-within .brand-video-pop{opacity:1;visibility:visible;transform:translateY(0)}
+.brand-video-screen{position:relative;width:192px;height:108px;background:#080808;overflow:hidden}
+.brand-video-screen video{display:block;width:192px;height:108px;object-fit:cover;background:#080808}
+.brand-video-play{position:absolute;inset:0;display:grid;place-items:center;width:100%;height:100%;border:0;background:rgba(0,0,0,.3);color:#ffd447;cursor:pointer;transition:background .2s}
+.brand-video-play span{display:grid;place-items:center;width:43px;height:43px;padding-left:3px;border:2px solid #ffd447;border-radius:50%;background:#ff7900;color:#171717;font:20px/1 Arial,sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.4)}
+.brand-video-play:hover{background:rgba(0,0,0,.12)}
+.brand-video-caption{padding:6px 2px 1px;color:#ffd447;font:6px/1.5 var(--pixel);text-align:center;letter-spacing:.03em}
+.brand-video-pop.is-playing .brand-video-play{display:none}
+@media(max-width:700px){.brand-wrap{margin:0 auto;flex-basis:110px;width:110px;min-height:58px}.brand-video-pop{left:50%;transform:translate(-50%,-5px)}.brand-wrap:hover .brand-video-pop,.brand-wrap:focus-within .brand-video-pop{transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){.brand-video-pop{transition:none}}
+</style>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5J8L8FK3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -277,7 +293,16 @@ header{min-height:82px;padding:10px 5%;overflow:visible}
 <div class="topline" aria-label="Live Dogecoin market ticker"><div class="doge-ticker-track"><div class="doge-ticker-group"><span class="doge-ticker-item"><img class="doge-ticker-coin" src="https://assets.coingecko.com/coins/images/5/large/dogecoin.png" alt="Dogecoin logo"><span class="doge-ticker-label">DOGECOIN</span></span><span class="doge-ticker-separator">◆</span><span class="doge-ticker-item"><span class="doge-ticker-label">DOGE / USD</span><strong class="doge-ticker-price" data-doge-price>Loading…</strong></span><span class="doge-ticker-item"><span class="doge-ticker-label">24H</span><strong class="doge-ticker-change" data-doge-change>--</strong></span><span class="doge-ticker-item"><span class="doge-ticker-arrow" data-doge-arrow>↗</span><span class="doge-ticker-label" data-doge-status>LIVE MARKET MOVEMENT</span></span><span class="doge-ticker-separator">◆</span></div><div class="doge-ticker-group"><span class="doge-ticker-item"><img class="doge-ticker-coin" src="https://assets.coingecko.com/coins/images/5/large/dogecoin.png" alt="Dogecoin logo"><span class="doge-ticker-label">DOGECOIN</span></span><span class="doge-ticker-separator">◆</span><span class="doge-ticker-item"><span class="doge-ticker-label">DOGE / USD</span><strong class="doge-ticker-price" data-doge-price>Loading…</strong></span><span class="doge-ticker-item"><span class="doge-ticker-label">24H</span><strong class="doge-ticker-change" data-doge-change>--</strong></span><span class="doge-ticker-item"><span class="doge-ticker-arrow" data-doge-arrow>↗</span><span class="doge-ticker-label" data-doge-status>LIVE MARKET MOVEMENT</span></span><span class="doge-ticker-separator">◆</span></div></div></div>
 <div class="logo-launch" id="logoLaunch" aria-hidden="true"><img src="images/Log01.png" alt=""></div>
 <header>
+<div class="brand-wrap">
 <a class="brand" href="index.html" aria-label="FROGINALS home"><img id="navLogo" src="images/Log01.png" alt="FROGINALS logo" fetchpriority="high"></a>
+<div class="brand-video-pop" id="brandVideoPop" aria-label="FROGINALS funny video player">
+  <div class="brand-video-screen">
+    <video id="brandFunnyVideo" width="192" height="108" playsinline preload="none" aria-label="FROGINALS funny video"></video>
+    <button class="brand-video-play" id="brandVideoPlay" type="button" aria-label="Play a random FROGINALS funny video"><span aria-hidden="true">▶</span></button>
+  </div>
+  <div class="brand-video-caption">FROGINALS FUNNY CLIPS</div>
+</div>
+</div>
 <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">MENU ☰</button>
 <nav class="nav" id="mainNav" aria-label="Main navigation">
 <a href="nft-gallery.html">THE DOGS</a><a href="shop.html">SHOP</a><a href="blog.html">JOURNAL</a><a href="community.html">COMMUNITY</a><a class="nav-cta" href="start-here.html">START HERE</a><a class="nav-discord" href="https://discord.gg/mWdk9UwCyA" target="_blank" rel="noopener noreferrer">DISCORD ↗</a>
@@ -837,6 +862,31 @@ window.addEventListener("load", () => {
   document.addEventListener('visibilitychange',function(){
     if(!document.hidden)updateDogeTicker();
   });
+})();
+</script>
+
+<script>
+/* Play the three FROGINALS funny clips in a freshly shuffled order per play. */
+(function(){
+  const pop=document.getElementById('brandVideoPop');
+  const video=document.getElementById('brandFunnyVideo');
+  const play=document.getElementById('brandVideoPlay');
+  if(!pop||!video||!play)return;
+  const clips=[
+    'https://raw.githubusercontent.com/Obideft/froginals/main/videos/funny%20vid01.mp4',
+    'https://raw.githubusercontent.com/Obideft/froginals/main/videos/funny%20vid02.mp4',
+    'https://raw.githubusercontent.com/Obideft/froginals/main/videos/funny%20vid03.mp4'
+  ];
+  let order=[],index=0;
+  function shuffle(items){const list=items.slice();for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];}return list;}
+  function playCurrent(){
+    if(index>=order.length){pop.classList.remove('is-playing');video.removeAttribute('src');video.load();return;}
+    video.src=order[index];pop.classList.add('is-playing');
+    video.play().catch(function(){pop.classList.remove('is-playing');});
+  }
+  play.addEventListener('click',function(){order=shuffle(clips);index=0;playCurrent();});
+  video.addEventListener('ended',function(){index++;playCurrent();});
+  video.addEventListener('error',function(){pop.classList.remove('is-playing');});
 })();
 </script>
 </body></html>
