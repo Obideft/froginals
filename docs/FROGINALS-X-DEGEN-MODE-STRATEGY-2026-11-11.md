@@ -1,7 +1,7 @@
 # FROGINALS X Strategy — DEGEN MODE
 
-**Strategy version:** 1.4  
-**Documented:** 2026-12-09  
+**Strategy version:** 1.5  
+**Documented:** 2026-12-15  
 **Status:** Active strategy reference  
 **Primary channel:** FROGINALS X account  
 **Planner:** FROGINALS X Tweet Scheduler  
@@ -13,7 +13,7 @@
 
 ## 1. Strategy in one sentence
 
-Run FROGINALS X in DEGEN MODE: funny, direct, crypto-native frog-dog energy with genuinely varied content. Earn attention with short hooks, relatable jokes, useful explanations and easy questions—not repetitive promotional copy.
+Run FROGINALS X in DEGEN MODE: funny, direct, crypto-native frog-dog energy with genuinely varied content. Earn attention with short hooks, relatable jokes, useful explanations and easy questions—not repetitive promotional copy. Refresh the angles regularly: NFT collecting and display, FROGINAL holder identity, DOGE-powered community spirit, smart collecting habits and gift-worthy artwork.
 
 ## 2. Daily publishing structure
 
@@ -74,6 +74,15 @@ Rotate the categories across the seven days. The four regular slots should cover
 
 A regular post should feel like something a person would actually share—not a template with the project name pasted into it. Use a strong first line and keep the punchline or point clear.
 
+**Fresh message angles to rotate through the regular slots:**
+- **NFTs beyond the screen:** Talk about enjoying, displaying and printing NFT-inspired artwork. A playful grandma-gift angle is welcome. Do not imply that owning an NFT automatically transfers copyright or commercial reproduction rights.
+- **FROGINAL holder energy:** Celebrate the identity and humor of being a FROGINAL DOG holder. Use confident, self-aware lines such as “not just a holder — a BIG DAWG,” without insulting other collectors.
+- **Collecting with common sense:** Encourage people to research projects, understand what they are collecting and make their own decisions. Keep DYOR advice friendly, not preachy.
+- **DOGE-powered community:** Present FROGINAL DOGS as a community-led movement with DOGE-inspired culture and playful moon memes. Treat “already been to the moon” as a cultural joke, not a price or performance claim.
+- **Giftable digital art:** Use seasonal and everyday gifting scenarios to make the characters feel personal, memorable and fun. Avoid promising financial or resale value.
+
+Use these as creative directions, not fixed templates. Vary the hook, sentence structure, punchline and CTA. Do not force all five angles into one day.
+
 ## 6. Community Pulse — three daily question posts
 
 Schedule at **09:00, 17:30 and 19:30 UTC** every day. These are reply-based A/B/C/D question posts, not native X Polls.
@@ -84,6 +93,9 @@ Rotate between:
 - FROGINALS discovery, mascot, artwork and collection questions.
 - Feedback about the website, shop, Discord, videos and community experience.
 - What people want to see explained, improved or built next.
+- How collectors display, print or gift digital artwork (without assuming copyright or commercial rights transfer).
+- What makes someone proud to hold or collect a character NFT.
+- How people balance collecting enthusiasm with DYOR and sensible decisions.
 
 Rules:
 - Ask one clear question.
@@ -111,12 +123,24 @@ Example:
 > https://gravemint.io/mint/3678jb
 
 Variation rules:
-- Keep the question-first structure, but rotate the exact question and punchline.
+- Keep the question-first structure, but rotate the exact question, explanation and punchline. Do not reuse the same opening across the 14 weekly posts.
+- Rotate discovery angles: what FROGINAL DOGS are, the DOGE-powered community identity, the personality of the characters, the fun of collecting, and gifting a piece of the swamp.
 - Keep the explanation simple; do not assume the reader knows Doginals or inscriptions.
 - Use the current mint price only when verified before generation. Never hardcode stale prices or availability.
 - No fake scarcity, countdowns, guaranteed value or investment language.
+- Do not promise redemption, perks, utility or holder benefits unless the exact feature is currently confirmed.
 - Each post must have category = NFT Hype and character_tag = FROGINAL DOGS NFT collection.
 - Use the yellow visual treatment consistently so these posts are instantly recognisable in the planner.
+
+**New sample directions (rewrite each time; do not copy-paste):**
+
+> Ever thought about giving someone digital art with a little extra personality? 🎁 A FROGINAL DOG could be a fun way to introduce them to the swamp. Meet the collection on GraveMint: https://gravemint.io/mint/3678jb
+
+> Heard of FROGINAL DOGS? 🐸🐶 It's more than a collectible — it's a DOGE-inspired community with big swamp energy. Come meet the crew: https://gravemint.io/mint/3678jb
+
+> Already a FROGINAL DOG holder? 😂🐶 Who said one swamp dog is enough? Collect thoughtfully, do your research, and make room for the characters you love: https://gravemint.io/mint/3678jb
+
+> What does being a FROGINAL DOG holder mean? Around here, you're not just a holder — you're a BIG DAWG. 🐕🔥 Discover the collection: https://gravemint.io/mint/3678jb
 
 ## 8. Character labels and image briefs
 
@@ -125,7 +149,7 @@ Every draft must store:
 - character_tag: a concise description of the character(s), collection or subject involved.
 - image_prompt: a visual brief that matches the tweet and its category color.
 
-Image briefs must describe a distinct scene, not just repeat the category name. Use the approved FROGINALS visual identity where appropriate. NFT Hype cards must use yellow, black and orange; other categories use their assigned card colors. Do not invent named characters or show unrelated characters.
+Image briefs must describe a distinct scene, not just repeat the category name. Use the approved FROGINALS visual identity where appropriate. NFT Hype cards must use yellow, black and orange; other categories use their assigned card colors. Do not invent named characters or show unrelated characters. New visual directions can include a frog proudly presenting framed pixel artwork to grandma, a confident FROGINAL holder posing like a “BIG DAWG,” a friendly DOGE-inspired swamp community scene, or a collector thoughtfully comparing artwork before adding to a collection. Keep each image tied to its actual tweet and avoid implying unconfirmed product utility.
 
 ## 9. Quality-control checklist
 
@@ -135,7 +159,7 @@ Before saving each draft:
 3. Does the first line make someone want to keep reading?
 4. Is the copy short, direct, funny or useful?
 5. Is it genuinely different from the other posts in the same week?
-6. Are all factual claims verified?
+6. Are all factual claims verified, including any claim about redemption, utility, ownership rights or holder benefits?
 7. Does the image brief fit the tweet and category color?
 8. For NFT Hype, does it begin with a question and clearly say the NFT can be claimed on GraveMint?
 9. Is it under 280 characters?
@@ -164,6 +188,7 @@ Before saving each draft:
 
 ## 12. Change log
 
+- **2026-12-15 — v1.5:** Refreshed the message strategy around printable/displayable NFT artwork, FROGINAL holder identity, DOGE-inspired community spirit, thoughtful collecting/DYOR and giftable artwork. Added safeguards against unverified redemption, utility, copyright and holder-benefit claims. Preserved the 63-post weekly structure, categories, card colors, schedule and manual approval workflow.
 - **2026-12-09 — v1.4:** Expanded the weekly target from 49 to 63 drafts: 4 regular tweets, 3 Community Pulse questions and 2 daily NFT discovery/hype posts. Added mandatory category labels, per-category card colors, a separate character/subject tag on every draft, and the question-first GraveMint NFT discovery format.
 - **2026-11-27 — v1.3:** Added value-first builder direction and respectful education principles.
 - **2026-11-26 — v1.2:** Documented the Community Pulse operating model.
