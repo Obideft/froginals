@@ -275,6 +275,30 @@ footer{background:#2149bd;border:0}
  color:#edf3ff!important;
 }
 
+
+/* PIXEL-ART HEADLINES WITH COLOURED OUTLINE */
+:root{--headline-pixel:"Press Start 2P",monospace}
+h1,.section-title,.light .section-title,.orange-band .section-title,
+.doge-copy h2,.final-cta h2{
+ font-family:var(--headline-pixel)!important;
+ font-weight:400!important;
+ letter-spacing:0!important;
+ line-height:1.65!important;
+ -webkit-text-stroke:1px #ffd447;
+ paint-order:stroke fill;
+ text-shadow:3px 3px 0 #2149bd, -1px -1px 0 #ff7900!important;
+}
+h1 span{
+ color:#ffd447!important;
+ -webkit-text-stroke:1px #ff7900;
+ text-shadow:3px 3px 0 #2149bd!important;
+}
+@media(max-width:700px){
+ h1{font-size:clamp(21px,6vw,32px)!important}
+ .section-title,.light .section-title,.orange-band .section-title,
+ .doge-copy h2,.final-cta h2{font-size:clamp(16px,4.5vw,23px)!important}
+}
+
 </style>
 </head>
 <body>
