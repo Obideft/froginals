@@ -200,6 +200,58 @@ footer{background:#2149bd;border:0}
  .button.orange,.hero-art img{animation:none!important}
 }
 
+
+/* TRANSPARENT, OVERSIZED MUG ART + HOVER GLITCH */
+.hero-art{
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+ overflow:visible!important;
+}
+.hero-art img{
+ width:125%!important;
+ max-width:none!important;
+ height:430px!important;
+ padding:0!important;
+ object-fit:contain;
+ filter:drop-shadow(0 18px 18px rgba(20,35,80,.2));
+ transition:filter .2s ease;
+}
+.product-image{
+ background:transparent!important;
+}
+.product-image img{
+ width:125%!important;
+ max-width:none!important;
+ height:390px!important;
+ padding:0!important;
+ object-fit:contain;
+ filter:drop-shadow(0 15px 14px rgba(20,35,80,.16));
+ transition:filter .2s ease;
+}
+.hero-art:hover img,.product-image:hover img{
+ animation:mugGlitch .42s steps(2,end) 1;
+}
+@keyframes mugGlitch{
+ 0%{transform:translate(0,0) skew(0);filter:drop-shadow(0 15px 14px rgba(20,35,80,.16))}
+ 18%{transform:translate(-4px,1px) skew(-1deg);filter:drop-shadow(4px 0 #ff7900) drop-shadow(-4px 0 #376aff)}
+ 36%{transform:translate(4px,-2px) skew(1deg);clip-path:inset(8% 0 65% 0);filter:drop-shadow(-4px 0 #ff7900) drop-shadow(4px 0 #376aff)}
+ 54%{transform:translate(-2px,2px);clip-path:inset(42% 0 24% 0);filter:drop-shadow(3px 0 #ff7900) drop-shadow(-3px 0 #376aff)}
+ 72%{transform:translate(2px,-1px);clip-path:inset(0 0 0 0);filter:drop-shadow(-2px 0 #ff7900) drop-shadow(2px 0 #376aff)}
+ 100%{transform:translate(0,0);clip-path:inset(0 0 0 0);filter:drop-shadow(0 15px 14px rgba(20,35,80,.16))}
+}
+@media(max-width:900px){
+ .hero-art img{width:115%!important;height:350px!important}
+}
+@media(max-width:700px){
+ .hero-art{min-height:240px!important;height:240px!important}
+ .hero-art img{width:112%!important;height:290px!important}
+ .product-image img{width:112%!important;height:300px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-art:hover img,.product-image:hover img{animation:none!important}
+}
+
 </style>
 </head>
 <body>
