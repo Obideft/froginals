@@ -93,6 +93,56 @@ header{border-bottom:4px solid #111;background:#376afff2}.nav a{font-family:var(
 .final h2{color:#ffe04a;-webkit-text-stroke:1px #111;text-shadow:5px 5px 0 #111}
 footer{border-top:5px solid #111}
 @media(max-width:650px){.hero:after{font-size:42px;right:2%;top:3%}.section-head h2{font-size:43px}.price-card,.price-card.paypal{transform:none}.bundle img{box-shadow:6px 6px 0 #ffd447,10px 10px 0 #111}}
+
+/* === FULL-BLEED CAMPAIGN ART: MATCH EACH SOURCE IMAGE RATIO === */
+.hero-product{
+  width:min(100%,480px);aspect-ratio:3/4;min-height:0;height:auto;
+  margin-inline:auto;overflow:hidden;isolation:isolate;
+}
+.hero-product:before{inset:0}
+.hero-product img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;filter:drop-shadow(6px 8px 0 #111);
+}
+.hero-product .seal{right:3%;top:3%}
+.product-grid .product-visual{
+  width:100%;aspect-ratio:1/1;min-height:0;height:auto;
+  overflow:hidden;padding:0;
+}
+.product-grid .product-visual img{
+  width:100%;height:100%;object-fit:cover;object-position:center;
+}
+.bundle>div:first-child{width:100%;min-width:0}
+.bundle>div:first-child img{
+  display:block;width:100%;aspect-ratio:3/2;height:auto;
+  object-fit:cover;object-position:center;
+}
+.community-access-art{
+  width:100%;aspect-ratio:1672/941;height:auto;max-width:none;
+  margin:0 auto 30px;overflow:hidden;padding:0;
+}
+.community-access-art img{
+  display:block;width:100%;height:100%;aspect-ratio:1672/941;
+  object-fit:cover;object-position:center;
+}
+.nft-reveal{
+  width:100%;aspect-ratio:3/4;min-height:0;height:auto;
+  overflow:hidden;padding:0;
+}
+.nft-reveal img{
+  display:block;width:100%;height:100%;max-height:none;
+  object-fit:cover;object-position:center;
+}
+@media(max-width:850px){
+  .hero-product{width:min(100%,420px);aspect-ratio:3/4;height:auto;min-height:0}
+}
+@media(max-width:650px){
+  .hero-product{width:min(100%,360px);aspect-ratio:3/4;height:auto;min-height:0}
+  .product-grid .product-visual{aspect-ratio:1/1;min-height:0}
+  .bundle>div:first-child img{aspect-ratio:3/2}
+  .nft-reveal{aspect-ratio:3/4;min-height:0}
+}
+
 </style>
 </head>
 <body>
