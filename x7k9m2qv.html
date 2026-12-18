@@ -70,25 +70,43 @@ footer{background:#173db2;color:#fff;border-top:3px solid #ffe34a;text-align:cen
 @media(max-width:480px){.nav{height:auto}.navlinks a:not(.navcta){display:inline-flex}.navlinks{font-size:10px}.navcta{padding:10px 12px}.hero h1{font-size:56px}.actions .btn{width:100%}.choice-row,.field-grid{grid-template-columns:1fr}.wizard-actions .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 
+
+/* COMPACT SIDE-BY-SIDE MUG SHOWCASE */
+.mug-hero{padding:clamp(34px,5vw,64px) 0;background:radial-gradient(circle at 18% 45%,rgba(116,158,255,.35),transparent 42%),#376aff}
+.mug-showcase{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:clamp(22px,4vw,54px);padding:clamp(18px,3vw,34px);background:rgba(15,48,150,.20);border:2px solid rgba(255,227,74,.8);border-radius:24px;box-shadow:0 16px 40px rgba(10,28,100,.22);backdrop-filter:blur(8px)}
+.mug-showcase-visual{position:relative;min-width:0;min-height:360px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:18px;overflow:hidden}
+.mug-showcase-image{display:block;width:100%;height:100%;min-height:360px;max-height:490px;object-fit:contain;padding:12px;animation:floatGraphic 4.5s ease-in-out infinite}
+.mug-edition{position:absolute;left:12px;right:12px;bottom:12px;text-align:center;padding:9px 10px;background:rgba(13,39,120,.78);color:#fff;font-size:9px;font-weight:900;letter-spacing:1.2px;border:1px solid rgba(255,227,74,.65);border-radius:8px}
+.mug-showcase-copy{text-align:center;display:flex;flex-direction:column;align-items:center;min-width:0}
+.mug-showcase-copy .eyebrow{margin:17px 0 5px}
+.mug-showcase-copy h1{font-size:clamp(48px,6vw,78px);margin:10px 0 14px;line-height:.9}
+.mug-showcase-copy .lead{font-size:clamp(14px,1.45vw,17px);line-height:1.5;margin-bottom:0}
+.mug-price-line{display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap;margin:19px 0 4px}
+.old-price{position:relative;display:inline-block;color:#c8cbd5;font-size:clamp(29px,3vw,42px);font-weight:800;line-height:1;text-shadow:0 2px 3px rgba(0,0,0,.18)}
+.old-price:after{content:"";position:absolute;left:-5%;right:-5%;top:49%;height:4px;background:#f04444;transform:rotate(-9deg);border-radius:5px;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.new-price{display:inline-block;padding:7px 16px 9px;border:2px solid #dce8ff;border-radius:12px;background:linear-gradient(180deg,#fff 0%,#dce8ff 100%);color:#2455db;font:900 clamp(42px,5vw,64px)/.9 "Bangers",Impact,cursive;letter-spacing:1px;text-shadow:0 1px 0 #fff,0 0 12px rgba(92,151,255,.65);box-shadow:0 0 0 3px rgba(255,255,255,.12),0 0 22px rgba(164,199,255,.8);animation:pricePulse 2.2s ease-in-out infinite}
+.price-label{font-size:9px;font-weight:900;letter-spacing:1px;color:#ffe34a}
+.mug-price-note{font-size:10px;line-height:1.5;color:#e0e8ff;max-width:520px;margin:14px auto 0}
+.mug-showcase-copy .actions{gap:10px;margin-top:18px}
+.mug-showcase-copy .actions .btn{font-size:11px;padding:12px 15px;min-height:48px}
+@keyframes pricePulse{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.055);filter:brightness(1.18)}}
+@media(max-width:760px){.mug-showcase{grid-template-columns:1fr;gap:20px;padding:15px}.mug-showcase-visual,.mug-showcase-image{min-height:260px;max-height:340px}.mug-showcase-copy h1{font-size:clamp(48px,12vw,68px)}.mug-showcase-copy .actions{width:100%}.mug-showcase-copy .actions .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.mug-showcase-image,.new-price{animation:none!important}}
+
 </style>
 </head>
 <body>
 <div class="ticker"><b>FROGINAL DOG MUG</b> &nbsp; / &nbsp; REAL-WORLD COLLECTIBLE • ON-CHAIN IDENTITY • DOGE CULTURE</div>
 <header><div class="wrap nav"><a class="brand" href="https://froginals-nu.vercel.app/" aria-label="FROGINALS home"><img src="https://raw.githubusercontent.com/Obideft/froginals/main/images/Log01.png" alt="FROGINALS logo"></a><nav class="navlinks"><a href="#mug">THE MUG</a><a href="#perks">MEMBER PERKS</a><a href="#doge">DOGECOIN</a><a class="navcta" href="#start">GET YOUR MUG ↗</a></nav></div></header>
 <main>
-<section class="hero"><div class="wrap hero-grid">
-<div><span class="tag">A mug with a digital identity</span><h1>DO YOU WANT THE <span>FROGINAL DOG</span> SUPER-DOPE MUG?</h1>
-<p class="lead">Not your everyday coffee mug. This is a FROGINALS collectible connected to a verified digital identity on the blockchain — with access to the swamp, exclusive member perks and Dogecoin-inspired culture.</p>
-<div class="actions"><a class="btn mint-cta" href="https://gravemint.io/mint/3678jb" target="_blank" rel="noopener">BUY YOUR FROGINAL DOG NFT — $1 ↗</a><a class="btn" href="#mug">YEAH, SHOW ME THE MUG ↓</a><a class="btn light" href="#nft">WHAT'S THE NFT?</a></div></div>
-<div class="visual"><img class="mug-image" src="https://raw.githubusercontent.com/Obideft/froginals/main/images/products/Muggs.png" alt="FROGINAL DOG collectible mug collection"><div class="visual-foot"><span>FROGINAL DOG COLLECTIBLE</span><span>DROP 001 / SWAMP EDITION</span></div></div>
-</div></section>
-<section class="section" id="mug"><div class="wrap"><p class="eyebrow">WHY IS THIS MUG SO SPECIAL?</p><h2>IT'S MORE THAN A MUG.</h2><p class="intro">It's a physical piece of FROGINALS culture paired with a digital membership-style pass. The mug is the thing you can hold. The NFT is the on-chain token that can verify your FROGINALS identity and unlock the benefits listed in the membership terms.</p>
-<div class="price-grid">
-<article class="price-card"><span class="small">STANDARD DISPLAYED PRICE</span><div class="price"><del>$249</del></div><p>Standard reference price shown for the collectible mug. Confirm the final retail price, stock and shipping at checkout.</p><a class="btn light" href="#start">SEE HOW TO CLAIM</a></article>
-<article class="price-card featured"><span class="ribbon">MEMBER OFFER</span><span class="small">CRYPTO MEMBER PRICE</span><div class="price">$30.99</div><p>Special crypto-member offer shown for eligible claimers. The NFT mint itself is a separate transaction; review the exact mug redemption, shipping and payment terms before paying.</p><a class="btn" href="#start">UNLOCK THE MEMBER OFFER ↓</a></article>
-</div>
-<p class="fine">Pricing is presented as supplied for this campaign and must be confirmed against the live checkout before launch. No PayPal or crypto payment is processed on this information page. Taxes, shipping and availability should be shown at checkout.</p>
-</div></section>
+<section class="hero mug-hero" id="mug"><div class="wrap mug-showcase">
+<div class="mug-showcase-visual"><img class="mug-showcase-image" src="https://raw.githubusercontent.com/Obideft/froginals/main/images/products/Muggs.png" alt="FROGINAL DOG collectible mug collection"><span class="mug-edition">FROGINAL DOG COLLECTIBLE · DROP 001 / SWAMP EDITION</span></div>
+<div class="mug-showcase-copy"><span class="tag">A MUG WITH A DIGITAL IDENTITY</span><p class="eyebrow">THE SWAMP EDITION COLLECTIBLE</p><h1>DO YOU WANT THE <span>FROGINAL DOG</span> SUPER-DOPE MUG?</h1>
+<p class="lead">Not your everyday coffee mug. It's a real FROGINALS collectible connected to a verified digital identity — with swamp access, exclusive member perks and Dogecoin-inspired culture.</p>
+<div class="mug-price-line"><span class="old-price">$249</span><span class="new-price">$30.99</span><span class="price-label">MEMBER OFFER</span></div>
+<div class="actions"><a class="btn mint-cta" href="https://gravemint.io/mint/3678jb" target="_blank" rel="noopener">BUY YOUR FROGINAL DOG NFT — $1 ↗</a><a class="btn" href="#perks">EXPLORE MEMBER PERKS ↓</a><a class="btn light" href="#nft">WHAT'S THE NFT?</a></div>
+<p class="mug-price-note">NFT mint and mug redemption are separate. Review the offer, shipping and checkout terms before paying.</p>
+</div></div></section>
 <section class="section soft" id="perks"><div class="wrap"><p class="eyebrow">WHAT COMES WITH YOUR MUG?</p><h2>THE MUG IS JUST THE START.</h2><p class="intro">Your FROGINAL DOG NFT acts as the digital access pass for the FROGINALS community experiences and holder benefits that are currently offered.</p>
 <div class="bundle-grid">
 <article class="bundle"><div class="bundle-image-wrap"><img class="bundle-image" src="https://raw.githubusercontent.com/Obideft/froginals/main/images/products/Froginals%20Products%20bundel.png" alt="FROGINALS exclusive merchandise bundle featuring branded apparel and accessories"></div><div class="bundle-body"><h3>MEMBER MERCH PERKS</h3><p>Access to eligible exclusive merch offers and holder discounts. Product eligibility and discount levels are subject to the current store terms.</p></div></article>
