@@ -235,7 +235,22 @@ header{background:#fff;border-bottom:2px solid #dce5ff;backdrop-filter:none;colo
 .nav a:hover{color:#ff7900}
 .nav .nav-cta{background:#244fc9;color:#fff;padding:10px 16px;border-radius:7px;box-shadow:none}
 .menu{display:none}
-@media(max-width:760px){.navwrap{min-height:76px;grid-template-columns:1fr auto;grid-template-rows:auto;justify-items:stretch;gap:10px}.logo{grid-row:1;grid-column:1;justify-content:flex-start}.logo img{object-position:left}.menu{display:block;grid-column:2;grid-row:1;background:#244fc9;color:#fff}.nav{display:none;grid-column:1/-1;grid-row:2;flex-direction:column;align-items:center;gap:14px;padding:14px 0 8px}.nav.open{display:flex}}</style>
+@media(max-width:760px){.navwrap{min-height:76px;grid-template-columns:1fr auto;grid-template-rows:auto;justify-items:stretch;gap:10px}.logo{grid-row:1;grid-column:1;justify-content:flex-start}.logo img{object-position:left}.menu{display:block;grid-column:2;grid-row:1;background:#244fc9;color:#fff}.nav{display:none;grid-column:1/-1;grid-row:2;flex-direction:column;align-items:center;gap:14px;padding:14px 0 8px}.nav.open{display:flex}}
+/* Match the homepage FROGINALS logo scale and gentle sway */
+.navwrap{min-height:158px;grid-template-rows:94px auto;gap:0;overflow:visible}
+.logo{height:94px;position:relative;overflow:visible}
+.logo img{position:relative;width:254px;max-width:none;height:auto;max-height:94px;object-fit:contain;object-position:center;filter:drop-shadow(4px 5px 0 rgba(23,23,23,.16));animation:ecosystemLogoSway 3.8s ease-in-out infinite}
+@keyframes ecosystemLogoSway{0%,100%{transform:translateX(-7px)}50%{transform:translateX(7px)}}
+.ecosystem-brand{width:434px;max-width:90%;margin:34px auto 8px;padding:8px;animation:ecosystemLogoSway 3.8s ease-in-out infinite}
+.ecosystem-brand img{width:100%;height:auto;max-height:none;object-fit:contain}
+@media(max-width:760px){
+ .navwrap{min-height:112px;grid-template-rows:76px auto}
+ .logo{height:76px}
+ .logo img{width:190px;max-height:76px}
+ .ecosystem-brand{width:min(380px,90%)}
+}
+@media(prefers-reduced-motion:reduce){.logo img,.ecosystem-brand{animation:none}}
+</style>
 
 <style>
 .swamp-fullscreen{width:100%;height:100svh;min-height:560px;overflow:hidden;background:#071b22}
