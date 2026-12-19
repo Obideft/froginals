@@ -22,10 +22,13 @@ main{width:100%;max-width:none;margin:0 auto 70px;padding:32px clamp(18px,4vw,64
 footer{background:#111a31;color:#dce5ff;padding:25px 0;font-size:12px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer a{color:var(--yellow)}
 @media(max-width:700px){.nav{padding-top:10px;padding-bottom:10px;align-items:center}.logo{position:relative;display:block;align-self:stretch;width:clamp(110px,15vw,165px);min-width:90px;flex-shrink:0;z-index:7}.logo img{position:absolute;display:block;width:175%;max-width:none;height:auto;left:0;top:2px;object-fit:contain;object-position:top left;transform-origin:top left;opacity:0;filter:drop-shadow(4px 5px 0 rgba(23,23,23,.2));will-change:transform}.logo img.logo-settled{animation:logoSway 3.8s ease-in-out infinite}@keyframes logoSway{0%,100%{transform:translateX(-7px)}50%{transform:translateX(7px)}}.navlinks{gap:10px;justify-content:flex-end}.navlinks a{font-size:11px}.hero{padding:48px 0}.grid,.mug-promo{grid-template-columns:1fr}.art{min-height:0}.section-title{align-items:flex-start;flex-direction:column}.mug-promo{text-align:center}.mug-promo img{max-height:250px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-@media(prefers-reduced-motion:reduce){.logo img.logo-settled{animation:none}.logo-launch{display:none}}\n.logo-launch{position:fixed;inset:0;z-index:9999;background:#ff7900;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:all;opacity:1}.logo-launch img{position:absolute;left:50%;top:50%;display:block;width:min(59.5vw,595px);max-width:none;max-height:80vh;height:auto;object-fit:contain;object-position:center;transform:translate(-50%,-50%);image-rendering:pixelated;filter:drop-shadow(9px 10px 0 #171717);will-change:left,top,width,transform,opacity}</style>
+@media(prefers-reduced-motion:reduce){.logo img.logo-settled{animation:none}.logo-launch{display:none}}
+.logo-launch{position:fixed;inset:0;z-index:9999;background:#ff7900;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:all;opacity:1}.logo-launch img{position:absolute;left:50%;top:50%;display:block;width:min(59.5vw,595px);max-width:none;max-height:80vh;height:auto;object-fit:contain;object-position:center;transform:translate(-50%,-50%);image-rendering:pixelated;filter:drop-shadow(9px 10px 0 #171717);will-change:left,top,width,transform,opacity}@media(max-width:700px){.logo{width:95px;min-width:75px}.logo img{width:175%}}
+</style>
 </head>
 <body>
-<div class="logo-launch" id="logoLaunch" aria-hidden="true"><img src="images/Log01.png" alt=""></div>\n<header><div class="wrap nav"><a class="logo" href="index.html"><img id="navLogo" src="images/Log01.png" alt="FROGINALS"></a><nav class="navlinks"><a href="index.html">HOME</a><a href="blog.html">FROGINALS BLOG</a><a class="cta" href="x7k9m2qv.html#prices">GET THE MUG</a></nav></div></header>
+<div class="logo-launch" id="logoLaunch" aria-hidden="true"><img src="images/Log01.png" alt=""></div>
+<header><div class="wrap nav"><a class="logo" href="index.html"><img id="navLogo" src="images/Log01.png" alt="FROGINALS"></a><nav class="navlinks"><a href="index.html">HOME</a><a href="blog.html">FROGINALS BLOG</a><a class="cta" href="x7k9m2qv.html#prices">GET THE MUG</a></nav></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">THE COFFEE BREAK · A FROGINALS SIDE JOURNAL</div><h1>COFFEE PEOPLE,<span>THIS ONE'S FOR YOU!</span></h1><p>Ridiculous morning truths, surprisingly useful coffee tips and easy recipes for people who believe the day doesn't officially start until that first cup.</p></div></section>
 <main>
 <div class="intro"><p>Welcome to your new coffee rabbit hole. These reads are made to entertain first and help you make a better cup second. Grab your favourite drink, pick a headline and enjoy the break. ☕</p></div>
@@ -68,4 +71,5 @@ window.addEventListener("load", () => {
   requestAnimationFrame(() => requestAnimationFrame(animateLogo));
   setTimeout(finishLaunch, 2200);
 });
-</script>\n</body></html>
+</script>
+</body></html>
