@@ -226,7 +226,16 @@ footer{border-top:5px solid #111}
 .simple-feature>div b{display:block;margin-bottom:5px;color:#fff;font-weight:900}
 .simple-feature-note{margin:24px 0 0;font-size:11px;line-height:1.6;color:#fff;text-align:center}
 
-</style>
+header{background:#fff;border-bottom:2px solid #dce5ff;backdrop-filter:none;color:#244fc9}
+.navwrap{min-height:112px;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto;justify-items:center;align-content:center;gap:4px;padding:10px 0}
+.logo{display:flex;justify-content:center;align-items:center;width:100%;grid-row:1}
+.logo img{width:145px;height:58px;object-fit:contain;object-position:center}
+.nav{grid-row:2;display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,30px);width:100%}
+.nav a{color:#244fc9;text-decoration:none;font-size:12px;font-weight:900}
+.nav a:hover{color:#ff7900}
+.nav .nav-cta{background:#244fc9;color:#fff;padding:10px 16px;border-radius:7px;box-shadow:none}
+.menu{display:none}
+@media(max-width:760px){.navwrap{min-height:76px;grid-template-columns:1fr auto;grid-template-rows:auto;justify-items:stretch;gap:10px}.logo{grid-row:1;grid-column:1;justify-content:flex-start}.logo img{object-position:left}.menu{display:block;grid-column:2;grid-row:1;background:#244fc9;color:#fff}.nav{display:none;grid-column:1/-1;grid-row:2;flex-direction:column;align-items:center;gap:14px;padding:14px 0 8px}.nav.open{display:flex}}</style>
 
 <style>
 .swamp-fullscreen{width:100%;height:100svh;min-height:560px;overflow:hidden;background:#071b22}
@@ -284,18 +293,19 @@ footer{border-top:5px solid #111}
     <p class="ecosystem-intro">The wallets, networks and platforms around our wider digital world.</p>
     <div class="ecosystem-logo-grid">
       <a class="ecosystem-logo" href="https://phantom.com/" target="_blank" rel="noopener noreferrer" aria-label="Phantom Wallet website">
-        <img src="https://raw.githubusercontent.com/Obideft/froginals/main/images/logos/PHANTOM.png" alt="Phantom Wallet logo" loading="lazy"><span>PHANTOM</span>
+        <img src="https://raw.githubusercontent.com/Obideft/froginals/main/images/logos/PHANTOM.png" alt="Phantom Wallet logo" loading="lazy">
       </a>
       <a class="ecosystem-logo" href="https://solana.com/" target="_blank" rel="noopener noreferrer" aria-label="Solana website">
-        <img src="https://raw.githubusercontent.com/Obideft/froginals/main/images/logos/SOLANA.png" alt="Solana logo" loading="lazy"><span>SOLANA</span>
+        <img src="https://raw.githubusercontent.com/Obideft/froginals/main/images/logos/SOLANA.png" alt="Solana logo" loading="lazy">
       </a>
       <a class="ecosystem-logo" href="https://dogecoin.com/" target="_blank" rel="noopener noreferrer" aria-label="Dogecoin website">
-        <img src="https://raw.githubusercontent.com/Obideft/froginals/main/images/logos/DOGE-COIN.png" alt="Dogecoin logo" loading="lazy"><span>DOGECOIN</span>
+        <img src="https://raw.githubusercontent.com/Obideft/froginals/main/images/logos/DOGE-COIN.png" alt="Dogecoin logo" loading="lazy">
       </a>
       <a class="ecosystem-logo" href="https://robinhood.com/" target="_blank" rel="noopener noreferrer" aria-label="Robinhood website">
-        <img src="https://raw.githubusercontent.com/Obideft/froginals/main/images/logos/ROBIN-HOOD.png" alt="Robinhood logo" loading="lazy"><span>ROBINHOOD</span>
+        <img src="https://raw.githubusercontent.com/Obideft/froginals/main/images/logos/ROBIN-HOOD.png" alt="Robinhood logo" loading="lazy">
       </a>
     </div>
+    <a class="ecosystem-brand" href="https://froginals-nu.vercel.app/" aria-label="FROGINALS homepage"><img src="https://raw.githubusercontent.com/Obideft/froginals/main/images/Log01.png" alt="FROGINALS DOG logo" loading="lazy"></a>
     <p class="ecosystem-disclaimer">Brand names and logos belong to their respective owners. Their appearance here identifies ecosystem tools and platforms and does not imply sponsorship, endorsement or a formal partnership with FROGINALS.</p>
     <div class="ecosystem-bottom"><span>© FROGINALS</span><span>FROM IDEAS TO REALITY.</span></div>
   </div>
@@ -311,8 +321,9 @@ footer{border-top:5px solid #111}
 .ecosystem-logo{min-width:0;min-height:190px;padding:22px 14px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(255,121,0,.22);border:1px solid rgba(255,212,71,.95);border-radius:0;box-shadow:none;text-decoration:none;color:#171717;transition:transform .2s ease,border-color .2s ease}
 .ecosystem-logo:hover{transform:translateY(-4px);border-color:#171717;box-shadow:none}
 .ecosystem-logo img{width:100%;height:104px;max-width:170px;object-fit:contain;display:block}
-.ecosystem-logo span{font:700 15px/1.2 var(--head, sans-serif);letter-spacing:1px}
-.ecosystem-disclaimer@media(max-width:700px){.ecosystem-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ecosystem-logo{min-height:160px;padding:16px 10px}.ecosystem-logo img{height:82px}.ecosystem-logo span{font-size:12px}}
+.ecosystem-brand{display:flex;justify-content:center;align-items:center;width:min(230px,60%);margin:30px auto 8px;padding:8px}.ecosystem-brand img{width:100%;height:auto;max-height:120px;object-fit:contain}
+.ecosystem-disclaimer{max-width:760px;margin:30px auto 26px;font-size:11px;line-height:1.55;font-weight:600}
+@media(max-width:700px){.ecosystem-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ecosystem-logo{min-height:160px;padding:16px 10px}.ecosystem-logo img{height:82px}.ecosystem-logo span{font-size:12px}}
 @media(max-width:380px){.ecosystem-logo-grid{gap:9px}.ecosystem-logo{min-height:140px}.ecosystem-logo img{height:70px}}
 @media(prefers-reduced-motion:reduce){.ecosystem-logo{transition:none}.ecosystem-logo:hover{transform:none}}
 </style>
