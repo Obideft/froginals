@@ -12,7 +12,7 @@
 :root{--blue:#1749b8;--yellow:#ffd447;--orange:#ff7900;--ink:#171717;--muted:#646b78;--paper:#fff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:'Space Grotesk',Arial,sans-serif;background:#f4f5f7}a{color:inherit}
 .wrap{width:100%;max-width:none;margin:0 auto;padding-left:clamp(18px,4vw,64px);padding-right:clamp(18px,4vw,64px)}
-header{background:#171717;color:#fff;border-bottom:4px solid #000}.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px}.logo img{width:145px;height:58px;object-fit:contain;object-position:left}.navlinks{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.navlinks a{text-decoration:none;font-size:13px;font-weight:900}.navlinks a:hover{color:var(--yellow)}.navlinks .cta{background:var(--yellow);color:#111;padding:11px 16px;border:2px solid #111;box-shadow:3px 3px 0 #555}
+header{background:#171717;color:#fff;border-bottom:4px solid #000}.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px}.logo{position:relative;display:block;align-self:stretch;width:clamp(110px,15vw,165px);min-width:90px;flex-shrink:0;z-index:7}.logo img{position:absolute;display:block;width:175%;max-width:none;height:auto;left:0;top:2px;object-fit:contain;object-position:top left;transform-origin:top left;opacity:0;filter:drop-shadow(4px 5px 0 rgba(23,23,23,.2));will-change:transform}.logo img.logo-settled{animation:logoSway 3.8s ease-in-out infinite}@keyframes logoSway{0%,100%{transform:translateX(-7px)}50%{transform:translateX(7px)}}.navlinks{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.navlinks a{text-decoration:none;font-size:13px;font-weight:900}.navlinks a:hover{color:var(--yellow)}.navlinks .cta{background:var(--yellow);color:#111;padding:11px 16px;border:2px solid #111;box-shadow:3px 3px 0 #555}
 .hero{padding:clamp(48px,7vw,92px) 0;color:#fff;background:linear-gradient(100deg,rgba(9,25,56,.94),rgba(9,25,56,.48)),url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=2200&q=85') center 48%/cover;border-bottom:5px solid #111}.hero .wrap{max-width:none}.eyebrow{font-size:12px;font-weight:900;letter-spacing:2.5px;color:var(--yellow);text-transform:uppercase}.hero h1{font:clamp(56px,9vw,118px)/.86 'Bangers',Impact,sans-serif;margin:16px 0 22px;max-width:1100px;text-shadow:4px 4px 0 #111;letter-spacing:1px}.hero h1 span{color:var(--yellow);display:block;-webkit-text-stroke:1px #111}.hero p{max-width:760px;margin:0;font-size:clamp(16px,1.6vw,20px);line-height:1.65;font-weight:600}
 main{width:100%;max-width:none;margin:0 auto 70px;padding:32px clamp(18px,4vw,64px) 0}.intro{background:#fff;padding:20px 24px;border-left:6px solid var(--orange);margin:0 0 34px;box-shadow:0 4px 16px #1110}.intro p{margin:0;line-height:1.7;font-weight:600;color:#454b55}.section-title{display:flex;justify-content:space-between;align-items:end;gap:15px;color:#111;border-bottom:3px solid #171717;padding-bottom:12px;margin:34px 0 20px}.section-title h2{font:clamp(30px,4vw,44px) 'Bangers',Impact,sans-serif;margin:0;letter-spacing:.5px}.section-title span{font-size:11px;font-weight:900;letter-spacing:1px;color:#a34a00}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}.card{display:flex;flex-direction:column;background:#fff;text-decoration:none;overflow:hidden;box-shadow:0 6px 22px #1111;transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-4px);box-shadow:0 13px 30px #1112}.art{height:auto;aspect-ratio:16/9;min-height:0;display:flex;align-items:flex-end;padding:22px;background:#1c2944;border-bottom:0;position:relative;overflow:hidden}.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,.02));z-index:0}.art:before{display:none}.art .big{position:relative;z-index:1;text-align:left;font:clamp(42px,5vw,70px)/.9 'Bangers',Impact,sans-serif;color:#fff;-webkit-text-stroke:1px #111;text-shadow:3px 3px 0 #111;transform:rotate(-2deg)}.art .big span{display:block;color:var(--yellow)}
@@ -20,12 +20,12 @@ main{width:100%;max-width:none;margin:0 auto 70px;padding:32px clamp(18px,4vw,64
 .ad-slot{width:100%;margin:34px 0;background:#fff;border:2px dashed #b8bec8;min-height:130px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#8892a0;gap:5px;padding:16px}.ad-slot strong{font:25px 'Bangers',Impact,sans-serif;color:#7c879d}.ad-slot small{font-size:10px;letter-spacing:1px;font-weight:800}
 .mug-promo{width:100%;margin:42px 0;padding:clamp(22px,4vw,48px);background:#10264b;color:#fff;display:grid;grid-template-columns:minmax(280px,.9fr) 1.1fr;gap:clamp(25px,5vw,70px);align-items:center}.mug-promo img{width:100%;max-height:360px;object-fit:contain}.mug-promo h2{font:clamp(40px,5vw,68px)/.92 'Bangers',Impact,sans-serif;margin:12px 0;color:#fff}.mug-promo p{color:#d9e2f0;line-height:1.7;font-weight:500}.price{font:52px 'Bangers',Impact,sans-serif;color:var(--yellow);margin:12px 0}.button{display:inline-block;background:var(--yellow);color:#111;text-decoration:none;font:22px 'Bangers',Impact,sans-serif;padding:13px 20px;border:2px solid #111;box-shadow:4px 4px 0 #000;transform:rotate(-1deg)}.button:hover{transform:translateY(-3px)}
 footer{background:#111a31;color:#dce5ff;padding:25px 0;font-size:12px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer a{color:var(--yellow)}
-@media(max-width:700px){.nav{padding-top:10px;padding-bottom:10px;align-items:center}.logo img{width:110px}.navlinks{gap:10px;justify-content:flex-end}.navlinks a{font-size:11px}.hero{padding:48px 0}.grid,.mug-promo{grid-template-columns:1fr}.art{min-height:0}.section-title{align-items:flex-start;flex-direction:column}.mug-promo{text-align:center}.mug-promo img{max-height:250px}}
+@media(max-width:700px){.nav{padding-top:10px;padding-bottom:10px;align-items:center}.logo{position:relative;display:block;align-self:stretch;width:clamp(110px,15vw,165px);min-width:90px;flex-shrink:0;z-index:7}.logo img{position:absolute;display:block;width:175%;max-width:none;height:auto;left:0;top:2px;object-fit:contain;object-position:top left;transform-origin:top left;opacity:0;filter:drop-shadow(4px 5px 0 rgba(23,23,23,.2));will-change:transform}.logo img.logo-settled{animation:logoSway 3.8s ease-in-out infinite}@keyframes logoSway{0%,100%{transform:translateX(-7px)}50%{transform:translateX(7px)}}.navlinks{gap:10px;justify-content:flex-end}.navlinks a{font-size:11px}.hero{padding:48px 0}.grid,.mug-promo{grid-template-columns:1fr}.art{min-height:0}.section-title{align-items:flex-start;flex-direction:column}.mug-promo{text-align:center}.mug-promo img{max-height:250px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style>
+@media(prefers-reduced-motion:reduce){.logo img.logo-settled{animation:none}.logo-launch{display:none}}\n.logo-launch{position:fixed;inset:0;z-index:9999;background:#ff7900;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:all;opacity:1}.logo-launch img{position:absolute;left:50%;top:50%;display:block;width:min(59.5vw,595px);max-width:none;max-height:80vh;height:auto;object-fit:contain;object-position:center;transform:translate(-50%,-50%);image-rendering:pixelated;filter:drop-shadow(9px 10px 0 #171717);will-change:left,top,width,transform,opacity}</style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="logo" href="index.html"><img src="images/Log01.png" alt="FROGINALS"></a><nav class="navlinks"><a href="index.html">HOME</a><a href="blog.html">FROGINALS BLOG</a><a class="cta" href="x7k9m2qv.html#prices">GET THE MUG</a></nav></div></header>
+<div class="logo-launch" id="logoLaunch" aria-hidden="true"><img src="images/Log01.png" alt=""></div>\n<header><div class="wrap nav"><a class="logo" href="index.html"><img id="navLogo" src="images/Log01.png" alt="FROGINALS"></a><nav class="navlinks"><a href="index.html">HOME</a><a href="blog.html">FROGINALS BLOG</a><a class="cta" href="x7k9m2qv.html#prices">GET THE MUG</a></nav></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">THE COFFEE BREAK · A FROGINALS SIDE JOURNAL</div><h1>COFFEE PEOPLE,<span>THIS ONE'S FOR YOU!</span></h1><p>Ridiculous morning truths, surprisingly useful coffee tips and easy recipes for people who believe the day doesn't officially start until that first cup.</p></div></section>
 <main>
 <div class="intro"><p>Welcome to your new coffee rabbit hole. These reads are made to entertain first and help you make a better cup second. Grab your favourite drink, pick a headline and enjoy the break. ☕</p></div>
@@ -40,4 +40,32 @@ footer{background:#111a31;color:#dce5ff;padding:25px 0;font-size:12px}footer .wr
 <div class="ad-slot" data-ad-slot="coffee-journal-bottom"><strong>AD SPACE</strong><small>IN-ARTICLE OR DISPLAY AD PLACEMENT</small></div>
 </main>
 <footer><div class="wrap"><span>© FROGINALS · GOOD FROGS. GOOD DOGE.</span><span><a href="index.html">Home</a> · <a href="blog.html">FROGINALS Blog</a> · <a href="x7k9m2qv.html">The Swamp Mug</a></span></div></footer>
-</body></html>
+<script>
+window.addEventListener("load", () => {
+  const launch = document.getElementById("logoLaunch");
+  const launchLogo = launch?.querySelector("img");
+  const navLogo = document.getElementById("navLogo");
+  if (!launch || !launchLogo || !navLogo) { launch?.remove(); if (navLogo) { navLogo.style.opacity = "1"; navLogo.classList.add("logo-settled"); } return; }
+  let finished = false;
+  function finishLaunch() { if (finished) return; finished = true; launch.remove(); navLogo.style.opacity = "1"; navLogo.classList.add("logo-settled"); }
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { finishLaunch(); return; }
+  function animateLogo() {
+    if (finished) return;
+    const finalTarget = navLogo.getBoundingClientRect();
+    if (!finalTarget.width || !finalTarget.height) { finishLaunch(); return; }
+    launchLogo.style.width = Math.min(window.innerWidth * .595, 595) + "px";
+    launchLogo.style.height = "auto"; launchLogo.style.maxHeight = "80vh";
+    launchLogo.style.left = "50%"; launchLogo.style.top = "50%"; launchLogo.style.transform = "translate(-50%,-50%)";
+    const startRect = launchLogo.getBoundingClientRect();
+    const animation = launchLogo.animate([
+      {left:startRect.left+"px",top:startRect.top+"px",width:startRect.width+"px",transform:"translate(0,0)",opacity:1},
+      {left:(window.innerWidth/2-startRect.width*.46)+"px",top:(window.innerHeight/2-startRect.height*.46)+"px",width:startRect.width*1.04+"px",transform:"translate(0,0)",opacity:1,offset:.28},
+      {left:finalTarget.left+"px",top:finalTarget.top+"px",width:finalTarget.width+"px",transform:"translate(0,0)",opacity:1}
+    ],{duration:1650,easing:"cubic-bezier(.22,.75,.25,1)",fill:"forwards"});
+    launch.animate([{opacity:1},{opacity:1,offset:.64},{opacity:0}],{duration:1650,easing:"ease-in-out",fill:"forwards"});
+    animation.onfinish = finishLaunch;
+  }
+  requestAnimationFrame(() => requestAnimationFrame(animateLogo));
+  setTimeout(finishLaunch, 2200);
+});
+</script>\n</body></html>
