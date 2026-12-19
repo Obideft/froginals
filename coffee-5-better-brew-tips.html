@@ -8,8 +8,11 @@ main{width:min(1180px,94%);margin:20px auto 65px}.columns{display:grid;grid-temp
 @media(max-width:560px){.nav{min-height:54px}.logo{position:relative;display:block;align-self:stretch;width:clamp(110px,15vw,165px);min-width:90px;flex-shrink:0;z-index:7}.logo img{position:absolute;display:block;width:175%;max-width:none;height:auto;left:0;top:2px;object-fit:contain;object-position:top left;transform-origin:top left;opacity:0;filter:drop-shadow(4px 5px 0 rgba(23,23,23,.2));will-change:transform}.logo img.logo-settled{animation:logoSway 3.8s ease-in-out infinite}@keyframes logoSway{0%,100%{transform:translateX(-7px)}50%{transform:translateX(7px)}}.hero{padding-top:20px}h1{font-size:34px}.dek{font-size:16px}.sidebar{grid-template-columns:1fr}.mug{grid-template-columns:1fr;text-align:left}.mug img{max-height:180px;width:170px;margin:auto}.article h2{font-size:22px}}
 
 .article-hero-image{margin:22px 0 26px}.article-hero-image img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;border:1px solid #e2e2e2}.article-hero-image figcaption{margin-top:6px;color:#777;font-size:12px;line-height:1.4}
-@media(prefers-reduced-motion:reduce){.logo img.logo-settled{animation:none}.logo-launch{display:none}}\n.logo-launch{position:fixed;inset:0;z-index:9999;background:#ff7900;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:all;opacity:1}.logo-launch img{position:absolute;left:50%;top:50%;display:block;width:min(59.5vw,595px);max-width:none;max-height:80vh;height:auto;object-fit:contain;object-position:center;transform:translate(-50%,-50%);image-rendering:pixelated;filter:drop-shadow(9px 10px 0 #171717);will-change:left,top,width,transform,opacity}</style></head>
-<body><div class="logo-launch" id="logoLaunch" aria-hidden="true"><img src="images/Log01.png" alt=""></div>\n<header><div class="wrap nav"><a class="logo" href="index.html"><img id="navLogo" src="images/Log01.png" alt="FROGINALS"></a><a href="coffee-journal.html">← COFFEE JOURNAL</a></div></header>
+@media(prefers-reduced-motion:reduce){.logo img.logo-settled{animation:none}.logo-launch{display:none}}
+.logo-launch{position:fixed;inset:0;z-index:9999;background:#ff7900;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:all;opacity:1}.logo-launch img{position:absolute;left:50%;top:50%;display:block;width:min(59.5vw,595px);max-width:none;max-height:80vh;height:auto;object-fit:contain;object-position:center;transform:translate(-50%,-50%);image-rendering:pixelated;filter:drop-shadow(9px 10px 0 #171717);will-change:left,top,width,transform,opacity}@media(max-width:560px){.logo{width:78px;min-width:65px}.logo img{width:175%}}
+</style></head>
+<body><div class="logo-launch" id="logoLaunch" aria-hidden="true"><img src="images/Log01.png" alt=""></div>
+<header><div class="wrap nav"><a class="logo" href="index.html"><img id="navLogo" src="images/Log01.png" alt="FROGINALS"></a><a href="coffee-journal.html">← COFFEE JOURNAL</a></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">THE COFFEE BREAK · BETTER BREW GUIDE</div><h1>STOP MAKING <em>BORING COFFEE!</em></h1><p class="dek">Five simple tricks that can make your next homemade cup taste better. No fancy barista equipment. No secret handshake.</p><div class="meta">COFFEE GUIDE · 5 MIN READ · FROGINALS EDITORIAL</div></div></section>
 <main><div class="columns"><article class="article">
 <p class="lead">You bought the coffee. You boiled the water. You poured the cup. So why does it taste like a disappointing Monday?</p><p>Good news: you don't need a professional espresso machine or a kitchen full of gadgets to improve your coffee. A few basics can make a noticeable difference. Let's fix that cup.</p>
@@ -55,4 +58,5 @@ window.addEventListener("load", () => {
   requestAnimationFrame(() => requestAnimationFrame(animateLogo));
   setTimeout(finishLaunch, 2200);
 });
-</script>\n</body></html>
+</script>
+</body></html>
