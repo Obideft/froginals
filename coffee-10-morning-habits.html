@@ -39,8 +39,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){.logo img.logo-settled{animation:none}.logo-launch{display:none}}
 .logo-launch{position:fixed;inset:0;z-index:9999;background:#ff7900;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:all;opacity:1}.logo-launch img{position:absolute;left:50%;top:50%;display:block;width:min(59.5vw,595px);max-width:none;max-height:80vh;height:auto;object-fit:contain;object-position:center;transform:translate(-50%,-50%);image-rendering:pixelated;filter:drop-shadow(9px 10px 0 #171717);will-change:left,top,width,transform,opacity}@media(max-width:600px){.logo{width:95px;min-width:75px}.logo img{width:175%}}
 .mug-ad{min-height:0;display:block;text-align:center}.mug-ad .ad-label{display:block;margin-top:8px;color:#a34c00;font-size:11px;font-weight:800;letter-spacing:.04em}.mug-ad:hover{border-color:#ff7900!important;box-shadow:0 4px 16px rgba(255,121,0,.13)}
-</style></head>
-<body><div class="logo-launch" id="logoLaunch" aria-hidden="true"><img src="images/Log01.png" alt=""></div>
+</style><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5J8L8FK3');</script></head>
+<body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5J8L8FK3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><div class="logo-launch" id="logoLaunch" aria-hidden="true"><img src="images/Log01.png" alt=""></div>
 <header><div class="wrap nav"><a class="logo" href="index.html"><img id="navLogo" src="images/Log01.png" alt="FROGINALS"></a><a href="coffee-journal.html">← COFFEE JOURNAL</a></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">THE COFFEE BREAK · MORNING RESET</div><h1>10 THINGS YOU SHOULD <em>NEVER DO</em> WHEN YOU WAKE UP!</h1><p class="dek">Number 7 involves coffee. Coffee people, don't come for us until you've read the whole list.</p><div class="meta">LIFESTYLE · 6 MIN READ · FROGINALS EDITORIAL</div></div></section>
 <main><article class="article">
@@ -112,8 +112,18 @@ window.addEventListener("load", () => {
   }),{threshold:.5});
   tracked.forEach(el=>observer.observe(el));
  }
- tracked.forEach(el=>el.addEventListener("click",()=>push("ad_click",el.dataset.adPlacement,el.dataset.adImage,el.href)));
- document.querySelectorAll(".mug .button").forEach(el=>el.addEventListener("click",()=>push("mug_cta_click","mug_promo_cta","images/mug.png",el.href)));
+ function trackedNavigate(el,eventName,placement,image){
+  el.addEventListener("click",event=>{
+   event.preventDefault();
+   let continued=false;
+   const go=()=>{if(continued)return;continued=true;window.location.href=el.href;};
+   window.dataLayer=window.dataLayer||[];
+   window.dataLayer.push({event:eventName,ad_placement:placement,ad_image:image,article_path:articlePath,destination_url:el.href,eventCallback:go,eventTimeout:700});
+   setTimeout(go,450);
+  });
+ }
+ tracked.forEach(el=>trackedNavigate(el,"ad_click",el.dataset.adPlacement,el.dataset.adImage));
+ document.querySelectorAll(".mug .button").forEach(el=>trackedNavigate(el,"mug_cta_click","mug_promo_cta","images/mug.png"));
 })();
 </script>
 </body></html>
