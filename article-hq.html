@@ -24,13 +24,13 @@ main{width:min(1220px,calc(100% - 32px));margin:30px auto 70px}.intro{display:fl
 <body>
 <header class="top"><div class="brand"><img src="images/Log01.png" alt="FROGINALS"><div><small>CONTENT INTELLIGENCE</small><strong>ARTICLE HQ</strong></div></div><a href="blog.html">← BACK TO JOURNAL</a></header>
 <main>
-<section class="intro"><div><div class="eyebrow">READ · RANK · IMPROVE</div><h1>ARTICLE PERFORMANCE</h1><p>See which stories attract readers, how people engage with them, and which Google searches bring them in. Import your exports to refresh the report.</p></div><div class="intro-actions"><button class="primary-import" id="importAllBtn" type="button">↓ IMPORT / UPDATE STATS</button><div class="status" id="dataStatus">Waiting for data imports</div></div></section>
+<section class="intro"><div><div class="eyebrow">READ · RANK · IMPROVE</div><h1>ARTICLE PERFORMANCE</h1><p>Track the Coffee Journal articles that support our mug campaign. Measure search visibility and reading engagement, then optimise the journey toward the mug landing page.</p></div><div class="intro-actions"><button class="primary-import" id="importAllBtn" type="button">↓ IMPORT / UPDATE STATS</button><div class="status" id="dataStatus">Waiting for data imports</div></div></section>
 <section class="imports" aria-label="Import analytics data">
 <div class="import-card"><div><h2>01 · GA4 engagement</h2><p>Import a GA4 Pages and screens CSV with page path, views, active users and average engagement time.</p></div><input id="gaFile" type="file" accept=".csv,text/csv" aria-label="Import GA4 CSV"></div>
 <div class="import-card"><div><h2>02 · Search keywords</h2><p>Import a Search Console Search results CSV with query, page, clicks, impressions, CTR and position.</p></div><input id="gscFile" type="file" accept=".csv,text/csv" aria-label="Import Search Console CSV"></div>
 </section>
 <div class="kpis">
-<div class="kpi"><span>ARTICLES TRACKED</span><strong id="kArticles">3</strong><small>FROGINALS Journal</small></div>
+<div class="kpi"><span>ARTICLES TRACKED</span><strong id="kArticles">3</strong><small>Coffee Journal</small></div>
 <div class="kpi"><span>SEARCH IMPRESSIONS</span><strong id="kImpressions">—</strong><small>Google Search Console</small></div>
 <div class="kpi"><span>SEARCH CLICKS</span><strong id="kClicks">—</strong><small>Google Search Console</small></div>
 <div class="kpi"><span>ARTICLE VIEWS</span><strong id="kViews">—</strong><small>Google Analytics 4</small></div>
@@ -39,16 +39,16 @@ main{width:min(1220px,calc(100% - 32px));margin:30px auto 70px}.intro{display:fl
 <div class="table-wrap"><table><thead><tr><th>Article</th><th>Views</th><th>Avg. engaged time</th><th>Impressions</th><th>Clicks</th><th>CTR</th><th>Avg. position</th><th>Top search keywords</th></tr></thead><tbody id="articleRows"><tr><td colspan="8" class="empty">Import GA4 and Search Console CSV files to populate article performance. No metrics are fabricated.</td></tr></tbody></table></div>
 </section>
 <section class="panel"><div class="panel-head"><div><h2>Search opportunities</h2><div class="hint">Queries with visibility but room to improve click-through or ranking</div></div></div><div id="opportunities" class="empty">Import a Search Console query export to discover opportunities.</div></section>
-<div class="notice"><strong>How to export:</strong> In GA4, open Reports → Engagement → Pages and screens, choose the date range, then export CSV. In Search Console, open Performance → Search results, select Queries and export CSV with the Page dimension included (use the Pages view if needed, or export query + page rows). Upload both files above. Files are processed locally in this browser; they are not sent to a server.</div>
+<div class="notice"><strong>Campaign destination:</strong> The main objective is to turn Coffee Journal readers into mug shoppers. <a href="https://froginals-nu.vercel.app/x7k9m2qv.html#prices" target="_blank" rel="noopener">Open the mug landing page and prices ↗</a>. Use this as the destination for relevant article CTAs. This dashboard currently measures article views and search performance from CSV exports; mug clicks and purchases need dedicated GA4 events to appear as conversion metrics.</div>\n<div class="notice"><strong>How to export:</strong> In GA4, open Reports → Engagement → Pages and screens, choose the date range, then export CSV. In Search Console, open Performance → Search results, select Queries and export CSV with the Page dimension included (use the Pages view if needed, or export query + page rows). Upload both files above. Files are processed locally in this browser; they are not sent to a server.</div>
 <div class="actions"><a class="btn" href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener">Open Google Analytics</a><a class="btn" href="https://search.google.com/search-console" target="_blank" rel="noopener">Open Search Console</a></div>
 <div class="footer">FROGINALS ARTICLE HQ · PRIVATE WORKSPACE · DATA PROVIDED BY YOUR EXPORTS</div>
 </main>
 <script>
 const articles=[
- {path:"/blog-little-nft-collector.html",title:"The Little NFT Collector Who Discovered FROGINAL DOGS"},
- {path:"/blog-beyond-nfts-america.html",title:"Beyond NFTs: Taking FROGINAL DOGS to America"},
- {path:"/blog-digital-identity.html",title:"Beyond Digital Inscriptions: The Rise of On-Chain Identity"}
+ {path:"/coffee-10-morning-habits.html",title:"10 Things You Should NEVER Do When You Wake Up"},
+ {path:"/coffee-5-better-brew-tips.html",title:"5 Simple Coffee Brewing Tips for a Better Cup"}
 ];
+const mugLanding="/x7k9m2qv.html#prices";
 let gaRows=[],gscRows=[],guidedImport=false;
 const norm=s=>String(s??"").trim().toLowerCase().replace(/[^a-z0-9]+/g,"");
 function parseCSV(source){
