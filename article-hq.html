@@ -131,10 +131,21 @@ function render(){
  document.getElementById("opportunities").innerHTML=opportunities.length?'<div class="table-wrap"><table style="min-width:560px"><thead><tr><th>Search query</th><th>Article</th><th>Impressions</th><th>Clicks</th><th>Position</th><th>Suggested focus</th></tr></thead><tbody>'+opportunities.slice(0,12).map(o=>'<tr><td><strong>'+escapeHTML(o.query)+'</strong></td><td>'+escapeHTML(o.title)+'</td><td>'+fmt(o.impressions)+'</td><td>'+fmt(o.clicks)+'</td><td>'+o.position.toFixed(1)+'</td><td>'+(o.clicks===0?"Improve title / snippet":o.position>=4?"Strengthen content":"Monitor")+'</td></tr>').join("")+'</tbody></table></div>':(gscRows.length?"No clear opportunities yet in these rows.":"Import a Search Console query export to discover opportunities.");
 }
 function renderAds(){
- const stats={};placements.forEach(p=>stats[p.id]={impressions:0,clicks:0});
- for(const row of adRows){const event=String(pick(row,["Event name","Event Name","event_name"])).toLowerCase();const placement=pick(row,["Ad placement","ad_placement"]);const count=num(pick(row,["Event count","Event Count","event_count","Events"]));if(!stats[placement])continue;if(event==="ad_impression")stats[placement].impressions+=count;if(event==="ad_click"||event==="mug_cta_click")stats[placement].clicks+=count;}
+ const stats={};
+ for(const article of articles)for(const p of placements)stats[article.path+"|"+p.id]={impressions:0,clicks:0};
+ for(const row of adRows){
+  const event=String(pick(row,["Event name","Event Name","event_name"])).toLowerCase();
+  const placement=pick(row,["Ad placement","ad_placement"]);
+  const articlePath=pathOf(pick(row,["Article path","article_path"]));
+  const article=matchArticle(articlePath);
+  const count=num(pick(row,["Event count","Event Count","event_count","Events"]));
+  if(!article)continue;
+  const key=article.path+"|"+placement;if(!stats[key])continue;
+  if(event==="ad_impression")stats[key].impressions+=count;
+  if(event==="ad_click"||event==="mug_cta_click")stats[key].clicks+=count;
+ }
  const has=adRows.length>0;
- document.getElementById("adPlacements").innerHTML='<table style="min-width:720px"><thead><tr><th>Creative / placement</th><th>Impressions</th><th>Clicks</th><th>CTR</th><th>Article path</th></tr></thead><tbody>'+placements.map(p=>{const x=stats[p.id],ctr=x.impressions?100*x.clicks/x.impressions:0;const path=p.id==="mug_promo_cta"?"Both articles":"Both articles";return '<tr><td><div style="display:flex;align-items:center;gap:12px"><img src="'+p.image+'" alt="FROGINAL mug creative" style="width:76px;height:62px;object-fit:contain;background:#fff7ef;border:1px solid #eee;border-radius:7px"><div><strong>'+p.label+'</strong><span class="article-path">'+p.id+'</span></div></div></td><td class="metric">'+(has?fmt(x.impressions):"—")+'</td><td class="metric">'+(has?fmt(x.clicks):"—")+'</td><td class="metric">'+(has&&x.impressions?ctr.toFixed(2)+"%":"—")+'</td><td>'+path+'</td></tr>';}).join("")+'</tbody></table>';
+ document.getElementById("adPlacements").innerHTML='<table style="min-width:760px"><thead><tr><th>Creative / placement</th><th>Article</th><th>Impressions</th><th>Clicks</th><th>CTR</th></tr></thead><tbody>'+articles.flatMap(article=>placements.map(p=>{const x=stats[article.path+"|"+p.id],ctr=x.impressions?100*x.clicks/x.impressions:0;return '<tr><td><div style="display:flex;align-items:center;gap:12px"><img src="'+p.image+'" alt="FROGINAL mug creative" style="width:76px;height:62px;object-fit:contain;background:#fff7ef;border:1px solid #eee;border-radius:7px"><div><strong>'+p.label+'</strong><span class="article-path">'+p.id+'</span></div></div></td><td>'+escapeHTML(article.title)+'</td><td class="metric">'+(has?fmt(x.impressions):"—")+'</td><td class="metric">'+(has?fmt(x.clicks):"—")+'</td><td class="metric">'+(has&&x.impressions?ctr.toFixed(2)+"%":"—")+'</td></tr>';})).join("")+'</tbody></table>';
 }
 async function loadFile(input,type){
  const file=input.files&&input.files[0];if(!file){if(type==="ad")guidedImport=false;return;}
