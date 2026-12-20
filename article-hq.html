@@ -51,23 +51,94 @@ const articles=[
 ];
 let gaRows=[],gscRows=[],guidedImport=false;
 const norm=s=>String(s??"").trim().toLowerCase().replace(/[^a-z0-9]+/g,"");
-function parseCSV(text){const out=[];let row=[],cell="",quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'&&text[i+1]==='"'&&quoted){cell+='"';i++}else if(c==='"'){quoted=!quoted}else if(c===","&&!quoted){row.push(cell);cell=""}else if((c==="\n"||c==="\r")&&!quoted){if(c==="\r"&&text[i+1]==="\n")i++;row.push(cell);if(row.some(v=>v.trim()))out.push(row);row=[];cell=""}else cell+=c}row.push(cell);if(row.some(v=>v.trim()))out.push(row);if(!out.length)return[];const headers=out.shift().map(v=>v.trim());return out.map(r=>Object.fromEntries(headers.map((h,i)=>[h,(r[i]??"").trim()])));}
-function pick(row,names){const keys=Object.keys(row);for(const n of names){const k=keys.find(x=>norm(x)===norm(n));if(k!==undefined)return row[k]}return ""}
-function num(v){if(v==null||v==="")return 0;return Number(String(v).replace(/[%,$]/g,"").replace(/,/g,""))||0}
-function pathOf(v){try{if(/^https?:/i.test(v))return new URL(v).pathname;return (v||"").split("?")[0]}catch{return (v||"").split("?")[0]}}
-function matchArticle(path){const p=pathOf(path).toLowerCase();return articles.find(a=>p===a.path||p.endsWith(a.path))||null}
-function fmt(n){return Math.round(n).toLocaleString("en-US")}
-function duration(n){if(!n)return "—";const s=Math.round(n);return s<60?s+" sec":Math.floor(s/60)+"m "+s%60+"s"}
-function gaAggregate(){const map={};for(const r of gaRows){const path=pick(r,["Page path and screen class","Page path","Landing page","Page path + query string and screen class"]);const a=matchArticle(path);if(!a)continue;const k=a.path;map[k]??={views:0,users:0,time:0,timeN:0};map[k].views+=num(pick(r,["Views","Screen page views"]));map[k].users+=num(pick(r,["Active users","Users"]));const t=pick(r,["Average engagement time per active user","Average engagement time per session","Average engagement time"]);if(t!==""){map[k].time+=num(t);map[k].timeN++}}return map}
-function gscAggregate(){const map={};for(const r of gscRows){const path=pick(r,["Page","Landing page","URL"]);const a=matchArticle(path);if(!a)continue;const k=a.path;map[k]??={impressions:0,clicks:0,positionSum:0,positionN:0,queries:{}};const imp=num(pick(r,["Impressions"])),click=num(pick(r,["Clicks"])),pos=pick(r,["Position","Average position"]),query=pick(r,["Top queries","Query","Queries"]);map[k].impressions+=imp;map[k].clicks+=click;if(pos!==""){map[k].positionSum+=num(pos);map[k].positionN++}if(query){map[k].queries[query]=(map[k].queries[query]||0)+click}}return map}
-function render(){const ga=gaAggregate(),gsc=gscAggregate();let totalV=0,totalI=0,totalC=0;const tbody=document.getElementById("articleRows");tbody.innerHTML=articles.map(a=>{const g=ga[a.path]||{},s=gsc[a.path]||{};totalV+=g.views||0;totalI+=s.impressions||0;totalC+=s.clicks||0;const ctr=s.impressions?100*s.clicks/s.impressions:0;const top=Object.entries(s.queries||{}).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([q])=>'<span class="keyword">'+escapeHTML(q)+'</span>').join("");return '<tr><td><div class="article-title">'+escapeHTML(a.title)+'</div><span class="article-path">'+a.path+'</span></td><td class="metric">'+(g.views?fmt(g.views):"—")+'</td><td class="metric">'+(g.timeN?duration(g.time/g.timeN):"—")+'</td><td class="metric">'+(s.impressions?fmt(s.impressions):"—")+'</td><td class="metric">'+(s.clicks?fmt(s.clicks):"—")+'</td><td class="metric">'+(s.impressions?ctr.toFixed(1)+"%":"—")+'</td><td class="metric">'+(s.positionN?(s.positionSum/s.positionN).toFixed(1):"—")+'</td><td><div class="keywords">'+(top||'<span class="muted">No query rows</span>')+'</div></td></tr>'}).join("");
-document.getElementById("kArticles").textContent=articles.length;document.getElementById("kImpressions").textContent=gscRows.length?fmt(totalI):"—";document.getElementById("kClicks").textContent=gscRows.length?fmt(totalC):"—";document.getElementById("kViews").textContent=gaRows.length?fmt(totalV):"—";
-const status=[];if(gaRows.length)status.push("GA4 imported");if(gscRows.length)status.push("Search Console imported");document.getElementById("dataStatus").textContent=status.length?status.join(" · "):"Waiting for data imports";
-const opp=[];for(const a of articles){for(const r of gscRows){if(matchArticle(pick(r,["Page","Landing page","URL"]))?.path!==a.path)continue;const q=pick(r,["Top queries","Query","Queries"]);const im=num(pick(r,["Impressions"])),cl=num(pick(r,["Clicks"])),pos=num(pick(r,["Position","Average position"]));if(q&&im>=5&&(cl===0||pos>=4))opp.push({q,im,cl,pos,title:a.title})}}opp.sort((a,b)=>b.im-a.im);document.getElementById("opportunities").innerHTML=opp.length?'<div class="table-wrap"><table style="min-width:560px"><thead><tr><th>Search query</th><th>Article</th><th>Impressions</th><th>Clicks</th><th>Position</th><th>Suggested focus</th></tr></thead><tbody>'+opp.slice(0,12).map(o=>'<tr><td><strong>'+escapeHTML(o.q)+'</strong></td><td>'+escapeHTML(o.title)+'</td><td>'+fmt(o.im)+'</td><td>'+fmt(o.cl)+'</td><td>'+o.pos.toFixed(1)+'</td><td>'+(o.cl===0?"Improve title / snippet":o.pos>=4?"Strengthen content":"Monitor")+'</td></tr>').join("")+'</tbody></table></div>':gscRows.length?'No clear opportunities yet in these rows.':'Import a Search Console query export to discover opportunities.'}
+function parseCSV(source){
+ const rows=[];let row=[],cell="",quoted=false;
+ for(let i=0;i<source.length;i++){
+  const ch=source[i];
+  if(ch==='"'&&source[i+1]==='"'&&quoted){cell+='"';i++;}
+  else if(ch==='"'){quoted=!quoted;}
+  else if(ch===","&&!quoted){row.push(cell);cell="";}
+  else if((ch==="\n"||ch==="\r")&&!quoted){if(ch==="\r"&&source[i+1]==="\n")i++;row.push(cell);if(row.some(v=>v.trim()))rows.push(row);row=[];cell="";}
+  else{cell+=ch;}
+ }
+ row.push(cell);if(row.some(v=>v.trim()))rows.push(row);
+ if(!rows.length)return [];
+ const headers=rows.shift().map(v=>v.trim());
+ return rows.map(values=>{const item={};headers.forEach((h,i)=>item[h]=(values[i]??"").trim());return item;});
 }
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function loadFile(input,type){const file=input.files?.[0];if(!file){if(type==="gsc")guidedImport=false;return}try{const rows=parseCSV(await file.text());if(!rows.length)throw new Error("No CSV rows found.");if(type==="ga")gaRows=rows;else gscRows=rows;render();if(type==="ga"&&guidedImport){document.getElementById("gscFile").click()}else if(type==="gsc"){guidedImport=false}}catch(e){guidedImport=false;alert("Could not read that CSV: "+e.message)}}
-document.getElementById("importAllBtn").addEventListener("click",()=>{guidedImport=true;document.getElementById("gaFile").click()});document.getElementById("gaFile").addEventListener("change",e=>loadFile(e.target,"ga"));document.getElementById("gscFile").addEventListener("change",e=>loadFile(e.target,"gsc"));document.getElementById("resetBtn").addEventListener("click",()=>{gaRows=[];gscRows=[];document.getElementById("gaFile").value="";document.getElementById("gscFile").value="";render()});render();
+function pick(row,names){const keys=Object.keys(row);for(const name of names){const key=keys.find(k=>norm(k)===norm(name));if(key!==undefined)return row[key];}return "";}
+function num(v){return Number(String(v??"").replace(/[%,$]/g,"").replace(/,/g,""))||0;}
+function pathOf(v){try{return /^https?:/i.test(v)?new URL(v).pathname:(v||"").split("?")[0];}catch(e){return (v||"").split("?")[0];}}
+function matchArticle(path){const p=pathOf(path).toLowerCase();return articles.find(a=>p===a.path||p.endsWith(a.path))||null;}
+function fmt(n){return Math.round(n).toLocaleString("en-US");}
+function duration(n){if(!n)return "—";const s=Math.round(n);return s<60?s+" sec":Math.floor(s/60)+"m "+s%60+"s";}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function gaAggregate(){
+ const map={};
+ for(const row of gaRows){
+  const a=matchArticle(pick(row,["Page path and screen class","Page path","Landing page","Page path + query string and screen class"]));
+  if(!a)continue;
+  const key=a.path;if(!map[key])map[key]={views:0,time:0,timeN:0};
+  map[key].views+=num(pick(row,["Views","Screen page views"]));
+  const t=pick(row,["Average engagement time per active user","Average engagement time per session","Average engagement time"]);
+  if(t!==""){map[key].time+=num(t);map[key].timeN++;}
+ }
+ return map;
+}
+function gscAggregate(){
+ const map={};
+ for(const row of gscRows){
+  const a=matchArticle(pick(row,["Page","Landing page","URL"]));if(!a)continue;
+  const key=a.path;if(!map[key])map[key]={impressions:0,clicks:0,positionSum:0,positionN:0,queries:{}};
+  const item=map[key],impressions=num(pick(row,["Impressions"])),clicks=num(pick(row,["Clicks"]));
+  const position=pick(row,["Position","Average position"]),query=pick(row,["Top queries","Query","Queries"]);
+  item.impressions+=impressions;item.clicks+=clicks;
+  if(position!==""){item.positionSum+=num(position);item.positionN++;}
+  if(query)item.queries[query]=(item.queries[query]||0)+clicks;
+ }
+ return map;
+}
+function render(){
+ const ga=gaAggregate(),gsc=gscAggregate();let totalViews=0,totalImpressions=0,totalClicks=0;
+ document.getElementById("articleRows").innerHTML=articles.map(article=>{
+  const g=ga[article.path]||{},s=gsc[article.path]||{};
+  totalViews+=g.views||0;totalImpressions+=s.impressions||0;totalClicks+=s.clicks||0;
+  const ctr=s.impressions?100*s.clicks/s.impressions:0;
+  const top=Object.entries(s.queries||{}).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([q])=>'<span class="keyword">'+escapeHTML(q)+'</span>').join("");
+  return '<tr><td><div class="article-title">'+escapeHTML(article.title)+'</div><span class="article-path">'+article.path+'</span></td><td class="metric">'+(g.views?fmt(g.views):"—")+'</td><td class="metric">'+(g.timeN?duration(g.time/g.timeN):"—")+'</td><td class="metric">'+(s.impressions?fmt(s.impressions):"—")+'</td><td class="metric">'+(s.clicks?fmt(s.clicks):"—")+'</td><td class="metric">'+(s.impressions?ctr.toFixed(1)+"%":"—")+'</td><td class="metric">'+(s.positionN?(s.positionSum/s.positionN).toFixed(1):"—")+'</td><td><div class="keywords">'+(top||'<span class="muted">No query rows</span>')+'</div></td></tr>';
+ }).join("");
+ document.getElementById("kArticles").textContent=articles.length;
+ document.getElementById("kImpressions").textContent=gscRows.length?fmt(totalImpressions):"—";
+ document.getElementById("kClicks").textContent=gscRows.length?fmt(totalClicks):"—";
+ document.getElementById("kViews").textContent=gaRows.length?fmt(totalViews):"—";
+ const status=[];if(gaRows.length)status.push("GA4 imported");if(gscRows.length)status.push("Search Console imported");
+ document.getElementById("dataStatus").textContent=status.length?status.join(" · "):"Waiting for data imports";
+ const opportunities=[];
+ for(const article of articles){
+  for(const row of gscRows){
+   if((matchArticle(pick(row,["Page","Landing page","URL"]))||{}).path!==article.path)continue;
+   const query=pick(row,["Top queries","Query","Queries"]),impressions=num(pick(row,["Impressions"])),clicks=num(pick(row,["Clicks"])),position=num(pick(row,["Position","Average position"]));
+   if(query&&impressions>=5&&(clicks===0||position>=4))opportunities.push({query,impressions,clicks,position,title:article.title});
+  }
+ }
+ opportunities.sort((a,b)=>b.impressions-a.impressions);
+ document.getElementById("opportunities").innerHTML=opportunities.length?'<div class="table-wrap"><table style="min-width:560px"><thead><tr><th>Search query</th><th>Article</th><th>Impressions</th><th>Clicks</th><th>Position</th><th>Suggested focus</th></tr></thead><tbody>'+opportunities.slice(0,12).map(o=>'<tr><td><strong>'+escapeHTML(o.query)+'</strong></td><td>'+escapeHTML(o.title)+'</td><td>'+fmt(o.impressions)+'</td><td>'+fmt(o.clicks)+'</td><td>'+o.position.toFixed(1)+'</td><td>'+(o.clicks===0?"Improve title / snippet":o.position>=4?"Strengthen content":"Monitor")+'</td></tr>').join("")+'</tbody></table></div>':(gscRows.length?"No clear opportunities yet in these rows.":"Import a Search Console query export to discover opportunities.");
+}
+async function loadFile(input,type){
+ const file=input.files&&input.files[0];if(!file){if(type==="gsc")guidedImport=false;return;}
+ try{
+  const rows=parseCSV(await file.text());if(!rows.length)throw new Error("No CSV rows found.");
+  if(type==="ga")gaRows=rows;else gscRows=rows;
+  render();
+  if(type==="ga"&&guidedImport)document.getElementById("gscFile").click();
+  else if(type==="gsc")guidedImport=false;
+ }catch(error){guidedImport=false;alert("Could not read that CSV: "+error.message);}
+}
+document.getElementById("importAllBtn").addEventListener("click",()=>{guidedImport=true;document.getElementById("gaFile").click();});
+document.getElementById("gaFile").addEventListener("change",event=>loadFile(event.target,"ga"));
+document.getElementById("gscFile").addEventListener("change",event=>loadFile(event.target,"gsc"));
+document.getElementById("resetBtn").addEventListener("click",()=>{gaRows=[];gscRows=[];document.getElementById("gaFile").value="";document.getElementById("gscFile").value="";render();});
+render();
 </script>
 </body>
 </html>
