@@ -381,7 +381,15 @@ header{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-
 .paper-total .sale-old{display:block;margin:18px 0 0;color:#c7bba9;font:clamp(20px,3vw,30px)/1 var(--head);text-decoration:line-through;text-decoration-thickness:3px}
 .paper-total .sale-price{display:block;color:#ff9a28;font:clamp(75px,11vw,125px)/.9 var(--head);text-shadow:4px 4px #000;margin:5px 0}
 @media(max-width:560px){.paper-list{padding:25px 16px}.service-checklist li{grid-template-columns:22px 30px minmax(0,1fr);gap:8px}.service-checklist .service-copy{grid-column:3;grid-row:1}.service-checklist li>b{grid-column:3;grid-row:2;justify-self:start;margin-top:5px;max-width:100%;font-size:16px}.paper-total{padding:22px 14px!important}}
-</style></head>
+</style><style>
+/* CLEAN CONTENT TYPOGRAPHY: pixel type reserved for navigation + mug purchase CTAs */
+body,body *{font-family:"Space Grotesk",sans-serif!important}
+body{font-weight:500}
+h1,h2,h3,h4,.hero h1,.paper-list h2,.paper-total .combined-value,.paper-total .sale-price{font-family:"Space Grotesk",sans-serif!important;font-weight:800;letter-spacing:-.035em;line-height:1.08}
+p,li,small,strong,label,input,textarea,select{font-family:"Space Grotesk",sans-serif!important}
+.nav a,.menu-toggle,.hero-actions .btn.orange,.paper-cta[href="#start"]{font-family:"Press Start 2P",monospace!important}
+</style>
+</head>
 <body>
 <header>
 <div class="brand-wrap"><a class="brand" href="https://froginals-nu.vercel.app/" aria-label="FROGINALS home"><img id="navLogo" src="https://raw.githubusercontent.com/Obideft/froginals/main/images/Log01.png" alt="FROGINALS logo" fetchpriority="high"></a></div>
