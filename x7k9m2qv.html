@@ -389,6 +389,32 @@ h1,h2,h3,h4,.hero h1,.paper-list h2,.paper-total .combined-value,.paper-total .s
 p,li,small,strong,label,input,textarea,select{font-family:"Space Grotesk",sans-serif!important}
 .nav a,.menu-toggle,.hero-actions .btn.orange,.paper-cta[href="#start"]{font-family:"Press Start 2P",monospace!important}
 </style>
+<style>
+
+/* FIRST-VIEW CLEANUP: open at the campaign banner, not the pricing anchor */
+.swamp-intro-banner:before{display:none!important;background:none!important}
+.swamp-intro-banner{background:transparent!important}
+.swamp-scroll-cue{
+  bottom:12px;gap:2px;padding:4px 10px 2px;
+  color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);
+  font:600 9px/1.4 "Space Grotesk",sans-serif;
+  text-decoration:underline;text-decoration-color:#fff;text-underline-offset:4px;
+}
+.scroll-label{font:600 9px/1.4 "Space Grotesk",sans-serif;color:#fff}
+.scroll-arrows{
+  font:400 13px/1.1 "Space Grotesk",sans-serif;
+  letter-spacing:7px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4);
+}
+.scroll-hand{
+  width:17px;height:23px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));
+}
+@media(max-width:700px){
+  .swamp-intro-banner:before{display:none!important}
+  .swamp-scroll-cue{bottom:8px}
+  .scroll-arrows{font-size:12px;letter-spacing:5px}
+  .scroll-hand{width:15px;height:20px}
+}
+</style>
 </head>
 <body>
 <header>
@@ -504,4 +530,9 @@ const form=document.querySelector('#starter-form');if(form)form.addEventListener
   nav.addEventListener('click',e=>{if(e.target.closest('a')&&matchMedia('(max-width:700px)').matches){nav.classList.remove('open');button.setAttribute('aria-expanded','false')}});
  }
 })();
-</script></body></html>
+</script>
+<script>
+/* A shared campaign URL may contain #prices; always land visitors at the opening banner. */
+(()=>{if(location.hash==='#prices'){history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0);}})();
+</script>
+</body></html>
