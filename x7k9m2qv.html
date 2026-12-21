@@ -415,6 +415,79 @@ p,li,small,strong,label,input,textarea,select{font-family:"Space Grotesk",sans-s
   .scroll-hand{width:15px;height:20px}
 }
 </style>
+<style>
+
+/* OPENING BANNER: compact half-height hero with warm orange campaign wash */
+.swamp-intro-banner{
+  height:clamp(250px,50svh,390px)!important;
+  min-height:250px!important;
+  max-height:390px!important;
+  background:linear-gradient(135deg,#ff7900 0%,#ff9d22 48%,#ffd447 100%)!important;
+}
+.swamp-intro-banner:before{
+  display:block!important;
+  background:linear-gradient(115deg,rgba(255,121,0,.58),rgba(255,160,35,.30) 48%,rgba(255,212,71,.22))!important;
+  z-index:2;
+}
+.swamp-intro-banner img{
+  object-fit:cover!important;
+  object-position:center 48%!important;
+}
+.swamp-scroll-cue{
+  bottom:14px!important;
+  left:50%;
+  gap:5px!important;
+  min-width:210px;
+  padding:10px 18px 8px!important;
+  border:3px solid #171717!important;
+  border-radius:12px!important;
+  background:#ffd447!important;
+  color:#171717!important;
+  box-shadow:5px 5px 0 #171717!important;
+  text-shadow:none!important;
+  text-decoration:none!important;
+  transform:translateX(-50%) rotate(-1.5deg)!important;
+  font:12px/1.3 "Press Start 2P",monospace!important;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.swamp-scroll-cue:hover{
+  transform:translateX(-50%) translateY(-3px) rotate(1deg)!important;
+  box-shadow:7px 8px 0 #171717!important;
+}
+.scroll-label{
+  color:#171717!important;
+  font:10px/1.4 "Press Start 2P",monospace!important;
+}
+.scroll-arrows{
+  color:#171717!important;
+  font:900 25px/1 "Space Grotesk",sans-serif!important;
+  letter-spacing:8px!important;
+  text-shadow:1px 1px 0 #fff!important;
+  animation:cartoonArrowBounce .8s ease-in-out infinite alternate!important;
+}
+.scroll-hand{
+  width:25px!important;height:32px!important;
+  color:#171717!important;
+  filter:drop-shadow(2px 2px 0 #fff)!important;
+}
+@keyframes cartoonArrowBounce{
+  from{transform:translateY(-2px)}
+  to{transform:translateY(4px)}
+}
+@media(max-width:700px){
+  .swamp-intro-banner{
+    height:clamp(230px,48svh,330px)!important;
+    min-height:230px!important;
+    max-height:330px!important;
+  }
+  .swamp-intro-banner img{object-position:center center!important}
+  .swamp-scroll-cue{bottom:9px!important;min-width:185px;padding:8px 12px 6px!important}
+  .scroll-label{font-size:8px!important}
+  .scroll-arrows{font-size:21px!important;letter-spacing:6px!important}
+  .scroll-hand{width:20px!important;height:26px!important}
+}
+@media(prefers-reduced-motion:reduce){.scroll-arrows{animation:none!important}}
+</style>
 </head>
 <body>
 <header>
