@@ -31,10 +31,34 @@ main{width:min(1120px,94%);margin:24px auto 65px;display:grid;grid-template-colu
 <h2>2. Never teach your frog to use your smartphone</h2><p>One accidental tap and he's discovered frog videos. Two minutes later he's following 400 amphibians, watching pond tours and sending you links to lily pads you cannot afford.</p><h2>3. Never teach your frog to sing on command</h2><p>Some frogs are naturally vocal, and some can be surprisingly loud. Give your little musician an imaginary microphone and suddenly every evening is opening night at the Swamp Opera. The neighbours have questions. The frog has an encore.</p><h2>4. Never teach your frog online shopping</h2><p>He had everything he needed: a suitable habitat, clean water and a cosy place to hide. Then he discovered “add to cart.” Now he's ordering premium leaves, decorative pebbles and a suspiciously expensive miniature pond fountain.</p><h2>5. Never teach your frog to become an influencer</h2><p>His first post is a close-up of one eye. It gets twelve likes. By the weekend he's reviewing damp logs, rating insects and posting “GRWM: getting ready to sit very still for six hours.”</p><h2>6. Never teach your frog to negotiate</h2><p>You offer a nice hiding place. He wants a second hiding place, a better view and a strict snack schedule. You try to explain that you're the human. He croaks once. The meeting is over.</p><h2>7. Never teach your frog to drive</h2><p>He sees a puddle and calls it a shortcut. He sees a pond and forgets the destination. He has no licence, no sense of direction and absolutely no respect for the sat-nav.</p><h2>8. Never sign your frog up for swimming lessons</h2><p>Here's the twist: many frogs are capable swimmers, but not every species lives the same way. Some are strongly aquatic, some are semi-aquatic, and others spend much more time on land. Your frog does not need to win a tiny Olympic medal.</p><div class="tip"><b>Real pet-care note:</b> Never force a frog to swim or place it in deep water as a “lesson.” Its habitat, water depth, access points and water quality must suit its species. Some frogs need a carefully designed aquatic area; others need only an appropriate shallow water dish. Research the exact species before setting up its home.</div>
 <h2>9. Never teach your frog to play video games</h2><p>He starts with one button. Then he discovers multiplayer. Now he's awake at midnight competing in a lily-pad racing league and accusing a toad named Kevin of cheating.</p><h2>10. Never teach your frog to become the boss</h2><p>This is the big one. First he asks you to clean his habitat. Then he schedules your day around feeding time. Before long, you're reporting for duty while he sits on his favourite rock like a tiny swamp CEO.</p>
 <h2>THE REAL SECRET TO KEEPING A HAPPY PET FROG</h2><p>Jokes aside, frogs are fascinating animals with very specific care needs. Their habitat, temperature, humidity, diet and water requirements depend on the species. Handle them as little as possible, keep their environment clean and never assume that one setup works for every frog.</p><p>And if your frog starts croaking at you, don't panic. He might be communicating, reacting to his environment or simply being a frog. You are not required to answer in fluent Ribbit.</p>
-<section class="mug"><img src="images/mug.png" alt="FROGINAL DOG MUG — THE SWAMP EDITION"><div><h2>YOUR SWAMP SIDEKICK NEEDS A HUMAN WITH GOOD TASTE.</h2><p>Bring a little FROGINALS personality to your coffee break with the FROGINAL DOG MUG — THE SWAMP EDITION.</p><a class="button" href="buy.html?product_id=511204159">MEET THE MUG →</a></div></section>
+<section class="mug" data-ad-placement="mug_promo_cta" data-ad-image="images/mug.png"><img src="images/mug.png" alt="FROGINAL DOG MUG — THE SWAMP EDITION"><div><h2>YOUR SWAMP SIDEKICK NEEDS A HUMAN WITH GOOD TASTE.</h2><p>Bring a little FROGINALS personality to your coffee break with the FROGINAL DOG MUG — THE SWAMP EDITION.</p><a class="button" href="buy.html?product_id=511204159">MEET THE MUG →</a></div></section>
 <div class="next"><h2>MORE SWAMP SIDE QUESTS</h2><p>Enjoyed this completely unofficial frog-parenting guide? Head back to the journal for more curious reads.</p><a href="coffee-journal.html">← BACK TO THE COFFEE BREAK JOURNAL</a></div>
 <p><small>Entertainment article, not a veterinary care guide. Always check reputable, species-specific amphibian care guidance and consult an exotic-animal veterinarian when needed.</small></p>
-</article><aside class="sidebar"><a class="sidebar-ad" href="buy.html?product_id=511204159"><img src="images/mug.png" alt="FROGINAL DOG MUG — THE SWAMP EDITION"><b>DISCOVER THE FROGINAL DOG MUG →</b></a><div class="sidebar-note"><b>SWAMP NOTE</b><p>Every frog species is different. Research the species before choosing its habitat, water setup or care routine.</p><a href="coffee-journal.html">Explore the journal</a></div></aside></main>
+</article><aside class="sidebar"><a class="sidebar-ad" data-ad-placement="article_sidebar" data-ad-image="images/mug.png" href="buy.html?product_id=511204159"><img src="images/mug.png" alt="FROGINAL DOG MUG — THE SWAMP EDITION"><b>DISCOVER THE FROGINAL DOG MUG →</b></a><div class="sidebar-note"><b>SWAMP NOTE</b><p>Every frog species is different. Research the species before choosing its habitat, water setup or care routine.</p><a href="coffee-journal.html">Explore the journal</a></div></aside></main>
 <footer><div class="wrap"><span>© FROGINALS · GOOD FROGS. GOOD DOGE.</span><span><a href="coffee-journal.html">The Coffee Break</a> · <a href="index.html">FROGINALS</a></span></div></footer>
 <script>window.addEventListener("load",()=>{const logo=document.getElementById("navLogo");if(logo){logo.style.opacity="1";logo.classList.add("logo-settled");}});</script>
+<script>
+(function(){
+ const articlePath="/frog-10-things-never-teach-your-frog.html";
+ const push=(name,placement,image,destination)=>{
+  window.dataLayer=window.dataLayer||[];
+  window.dataLayer.push({event:name,ad_placement:placement||"mug_promo_cta",ad_image:image||"images/mug.png",article_path:articlePath,destination_url:destination||"buy.html?product_id=511204159"});
+ };
+ const tracked=[...document.querySelectorAll("[data-ad-placement]")];
+ if("IntersectionObserver" in window){
+  const seen=new WeakSet();
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting&&!seen.has(entry.target)){
+    seen.add(entry.target);
+    push("ad_impression",entry.target.dataset.adPlacement,entry.target.dataset.adImage,entry.target.href);
+    observer.unobserve(entry.target);
+   }
+  }),{threshold:.5});
+  tracked.forEach(el=>observer.observe(el));
+ }
+ tracked.forEach(el=>el.addEventListener("click",()=>{
+  push(el.classList.contains("button")?"mug_cta_click":"ad_click",el.dataset.adPlacement,el.dataset.adImage,el.href);
+ }));
+})();
+</script>
 </body></html>
