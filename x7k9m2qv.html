@@ -488,6 +488,62 @@ p,li,small,strong,label,input,textarea,select{font-family:"Space Grotesk",sans-s
 }
 @media(prefers-reduced-motion:reduce){.scroll-arrows{animation:none!important}}
 </style>
+
+<style>
+/* OPENING: artwork and scroll UI are separate stacked layers — no overlap. */
+.swamp-intro-banner{
+  position:relative!important;isolation:isolate!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-end!important;gap:0!important;
+  width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+  padding:clamp(10px,2vw,22px) 0 0!important;margin:0!important;
+  overflow:hidden!important;
+  background:linear-gradient(180deg,#ff7900 0%,#ff9820 48%,#ffd447 100%)!important;
+}
+.swamp-intro-banner:before{display:none!important;content:none!important}
+.swamp-intro-banner img{
+  position:relative!important;z-index:1!important;display:block!important;
+  width:100%!important;height:clamp(190px,36vw,410px)!important;
+  min-height:0!important;max-height:410px!important;
+  margin:0!important;object-fit:contain!important;object-position:center bottom!important;
+}
+.swamp-scroll-cue{
+  position:relative!important;z-index:2!important;inset:auto!important;
+  left:auto!important;bottom:auto!important;transform:none!important;
+  display:flex!important;flex-direction:column-reverse!important;
+  align-items:center!important;justify-content:center!important;
+  gap:7px!important;width:100%!important;min-width:0!important;
+  margin:0!important;padding:15px 16px 22px!important;
+  border:0!important;border-radius:0!important;
+  background:linear-gradient(180deg,rgba(255,212,71,.0) 0%,rgba(255,212,71,.16) 100%)!important;
+  color:#fff!important;box-shadow:none!important;text-shadow:0 2px 8px rgba(23,23,23,.22)!important;
+  text-decoration:none!important;rotate:0deg!important;
+}
+.swamp-scroll-cue:hover{transform:none!important;box-shadow:none!important}
+.scroll-hand{
+  display:block!important;order:0!important;width:clamp(30px,4vw,44px)!important;
+  height:clamp(38px,5vw,54px)!important;color:#fff!important;
+  filter:drop-shadow(0 2px 5px rgba(23,23,23,.2))!important;
+  animation:cleanHandNudge 1.15s ease-in-out infinite alternate!important;
+}
+.scroll-label{
+  display:block!important;order:1!important;color:#fff!important;
+  font:900 clamp(21px,4.4vw,48px)/1.05 "Space Grotesk",sans-serif!important;
+  letter-spacing:-.045em!important;text-align:center!important;
+  text-shadow:0 2px 10px rgba(23,23,23,.2)!important;
+}
+.scroll-arrows{display:none!important}
+@keyframes cleanHandNudge{from{transform:translateY(-2px)}to{transform:translateY(5px)}}
+@media(max-width:700px){
+ .swamp-intro-banner{padding-top:8px!important}
+ .swamp-intro-banner img{height:clamp(165px,54vw,270px)!important;max-height:270px!important;object-position:center bottom!important}
+ .swamp-scroll-cue{padding:12px 12px 17px!important;gap:5px!important}
+ .scroll-label{font-size:clamp(20px,6vw,30px)!important}
+ .scroll-hand{width:30px!important;height:38px!important}
+}
+@media(prefers-reduced-motion:reduce){.scroll-hand{animation:none!important}}
+</style>
+
 </head>
 <body>
 <header>
