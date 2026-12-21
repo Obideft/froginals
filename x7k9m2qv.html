@@ -544,6 +544,84 @@ p,li,small,strong,label,input,textarea,select{font-family:"Space Grotesk",sans-s
 @media(prefers-reduced-motion:reduce){.scroll-hand{animation:none!important}}
 </style>
 
+
+<style>
+.hero#mug{
+  min-height:clamp(420px,54svh,540px)!important;
+  padding:clamp(22px,3.5vw,42px) 0!important;
+  display:flex!important;align-items:center!important;
+  background:radial-gradient(circle at 76% 46%,#6f91ff 0%,#376aff 39%,#2149c7 100%)!important;
+}
+.hero#mug:before{
+  width:clamp(300px,42vw,570px)!important;height:clamp(300px,42vw,570px)!important;
+  right:2%!important;top:50%!important;transform:translateY(-50%)!important;
+  border:2px dashed rgba(255,255,255,.42)!important;
+  box-shadow:0 0 0 24px rgba(255,212,71,.12),0 0 0 58px rgba(255,255,255,.07)!important;
+}
+.hero#mug .hero-grid{
+  width:min(1160px,92%)!important;margin:auto!important;
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)!important;
+  gap:clamp(10px,2vw,28px)!important;align-items:center!important;
+}
+.hero#mug .eyebrow{
+  display:inline-block!important;padding:8px 12px!important;margin:0 0 13px!important;
+  border:1px solid rgba(255,255,255,.6)!important;border-radius:999px!important;
+  background:rgba(15,34,100,.22)!important;font-size:10px!important;letter-spacing:1.3px!important;
+}
+.hero#mug h1{
+  max-width:570px!important;margin:0 0 14px!important;
+  font:900 clamp(39px,5.2vw,68px)/.94 "Space Grotesk",sans-serif!important;
+  letter-spacing:-.055em!important;text-shadow:3px 4px 0 rgba(16,35,100,.45)!important;
+}
+.hero#mug h1 em{
+  margin-top:5px!important;color:#ffd447!important;-webkit-text-stroke:0!important;
+  text-shadow:3px 4px 0 #a74400!important;
+}
+.hero#mug .hero-copy{
+  max-width:470px!important;margin:0!important;
+  font-size:clamp(14px,1.35vw,17px)!important;line-height:1.45!important;
+}
+.hero#mug .hero-actions{gap:10px!important;margin-top:18px!important}
+.hero#mug .hero-actions .btn{padding:13px 15px!important;font-size:10px!important}
+.hero#mug .hero-product{
+  min-height:0!important;height:clamp(350px,44vw,465px)!important;
+  display:grid!important;place-items:center!important;position:relative!important;
+}
+.hero#mug .hero-product:before{
+  content:""!important;position:absolute!important;width:76%!important;aspect-ratio:1!important;
+  border-radius:50%!important;background:linear-gradient(145deg,#ffd447,#ff9a20)!important;
+  border:5px solid #171717!important;box-shadow:10px 10px 0 rgba(16,35,100,.5)!important;
+  transform:rotate(-8deg)!important;z-index:0!important;
+}
+.hero#mug .hero-product img{
+  position:relative!important;z-index:1!important;
+  width:138%!important;max-width:none!important;height:clamp(390px,48vw,510px)!important;
+  object-fit:contain!important;filter:drop-shadow(0 24px 22px rgba(8,20,65,.45))!important;
+  animation:bigMugFloat 3.8s ease-in-out infinite!important;
+}
+.hero#mug .seal{
+  z-index:2!important;right:3%!important;top:7%!important;
+  width:clamp(78px,9vw,112px)!important;height:clamp(78px,9vw,112px)!important;
+  border:4px solid #171717!important;box-shadow:5px 6px 0 #171717!important;
+  font:clamp(15px,2vw,23px)/.9 "Space Grotesk",sans-serif!important;font-weight:900!important;
+}
+@keyframes bigMugFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-11px) rotate(-1deg)}}
+@media(max-width:760px){
+ .hero#mug{min-height:0!important;padding:28px 0 20px!important}
+ .hero#mug .hero-grid{grid-template-columns:1fr!important;gap:0!important;text-align:center!important}
+ .hero#mug .eyebrow{font-size:8px!important;letter-spacing:.8px!important}
+ .hero#mug h1{font-size:clamp(36px,9vw,54px)!important;margin:0 auto 12px!important}
+ .hero#mug .hero-copy{font-size:14px!important;margin:0 auto!important;max-width:520px!important}
+ .hero#mug .hero-actions{justify-content:center!important;margin-top:15px!important}
+ .hero#mug .hero-actions .btn{font-size:9px!important;padding:12px 13px!important}
+ .hero#mug .hero-product{height:clamp(270px,76vw,370px)!important;margin-top:-2px!important}
+ .hero#mug .hero-product:before{width:66%!important}
+ .hero#mug .hero-product img{width:116%!important;height:clamp(310px,84vw,410px)!important}
+ .hero#mug .seal{right:7%!important;top:4%!important}
+}
+@media(prefers-reduced-motion:reduce){.hero#mug .hero-product img{animation:none!important}}
+</style>
+
 </head>
 <body>
 <header>
