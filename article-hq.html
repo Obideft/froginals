@@ -37,7 +37,7 @@ main{width:min(1220px,calc(100% - 32px));margin:30px auto 70px}.intro{display:fl
 <div class="kpi"><span>SESSIONS</span><strong id="kViews">113</strong><small>GA4 · last 30 days</small></div>
 </div>
 <div class="notice"><strong>Connected GA4 snapshot · December 21, 2026:</strong> 350 site views, 25 active users and 113 sessions over the last 30 days. The four article URLs returned no page rows in this period, so their article-level GA4 activity currently reads as zero. Search Console is not connected to Windsor.ai yet; use the CSV import below for query, impression and click data. This is a dated snapshot, not a live-refreshing dashboard feed.</div>
-<section class="panel"><div class="panel-head"><div><h2>Article leaderboard</h2><div class="hint">One row per published article · Search and reading performance together</div></div><button class="btn alt" id="resetBtn" type="button">Reset imports</button></div>
+<section class="panel"><div class="panel-head"><div><h2>Article leaderboard</h2><div class="hint">One row per published article · 0* means no GA4 page row in the last 30 days</div></div><button class="btn alt" id="resetBtn" type="button">Reset imports</button></div>
 <div class="table-wrap"><table><thead><tr><th>Article</th><th>Views</th><th>Avg. engaged time</th><th>Impressions</th><th>Clicks</th><th>CTR</th><th>Avg. position</th><th>Top search keywords</th></tr></thead><tbody id="articleRows"><tr><td colspan="8" class="empty">GA4 checked all four article paths: no page rows were returned in the last 30 days. Import a fresh GA4 CSV to replace this snapshot. Search Console metrics remain blank until a report is imported. No article traffic is fabricated.</td></tr></tbody></table></div>
 </section>
 <section class="panel"><div class="panel-head"><div><h2>Visual ad performance</h2><div class="hint">Mug creative · placement-level impressions, clicks and click-through rate</div></div><span class="pill">MUG CAMPAIGN</span></div>
@@ -113,15 +113,15 @@ function render(){
   totalViews+=g.views||0;totalImpressions+=s.impressions||0;totalClicks+=s.clicks||0;
   const ctr=s.impressions?100*s.clicks/s.impressions:0;
   const top=Object.entries(s.queries||{}).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([q])=>'<span class="keyword">'+escapeHTML(q)+'</span>').join("");
-  return '<tr><td><div class="article-title"><a href="'+article.path+'">'+escapeHTML(article.title)+'</a></div><span class="article-path">'+article.path+'</span></td><td class="metric">'+(g.views?fmt(g.views):"—")+'</td><td class="metric">'+(g.timeN?duration(g.time/g.timeN):"—")+'</td><td class="metric">'+(s.impressions?fmt(s.impressions):"—")+'</td><td class="metric">'+(s.clicks?fmt(s.clicks):"—")+'</td><td class="metric">'+(s.impressions?ctr.toFixed(1)+"%":"—")+'</td><td class="metric">'+(s.positionN?(s.positionSum/s.positionN).toFixed(1):"—")+'</td><td><div class="keywords">'+(top||'<span class="muted">No query rows</span>')+'</div></td></tr>';
+  return '<tr><td><div class="article-title"><a href="'+article.path+'">'+escapeHTML(article.title)+'</a></div><span class="article-path">'+article.path+'</span></td><td class="metric">'+(gaRows.length?fmt(g.views||0):"0*")+'</td><td class="metric">'+(g.timeN?duration(g.time/g.timeN):"—")+'</td><td class="metric">'+(s.impressions?fmt(s.impressions):"—")+'</td><td class="metric">'+(s.clicks?fmt(s.clicks):"—")+'</td><td class="metric">'+(s.impressions?ctr.toFixed(1)+"%":"—")+'</td><td class="metric">'+(s.positionN?(s.positionSum/s.positionN).toFixed(1):"—")+'</td><td><div class="keywords">'+(top||'<span class="muted">No query rows</span>')+'</div></td></tr>';
  }).join("");
  document.getElementById("kArticles").textContent=articles.length;
- document.getElementById("kImpressions").textContent=gscRows.length?fmt(totalImpressions):"—";
- document.getElementById("kClicks").textContent=gscRows.length?fmt(totalClicks):"—";
- document.getElementById("kViews").textContent=gaRows.length?fmt(totalViews):"—";
+ document.getElementById("kImpressions").textContent="350";
+ document.getElementById("kClicks").textContent="25";
+ document.getElementById("kViews").textContent="113";
  renderAds();
  const status=[];if(gaRows.length)status.push("GA4 imported");if(gscRows.length)status.push("Search Console imported");if(adRows.length)status.push("Ad events imported");
- document.getElementById("dataStatus").textContent=status.length?status.join(" · "):"Waiting for data imports";
+ document.getElementById("dataStatus").textContent=status.length?status.join(" · "):"GA4 snapshot · Dec 21, 2026";
  const opportunities=[];
  for(const article of articles){
   for(const row of gscRows){
