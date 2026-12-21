@@ -271,10 +271,48 @@ header{background:#fff;border-bottom:2px solid #dce5ff;backdrop-filter:none;colo
 .site-header{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 5%;background:rgba(255,121,0,.97);border-bottom:3px solid #171717;backdrop-filter:blur(12px)}.site-header .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}.site-header .brand img{width:62px;height:58px;object-fit:contain;filter:drop-shadow(3px 3px 0 #17171733)}.site-header .brand span{font:8px/1.8 "Press Start 2P",monospace;color:#171717}.site-nav{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}.site-nav a{display:inline-flex;align-items:center;padding:10px 12px;border:2px solid #171717;background:#ffd447;box-shadow:3px 3px #171717;font:8px/1.6 "Press Start 2P",monospace;color:#171717;text-decoration:none;transition:transform .18s,box-shadow .18s}.site-nav a:hover{transform:translate(2px,2px);box-shadow:1px 1px #171717}.site-nav .nav-cta{background:#171717;color:#ffd447}.site-nav .nav-discord{background:#5865f2;color:#fff}.menu-toggle{display:none;border:2px solid #171717;background:#ffd447;font:9px "Press Start 2P",monospace;padding:11px;box-shadow:3px 3px #171717}
 .swamp-intro-banner{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(280px,46vw,650px);display:grid;place-items:center;padding:18px 3%;background:linear-gradient(120deg,#ff7900 0%,#ffb12e 27%,#ff7900 52%,#ffd447 76%,#ff7900 100%);background-size:250% 250%;animation:swampOrangeFlow 12s ease-in-out infinite;border-bottom:4px solid #171717}.swamp-intro-banner:before{content:"";position:absolute;inset:-25%;z-index:-1;background:radial-gradient(ellipse at 20% 40%,#fff6 0,transparent 38%),radial-gradient(ellipse at 78% 60%,#ffdf7a88 0,transparent 35%);animation:swampGlowDrift 9s ease-in-out infinite alternate}.swamp-intro-banner img{width:min(100%,1500px);max-height:clamp(260px,43vw,610px);height:auto;object-fit:contain;filter:drop-shadow(0 15px 0 #17171744);position:relative;z-index:1}.swamp-scroll-cue{position:absolute;z-index:2;bottom:12px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:#171717;background:#ffd447;border:2px solid #171717;box-shadow:4px 4px #171717;padding:7px 15px 3px;font:8px/1.6 "Press Start 2P",monospace;white-space:nowrap}.scroll-arrows{font:900 23px/.62 "Space Grotesk",sans-serif;animation:scrollArrowPulse 1.05s ease-in-out infinite}.scroll-label{font-size:7px}@keyframes swampOrangeFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}@keyframes swampGlowDrift{from{transform:translate3d(-2%,0,0) rotate(-4deg)}to{transform:translate3d(2%,2%,0) rotate(4deg)}}@keyframes scrollArrowPulse{0%,100%{transform:translateY(-3px);opacity:.65}50%{transform:translateY(4px);opacity:1}}
 @media(max-width:900px){.site-header{padding:10px 4%}.site-nav{gap:6px}.site-nav a{padding:8px;font-size:7px}}@media(max-width:700px){.site-header{min-height:66px}.menu-toggle{display:block}.site-nav{display:none;position:absolute;top:100%;left:0;right:0;background:#ff7900;padding:14px 5%;flex-direction:column;align-items:stretch;border-bottom:3px solid #171717}.site-nav.open{display:flex}.site-nav a{padding:11px}.swamp-intro-banner{min-height:300px;padding:15px 2% 54px}.swamp-intro-banner img{max-height:270px}.swamp-scroll-cue{bottom:9px}}@media(prefers-reduced-motion:reduce){.merch-offer-track,.doge-ticker-track,.swamp-intro-banner,.swamp-intro-banner:before,.scroll-arrows{animation:none!important}}
+/* Full-screen welcome artwork: preserve its proportions and fill the opening viewport */
+.swamp-intro-banner{
+ position:relative;isolation:isolate;overflow:hidden;
+ min-height:calc(100svh - 190px);height:calc(100svh - 190px);
+ display:block;padding:0;background:#ff7900;border-bottom:4px solid #171717;
+}
+.swamp-intro-banner:before{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(255,121,0,0) 38%,rgba(255,121,0,.48) 57%,#ff7900 100%);
+}
+.swamp-intro-banner img{
+ position:absolute;inset:0;width:100%;height:100%;max-height:none;
+ object-fit:cover;object-position:center 42%;filter:none;z-index:0;
+}
+.swamp-scroll-cue{
+ position:absolute;z-index:3;left:50%;bottom:18px;transform:translateX(-50%);
+ display:flex;flex-direction:column;align-items:center;gap:5px;
+ padding:0 20px;background:transparent;border:0;box-shadow:none;
+ color:#171717;text-decoration:none;font:10px/1.5 "Press Start 2P",monospace;
+ text-shadow:0 2px 8px rgba(255,212,71,.8);white-space:nowrap;
+}
+.scroll-label{font-size:10px;background:#ffd447;border:3px solid #171717;padding:9px 14px;box-shadow:4px 4px #171717}
+.scroll-arrows{font:900 clamp(55px,8vw,100px)/.55 "Space Grotesk",sans-serif;color:#171717;text-shadow:0 0 12px #ffd447,3px 4px 0 #ffd447;animation:scrollArrowPulse 1.05s ease-in-out infinite}
+.site-header{min-height:96px;padding:14px 5%;gap:28px}
+.site-header .brand img{width:clamp(105px,12vw,150px);height:78px;object-fit:contain}
+.site-header .brand span{font-size:10px;line-height:1.9}
+.site-nav{gap:12px}
+.site-nav a{padding:13px 15px;font-size:9px}
+@media(max-width:900px){.site-header{min-height:82px;padding:12px 4%;gap:12px}.site-header .brand img{width:clamp(85px,13vw,120px);height:65px}.site-nav{gap:7px}.site-nav a{padding:10px;font-size:8px}}
+@media(max-width:700px){
+ .site-header{min-height:72px;padding:8px 4%}
+ .site-header .brand img{width:92px;height:58px}
+ .site-header .brand span{font-size:7px}
+ .swamp-intro-banner{height:calc(100svh - 150px);min-height:420px}
+ .swamp-intro-banner img{object-position:center center}
+ .swamp-scroll-cue{bottom:13px}
+ .scroll-label{font-size:8px}
+ .scroll-arrows{font-size:68px}
+}
+@media(prefers-reduced-motion:reduce){.scroll-arrows{animation:none!important}}
 </style></head>
 <body>
-<div class="ticker"><span>★ THE FROGINAL DOG MUG ★ CRYPTO-POWERED SWAMP ENERGY ★ ON-CHAIN COLLECTIBLE ★ GOOD FROGS. GOOD DOGS. ONE COMMUNITY. ★</span></div>
-<header><div class="wrap navwrap"><a class="logo" href="https://froginals-nu.vercel.app/"><img src="https://raw.githubusercontent.com/Obideft/froginals/main/images/Log01.png" alt="FROGINALS"></a><button class="menu" aria-expanded="false" aria-controls="nav">MENU ☰</button><nav class="nav" id="nav"><a href="#mug">THE MUG</a><a href="#prices">PRICES</a><a href="#perks">MEMBERSHIP</a><a class="nav-cta" href="#start">GET STARTED ↓</a></nav></div></header>
 <a class="merch-offer-bar" href="shop.html" aria-label="Shop FROGINAL DOGE POWER merch"><span class="merch-offer-track"><span class="merch-offer-group"><span class="merch-offer-highlight">FROGINAL DOGE POWER MERCH</span><span>GET 12% OFF</span><span>OWN A FROGINAL DOGS NFT TO UNLOCK THE HOLDER DISCOUNT</span><span class="merch-offer-cta">SHOP NOW ↗</span><span>YOUR NFT = YOUR PERK</span></span><span class="merch-offer-group" aria-hidden="true"><span class="merch-offer-highlight">FROGINAL DOGE POWER MERCH</span><span>GET 12% OFF</span><span>OWN A FROGINAL DOGS NFT TO UNLOCK THE HOLDER DISCOUNT</span><span class="merch-offer-cta">SHOP NOW ↗</span><span>YOUR NFT = YOUR PERK</span></span></span></a>
 <div class="topline" aria-label="Live Dogecoin market ticker"><div class="doge-ticker-track"><div class="doge-ticker-group"><span class="doge-ticker-item"><img class="doge-ticker-coin" src="https://assets.coingecko.com/coins/images/5/large/dogecoin.png" alt="Dogecoin logo"><span class="doge-ticker-label">DOGECOIN</span></span><span class="doge-ticker-separator">◆</span><span class="doge-ticker-item"><span class="doge-ticker-label">DOGE / USD</span><strong class="doge-ticker-price" data-doge-price>Loading…</strong></span><span class="doge-ticker-item"><span class="doge-ticker-label">24H</span><strong class="doge-ticker-change" data-doge-change>--</strong></span><span class="doge-ticker-item"><span class="doge-ticker-arrow" data-doge-arrow>↗</span><span class="doge-ticker-label" data-doge-status>LIVE MARKET MOVEMENT</span></span><span class="doge-ticker-separator">◆</span></div><div class="doge-ticker-group" aria-hidden="true"><span class="doge-ticker-item"><img class="doge-ticker-coin" src="https://assets.coingecko.com/coins/images/5/large/dogecoin.png" alt=""><span class="doge-ticker-label">DOGECOIN</span></span><span class="doge-ticker-separator">◆</span><span class="doge-ticker-item"><span class="doge-ticker-label">DOGE / USD</span><strong class="doge-ticker-price" data-doge-price>Loading…</strong></span><span class="doge-ticker-item"><span class="doge-ticker-label">24H</span><strong class="doge-ticker-change" data-doge-change>--</strong></span><span class="doge-ticker-item"><span class="doge-ticker-arrow" data-doge-arrow>↗</span><span class="doge-ticker-label" data-doge-status>LIVE MARKET MOVEMENT</span></span><span class="doge-ticker-separator">◆</span></div></div></div>
 <header class="site-header">
