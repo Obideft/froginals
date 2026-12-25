@@ -31,22 +31,23 @@ main{width:min(1220px,calc(100% - 32px));margin:30px auto 70px}.intro{display:fl
 <div class="import-card"><div><h2>03 · Visual ad events</h2><p>Import a GA4 Explore CSV with event name, ad placement, article path, ad image and event count.</p></div><input id="adFile" type="file" accept=".csv,text/csv" aria-label="Import visual ad events CSV"></div>
 </section>
 <div class="kpis">
-<div class="kpi"><span>ARTICLES TRACKED</span><strong id="kArticles">4</strong><small>Coffee Journal + Swamp Side Quests</small></div>
-<div class="kpi"><span>SITE VIEWS</span><strong id="kImpressions">350</strong><small>GA4 · last 30 days</small></div>
-<div class="kpi"><span>ACTIVE USERS</span><strong id="kClicks">25</strong><small>GA4 · last 30 days</small></div>
-<div class="kpi"><span>SESSIONS</span><strong id="kViews">113</strong><small>GA4 · last 30 days</small></div>
+<div class="kpi"><span>PURCHASES / REVENUE</span><strong id="kPurchases">0 / $0</strong><small>GA4 purchase events · last 30 days</small></div>
+<div class="kpi"><span>SITE PAGE VIEWS</span><strong id="kImpressions">366</strong><small>GA4 · last 30 days · checked Dec 25</small></div>
+<div class="kpi"><span>ACTIVE USERS</span><strong id="kClicks">25</strong><small>GA4 · last 30 days · site total</small></div>
+<div class="kpi"><span>SESSIONS</span><strong id="kViews">114</strong><small>GA4 · last 30 days · site total</small></div>
 </div>
-<div class="notice"><strong>Connected GA4 snapshot · December 21, 2026:</strong> 350 site views, 25 active users and 113 sessions over the last 30 days. The four article URLs returned no page rows in this period, so their article-level GA4 activity currently reads as zero. GA4 also reported 0 transactions and $0 tracked revenue in this window; this reflects recorded analytics events, not necessarily store order records. Search Console is not connected to Windsor.ai yet; use the CSV import below for query, impression and click data. This is a dated snapshot, not a live-refreshing dashboard feed.</div>
+<div class="notice"><strong>Verified GA4 snapshot · December 25, 2026:</strong> 366 site page views, 25 active users and 114 sessions over the last 30 days. GA4 returned page rows for <code>/</code>, <code>/index.html</code>, <code>/buy.html</code>, <code>/shop.html</code> and <code>/product.html</code> — none of the four journal articles. Their article views are therefore shown as confirmed zero for this 30-day check. GA4 recorded 0 purchase transactions and $0 revenue; this means no purchase events were recorded, not that store orders have been independently checked. Search Console is not connected to the current Windsor account, so keyword metrics remain unavailable until a Search Console export is imported. This is a dated connector snapshot, not an automatic live feed.</div>
 <section class="panel"><div class="panel-head"><div><h2>Article leaderboard</h2><div class="hint">One row per published article · 0* means no GA4 page row in the last 30 days</div></div><button class="btn alt" id="resetBtn" type="button">Reset imports</button></div>
 <div class="table-wrap"><table><thead><tr><th>Article</th><th>Views</th><th>Avg. engaged time</th><th>Impressions</th><th>Clicks</th><th>CTR</th><th>Avg. position</th><th>Top search keywords</th></tr></thead><tbody id="articleRows"><tr><td colspan="8" class="empty">GA4 checked all four article paths: no page rows were returned in the last 30 days. Import a fresh GA4 CSV to replace this snapshot. Search Console metrics remain blank until a report is imported. No article traffic is fabricated.</td></tr></tbody></table></div>
 </section>
 <section class="panel"><div class="panel-head"><div><h2>Visual ad performance</h2><div class="hint">Mug creative · placement-level impressions, clicks and click-through rate</div></div><span class="pill">MUG CAMPAIGN</span></div>
-<div id="adPlacements" class="table-wrap"><div class="empty">Import a GA4 event export to see actual ad impressions and clicks. All four articles now send placement and mug-click events to the GTM data layer. GA4 will begin showing new event activity after visitors interact with the placements.</div></div>
-<div class="notice"><strong>Tracking setup:</strong> In Google Tag Manager, create Custom Event triggers for <code>ad_impression</code>, <code>ad_click</code> and <code>mug_cta_click</code>. Send them to GA4 as events and register <code>ad_placement</code>, <code>ad_image</code> and <code>article_path</code> as event-scoped custom dimensions. For this panel, export an Explore report with Event name, Ad placement, Article path, Ad image and Event count.</div></section>
+<div id="adPlacements" class="table-wrap"><div class="empty">No <code>ad_impression</code>, <code>ad_click</code> or <code>mug_cta_click</code> events were found in GA4 for the last 30 days. The article pages push these events into the GTM data layer, but GTM still needs matching triggers and GA4 Event tags before they appear here. Import an Explore CSV after those tags are published.</div></div>
+<div class="notice"><strong>Required GTM setup:</strong> Create three Custom Event triggers named exactly <code>ad_impression</code>, <code>ad_click</code> and <code>mug_cta_click</code>. Attach a GA4 Event tag to each trigger, pass through <code>ad_placement</code>, <code>ad_image</code>, <code>article_path</code> and <code>destination_url</code>, then publish the GTM container. In GA4, register <code>ad_placement</code>, <code>ad_image</code> and <code>article_path</code> as event-scoped custom dimensions. Mark <code>mug_cta_click</code> and <code>purchase</code> as key events. The page-side dataLayer pushes already exist; this missing GTM-to-GA4 bridge is why those custom events are absent from the report.</section>
+<section class="panel"><div class="panel-head"><div><h2>Mug conversion playbook</h2><div class="hint">Practical content improvements to turn relevant readers into mug shoppers</div></div><span class="pill">PRIMARY GOAL · MUG SALES</span></div><div class="table-wrap"><table style="min-width:680px"><thead><tr><th>Article</th><th>Content improvement</th><th>Conversion action</th></tr></thead><tbody><tr><td><strong>10 Things You Should NEVER Do When You Wake Up</strong></td><td>Make the coffee angle immediately useful: add a short morning-coffee routine, a clear brew tip and a natural mug-in-use image.</td><td>Place one contextual mug CTA after the practical tips and one at the article end. Link to the mug price section.</td></tr><tr><td><strong>5 Simple Coffee Brewing Tips for a Better Cup</strong></td><td>Add measurable brew guidance (coffee-to-water ratio, grind, water temperature and freshness) plus a concise FAQ.</td><td>Show the mug as the natural companion to the brewing ritual. Use a clear offer, current price and shipping details beside the CTA.</td></tr><tr><td><strong>10 Things You Should NEVER Teach Your Frog</strong></td><td>Keep the playful frog story useful and entertaining; avoid interrupting the reading flow with hard-sell blocks.</td><td>Use a subtle parent-facing mug link after the story, clearly separate from child-directed content.</td></tr><tr><td><strong>The Frog Princess of the Birthday Party!</strong></td><td>Add a printable party checklist, simple activity ideas and a short parent note to increase usefulness and search intent match.</td><td>Keep the mug as an optional family/parent gift suggestion near the end, not inside the children’s activity instructions.</td></tr></tbody></table></div><div class="notice"><strong>Conversion rule:</strong> use one consistent destination for readers who want details — <a href="https://froginals-nu.vercel.app/x7k9m2qv.html#prices" target="_blank" rel="noopener">the mug price section</a> — and a separate direct-buy link for visitors already ready to purchase. Make the live price, shipping terms and product photo visible before asking for the click. Do not count a CTA click as a sale; measure the purchase event separately.</div></section>
 <section class="panel"><div class="panel-head"><div><h2>Search opportunities</h2><div class="hint">Queries with visibility but room to improve click-through or ranking</div></div></div><div id="opportunities" class="empty">Import a Search Console query export to discover opportunities.</div></section>
 <div class="notice"><strong>Campaign destination:</strong> The main objective is to turn Coffee Journal readers into mug shoppers. <a href="https://froginals-nu.vercel.app/x7k9m2qv.html#prices" target="_blank" rel="noopener">Open the mug landing page and prices ↗</a>. Use this as the destination for relevant article CTAs. This dashboard currently measures article views and search performance from CSV exports; mug clicks and purchases need dedicated GA4 events to appear as conversion metrics.</div>\n<div class="notice"><strong>How to export:</strong> In GA4, open Reports → Engagement → Pages and screens, choose the date range, then export CSV. In Search Console, open Performance → Search results, select Queries and export CSV with the Page dimension included (use the Pages view if needed, or export query + page rows). Upload both files above. Files are processed locally in this browser; they are not sent to a server.</div>
 <div class="actions"><a class="btn" href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener">Open Google Analytics</a><a class="btn" href="https://search.google.com/search-console" target="_blank" rel="noopener">Open Search Console</a></div>
-<div class="footer">FROGINALS ARTICLE HQ · PRIVATE WORKSPACE · DATA PROVIDED BY YOUR EXPORTS</div>
+<div class="footer">FROGINALS ARTICLE HQ · GA4 SNAPSHOT VERIFIED DEC 25, 2026 · SEARCH CONSOLE DATA VIA EXPORT</div>
 </main>
 <script>
 const articles=[
@@ -57,7 +58,14 @@ const articles=[
 ];
 const mugLanding="/x7k9m2qv.html#prices";
 const placements=[{id:"article_inline_top",label:"In-article · upper",image:"images/mug.png"},{id:"article_inline_bottom",label:"In-article · lower",image:"images/mug.png"},{id:"article_sidebar",label:"Sidebar · 300px slot",image:"images/mug.png"},{id:"mug_promo_cta",label:"Mug section CTA",image:"images/mug.png"}];
-let gaRows=[],gscRows=[],adRows=[],guidedImport=false;
+const gaSnapshotRows=[
+ {"Page path":"/index.html","Views":"151","Active users":"3","Average engagement time per active user":"786"},
+ {"Page path":"/","Views":"189","Active users":"20","Average engagement time per active user":"108.75"},
+ {"Page path":"/buy.html","Views":"10","Active users":"1","Average engagement time per active user":"58"},
+ {"Page path":"/shop.html","Views":"14","Active users":"3","Average engagement time per active user":"14.6667"},
+ {"Page path":"/product.html","Views":"2","Active users":"2","Average engagement time per active user":"4"}
+];
+let gaRows=gaSnapshotRows.slice(),gscRows=[],adRows=[],guidedImport=false;
 const norm=s=>String(s??"").trim().toLowerCase().replace(/[^a-z0-9]+/g,"");
 function parseCSV(source){
  const rows=[];let row=[],cell="",quoted=false;
@@ -116,12 +124,13 @@ function render(){
   return '<tr><td><div class="article-title"><a href="'+article.path+'">'+escapeHTML(article.title)+'</a></div><span class="article-path">'+article.path+'</span></td><td class="metric">'+(gaRows.length?fmt(g.views||0):"0*")+'</td><td class="metric">'+(g.timeN?duration(g.time/g.timeN):"—")+'</td><td class="metric">'+(s.impressions?fmt(s.impressions):"—")+'</td><td class="metric">'+(s.clicks?fmt(s.clicks):"—")+'</td><td class="metric">'+(s.impressions?ctr.toFixed(1)+"%":"—")+'</td><td class="metric">'+(s.positionN?(s.positionSum/s.positionN).toFixed(1):"—")+'</td><td><div class="keywords">'+(top||'<span class="muted">No query rows</span>')+'</div></td></tr>';
  }).join("");
  document.getElementById("kArticles").textContent=articles.length;
- document.getElementById("kImpressions").textContent="350";
+ document.getElementById("kImpressions").textContent="366";
  document.getElementById("kClicks").textContent="25";
- document.getElementById("kViews").textContent="113";
+ document.getElementById("kViews").textContent="114";
+ document.getElementById("kPurchases").textContent="0 / $0";
  renderAds();
  const status=[];if(gaRows.length)status.push("GA4 imported");if(gscRows.length)status.push("Search Console imported");if(adRows.length)status.push("Ad events imported");
- document.getElementById("dataStatus").textContent=status.length?status.join(" · "):"GA4 snapshot · Dec 21, 2026";
+ document.getElementById("dataStatus").textContent=status.length?status.join(" · "):"GA4 verified · Dec 25, 2026 · GSC export needed";
  const opportunities=[];
  for(const article of articles){
   for(const row of gscRows){
@@ -165,7 +174,7 @@ document.getElementById("importAllBtn").addEventListener("click",()=>{guidedImpo
 document.getElementById("gaFile").addEventListener("change",event=>loadFile(event.target,"ga"));
 document.getElementById("gscFile").addEventListener("change",event=>loadFile(event.target,"gsc"));
 document.getElementById("adFile").addEventListener("change",event=>loadFile(event.target,"ad"));
-document.getElementById("resetBtn").addEventListener("click",()=>{gaRows=[];gscRows=[];adRows=[];document.getElementById("gaFile").value="";document.getElementById("gscFile").value="";document.getElementById("adFile").value="";render();renderAds();});
+document.getElementById("resetBtn").addEventListener("click",()=>{gaRows=gaSnapshotRows.slice();gscRows=[];adRows=[];document.getElementById("gaFile").value="";document.getElementById("gscFile").value="";document.getElementById("adFile").value="";render();renderAds();});
 render();renderAds();
 </script>
 </body>
