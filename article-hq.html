@@ -53,9 +53,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 <section class="panel"><div class="panel-head"><div><h2>Visual ad performance</h2><div class="hint">Mug creative · placement-level impressions, clicks and click-through rate</div></div><span class="pill">MUG CAMPAIGN</span></div>
 <div id="adPlacements" class="table-wrap"><div class="empty">Import a GA4 event export to see actual ad impressions and clicks. All four articles now send placement and mug-click events to the GTM data layer. GA4 will begin showing new event activity after visitors interact with the placements.</div></div>
-<div class="notice"><strong>Tracking setup:</strong> In Google Tag Manager, create Custom Event triggers for <code>ad_impression</code>, <code>ad_click</code> and <code>mug_cta_click</code>. Send them to GA4 as events and register <code>ad_placement</code>, <code>ad_image</code> and <code>article_path</code> as event-scoped custom dimensions. For this panel, export an Explore report with Event name, Ad placement, Article path, Ad image and Event count.</div></section>
+<div class="notice"><strong>Tracking status:</strong> GTM is configured and published for <code>ad_impression</code>, <code>ad_click</code> and <code>mug_cta_click</code>. GA4 event data can take time to appear. Search Console keyword metrics remain a separate CSV import because this Windsor connection currently reads GA4 only.</div></section>
 <section class="panel"><div class="panel-head"><div><h2>Search opportunities</h2><div class="hint">Queries with visibility but room to improve click-through or ranking</div></div></div><div id="opportunities" class="empty">Import a Search Console query export to discover opportunities.</div></section>
-<div class="notice"><strong>Campaign destination:</strong> The main objective is to turn Coffee Journal readers into mug shoppers. <a href="https://froginals-nu.vercel.app/x7k9m2qv.html#prices" target="_blank" rel="noopener">Open the mug landing page and prices ↗</a>. Use this as the destination for relevant article CTAs. This dashboard currently measures article views and search performance from CSV exports; mug clicks and purchases need dedicated GA4 events to appear as conversion metrics.</div>\n<div class="notice"><strong>How to export:</strong> In GA4, open Reports → Engagement → Pages and screens, choose the date range, then export CSV. In Search Console, open Performance → Search results, select Queries and export CSV with the Page dimension included (use the Pages view if needed, or export query + page rows). Upload both files above. Files are processed locally in this browser; they are not sent to a server.</div>
+<div class="notice"><strong>Campaign destination:</strong> The main objective is to turn Coffee Journal readers into mug shoppers. <a href="https://froginals-nu.vercel.app/x7k9m2qv.html#prices" target="_blank" rel="noopener">Open the mug landing page and prices ↗</a>. Use this as the destination for relevant article CTAs. This dashboard currently measures article views and search performance from CSV exports; mug clicks and purchases need dedicated GA4 events to appear as conversion metrics.</div>
+<div class="notice"><strong>How to export:</strong> In GA4, open Reports → Engagement → Pages and screens, choose the date range, then export CSV. In Search Console, open Performance → Search results, select Queries and export CSV with the Page dimension included (use the Pages view if needed, or export query + page rows). Upload both files above. Files are processed locally in this browser; they are not sent to a server.</div>
 <div class="actions"><a class="btn" href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener">Open Google Analytics</a><a class="btn" href="https://search.google.com/search-console" target="_blank" rel="noopener">Open Search Console</a></div>
 <div class="footer">FROGINALS ARTICLE HQ · PRIVATE WORKSPACE · DATA PROVIDED BY YOUR EXPORTS</div>
 </main>
@@ -68,7 +69,8 @@ const articles=[
 ];
 const mugLanding="/x7k9m2qv.html#prices";
 const placements=[{id:"article_inline_top",label:"In-article · upper",image:"images/mug.png"},{id:"article_inline_bottom",label:"In-article · lower",image:"images/mug.png"},{id:"article_sidebar",label:"Sidebar · 300px slot",image:"images/mug.png"},{id:"mug_promo_cta",label:"Mug section CTA",image:"images/mug.png"}];
-let gaRows=[],gscRows=[],adRows=[],guidedImport=false;\nlet liveSummary=null,livePages=[],liveAnalyticsError="";
+let gaRows=[],gscRows=[],adRows=[],guidedImport=false;
+let liveSummary=null,livePages=[],liveAnalyticsError="";
 const norm=s=>String(s??"").trim().toLowerCase().replace(/[^a-z0-9]+/g,"");
 function parseCSV(source){
  const rows=[];let row=[],cell="",quoted=false;
@@ -77,7 +79,9 @@ function parseCSV(source){
   if(ch==='"'&&source[i+1]==='"'&&quoted){cell+='"';i++;}
   else if(ch==='"'){quoted=!quoted;}
   else if(ch===","&&!quoted){row.push(cell);cell="";}
-  else if((ch==="\n"||ch==="\r")&&!quoted){if(ch==="\r"&&source[i+1]==="\n")i++;row.push(cell);if(row.some(v=>v.trim()))rows.push(row);row=[];cell="";}
+  else if((ch==="
+"||ch==="\r")&&!quoted){if(ch==="\r"&&source[i+1]==="
+")i++;row.push(cell);if(row.some(v=>v.trim()))rows.push(row);row=[];cell="";}
   else{cell+=ch;}
  }
  row.push(cell);if(row.some(v=>v.trim()))rows.push(row);
@@ -127,9 +131,9 @@ function render(){
   return '<tr><td><div class="article-title"><a href="'+article.path+'">'+escapeHTML(article.title)+'</a></div><span class="article-path">'+article.path+'</span></td><td class="metric">'+(gaRows.length?fmt(g.views||0):"0*")+'</td><td class="metric">'+(g.timeN?duration(g.time/g.timeN):"—")+'</td><td class="metric">'+(s.impressions?fmt(s.impressions):"—")+'</td><td class="metric">'+(s.clicks?fmt(s.clicks):"—")+'</td><td class="metric">'+(s.impressions?ctr.toFixed(1)+"%":"—")+'</td><td class="metric">'+(s.positionN?(s.positionSum/s.positionN).toFixed(1):"—")+'</td><td><div class="keywords">'+(top||'<span class="muted">No query rows</span>')+'</div></td></tr>';
  }).join("");
  document.getElementById("kArticles").textContent=articles.length;
- document.getElementById("kImpressions").textContent="350";
- document.getElementById("kClicks").textContent="25";
- document.getElementById("kViews").textContent="113";
+ document.getElementById("kImpressions").textContent=liveSummary?fmt(liveSummary.views):"—";
+ document.getElementById("kClicks").textContent=liveSummary?fmt(liveSummary.activeUsers):"—";
+ document.getElementById("kViews").textContent=liveSummary?fmt(liveSummary.sessions):"—";
  renderAds();
  const status=[];if(gaRows.length)status.push("GA4 imported");if(gscRows.length)status.push("Search Console imported");if(adRows.length)status.push("Ad events imported");
  document.getElementById("dataStatus").textContent=liveAnalyticsError?"Live GA4 error · "+liveAnalyticsError:(liveSummary?"Live GA4 · refreshed "+new Date(liveSummary.fetchedAt).toLocaleTimeString():(status.length?status.join(" · "):"Connecting to Windsor.ai…"));
@@ -197,6 +201,7 @@ document.getElementById("gscFile").addEventListener("change",event=>loadFile(eve
 document.getElementById("adFile").addEventListener("change",event=>loadFile(event.target,"ad"));
 document.getElementById("resetBtn").addEventListener("click",()=>{gaRows=livePages.map(row=>({"unified_page_path_screen":row.unified_page_path_screen||"","Page path":row.unified_page_path_screen||"","Views":row.screen_page_views||0,"Average engagement time":row.average_engagement_time||0}));gscRows=[];adRows=[];document.getElementById("gaFile").value="";document.getElementById("gscFile").value="";document.getElementById("adFile").value="";render();renderAds();});
 render();renderAds();
+loadLiveAnalytics();
 </script>
 </body>
 </html>
