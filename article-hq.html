@@ -117,13 +117,13 @@ function gscAggregate(){
 function render(){
  const ga=gaAggregate(),gsc=gscAggregate();let totalViews=0,totalImpressions=0,totalClicks=0;
  document.getElementById("articleRows").innerHTML=articles.map(article=>{
-  const g=ga[article.path]||{},s=gsc[article.path]||{};
+  const g=ga[article.path]||{},s=gsc[article.path]||{},hasSearchRow=!!gsc[article.path];
   totalViews+=g.views||0;totalImpressions+=s.impressions||0;totalClicks+=s.clicks||0;
   const ctr=s.impressions?100*s.clicks/s.impressions:0;
   const top=Object.entries(s.queries||{}).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([q])=>'<span class="keyword">'+escapeHTML(q)+'</span>').join("");
-  return '<tr><td><div class="article-title"><a href="'+article.path+'">'+escapeHTML(article.title)+'</a></div><span class="article-path">'+article.path+'</span></td><td class="metric">'+(gaRows.length?fmt(g.views||0):"0*")+'</td><td class="metric">'+(g.timeN?duration(g.time/g.timeN):"—")+'</td><td class="metric">'+(s.impressions?fmt(s.impressions):"—")+'</td><td class="metric">'+(s.clicks?fmt(s.clicks):"—")+'</td><td class="metric">'+(s.impressions?ctr.toFixed(1)+"%":"—")+'</td><td class="metric">'+(s.positionN?(s.positionSum/s.positionN).toFixed(1):"—")+'</td><td><div class="keywords">'+(top||'<span class="muted">No query rows</span>')+'</div></td></tr>';
+  return '<tr><td><div class="article-title"><a href="'+article.path+'">'+escapeHTML(article.title)+'</a></div><span class="article-path">'+article.path+'</span></td><td class="metric">'+(gaRows.length?fmt(g.views||0):"0*")+'</td><td class="metric">'+(g.timeN?duration(g.time/g.timeN):"—")+'</td><td class="metric">'+(hasSearchRow?fmt(s.impressions||0):"—")+'</td><td class="metric">'+(hasSearchRow?fmt(s.clicks||0):"—")+'</td><td class="metric">'+(hasSearchRow&&s.impressions?ctr.toFixed(1)+"%":"—")+'</td><td class="metric">'+(s.positionN?(s.positionSum/s.positionN).toFixed(1):"—")+'</td><td><div class="keywords">'+(top||'<span class="muted">No query rows</span>')+'</div></td></tr>';
  }).join("");
- document.getElementById("kArticles").textContent=articles.length;
+ const articleCount=document.getElementById("kArticles");if(articleCount)articleCount.textContent=articles.length;
  document.getElementById("kImpressions").textContent="366";
  document.getElementById("kClicks").textContent="25";
  document.getElementById("kViews").textContent="114";
