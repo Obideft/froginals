@@ -99,9 +99,57 @@ async function status(req, res) {
   }
 }
 
+
+async function analytics(req, res) {
+  const apiKey = process.env.WINDSOR_API_KEY;
+  if (!apiKey) return send(res, 500, { error: 'WINDSOR_API_KEY is not configured in Vercel.' });
+  res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
+
+  async function query(fields) {
+    const url = new URL('https://connectors.windsor.ai/googleanalytics4');
+    url.searchParams.set('api_key', apiKey);
+    url.searchParams.set('fields', fields.join(','));
+    url.searchParams.set('date_preset', 'last_30d');
+    url.searchParams.set('select_accounts', '562565149');
+    url.searchParams.set('_renderer', 'json');
+    const response = await fetch(url.toString(), { headers: { 'User-Agent': 'Windsor/1.0' }, signal: AbortSignal.timeout(20000) });
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok || body.error) {
+      console.error('Windsor GA4 request failed:', response.status, body.error || 'unknown error');
+      throw new Error('Windsor.ai returned HTTP ' + response.status);
+    }
+    return Array.isArray(body.data) ? body.data : [];
+  }
+
+  try {
+    const [overviewRows, pageRows, eventRows] = await Promise.all([
+      query(['screen_page_views', 'active_users', 'sessions', 'engaged_sessions']),
+      query(['unified_page_path_screen', 'screen_page_views', 'active_users', 'sessions', 'average_engagement_time']),
+      query(['event_name', 'event_count', 'unified_page_path_screen'])
+    ]);
+    const sum = (rows, field) => rows.reduce((total, row) => total + (Number(row[field]) || 0), 0);
+    return send(res, 200, {
+      source: 'Windsor.ai · Google Analytics 4',
+      dateRange: 'last_30d',
+      fetchedAt: new Date().toISOString(),
+      overview: {
+        views: sum(overviewRows, 'screen_page_views'),
+        activeUsers: sum(overviewRows, 'active_users'),
+        sessions: sum(overviewRows, 'sessions'),
+        engagedSessions: sum(overviewRows, 'engaged_sessions')
+      },
+      pages: pageRows,
+      events: eventRows
+    });
+  } catch (error) {
+    console.error('Article HQ analytics error:', error.message);
+    return send(res, 502, { error: 'Could not load live GA4 data from Windsor.ai.', detail: error.message });
+  }
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') { res.setHeader('Allow', 'GET'); return send(res, 405, { success: false, error: 'Method not allowed.' }); }
-  if (req.query && req.query.code !== undefined) return callback(req, res);
+  if ((req.query && req.query.action) === 'analytics') { if (req.method !== 'GET') { res.setHeader('Allow', 'GET'); return send(res, 405, { error: 'Use GET.' }); } return analytics(req, res); }\n  if (req.query && req.query.code !== undefined) return callback(req, res);
   if ((req.query && req.query.action) === 'start') return start(req, res);
   return status(req, res);
 };
