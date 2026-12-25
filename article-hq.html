@@ -47,7 +47,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="kpi"><span>ACTIVE USERS</span><strong id="kClicks">25</strong><small>GA4 · last 30 days</small></div>
 <div class="kpi"><span>SESSIONS</span><strong id="kViews">113</strong><small>GA4 · last 30 days</small></div>
 </div>
-<div class="notice"><strong>Connected GA4 snapshot · December 21, 2026:</strong> 350 site views, 25 active users and 113 sessions over the last 30 days. The four article URLs returned no page rows in this period, so their article-level GA4 activity currently reads as zero. GA4 also reported 0 transactions and $0 tracked revenue in this window; this reflects recorded analytics events, not necessarily store order records. Search Console is not connected to Windsor.ai yet; use the CSV import below for query, impression and click data. This is a dated snapshot, not a live-refreshing dashboard feed.</div>
+<div class="notice"><strong>Live analytics connection:</strong> Article HQ now requests the latest 30-day GA4 report directly from Windsor.ai through a private Vercel API route. The Windsor API key stays server-side. Search Console query data is still imported separately by CSV; no search metrics are invented.</div>
 <section class="panel"><div class="panel-head"><div><h2>Article leaderboard</h2><div class="hint">One row per published article · 0* means no GA4 page row in the last 30 days</div></div><button class="btn alt" id="resetBtn" type="button">Reset imports</button></div>
 <div class="table-wrap"><table><thead><tr><th>Article</th><th>Views</th><th>Avg. engaged time</th><th>Impressions</th><th>Clicks</th><th>CTR</th><th>Avg. position</th><th>Top search keywords</th></tr></thead><tbody id="articleRows"><tr><td colspan="8" class="empty">GA4 checked all four article paths: no page rows were returned in the last 30 days. Import a fresh GA4 CSV to replace this snapshot. Search Console metrics remain blank until a report is imported. No article traffic is fabricated.</td></tr></tbody></table></div>
 </section>
@@ -68,7 +68,7 @@ const articles=[
 ];
 const mugLanding="/x7k9m2qv.html#prices";
 const placements=[{id:"article_inline_top",label:"In-article · upper",image:"images/mug.png"},{id:"article_inline_bottom",label:"In-article · lower",image:"images/mug.png"},{id:"article_sidebar",label:"Sidebar · 300px slot",image:"images/mug.png"},{id:"mug_promo_cta",label:"Mug section CTA",image:"images/mug.png"}];
-let gaRows=[],gscRows=[],adRows=[],guidedImport=false;
+let gaRows=[],gscRows=[],adRows=[],guidedImport=false;\nlet liveSummary=null,livePages=[],liveAnalyticsError="";
 const norm=s=>String(s??"").trim().toLowerCase().replace(/[^a-z0-9]+/g,"");
 function parseCSV(source){
  const rows=[];let row=[],cell="",quoted=false;
@@ -95,7 +95,7 @@ function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&a
 function gaAggregate(){
  const map={};
  for(const row of gaRows){
-  const a=matchArticle(pick(row,["Page path and screen class","Page path","Landing page","Page path + query string and screen class"]));
+  const a=matchArticle(pick(row,["Page path and screen class","Page path","Landing page","Page path + query string and screen class","unified_page_path_screen"]));
   if(!a)continue;
   const key=a.path;if(!map[key])map[key]={views:0,time:0,timeN:0};
   map[key].views+=num(pick(row,["Views","Screen page views"]));
@@ -132,7 +132,7 @@ function render(){
  document.getElementById("kViews").textContent="113";
  renderAds();
  const status=[];if(gaRows.length)status.push("GA4 imported");if(gscRows.length)status.push("Search Console imported");if(adRows.length)status.push("Ad events imported");
- document.getElementById("dataStatus").textContent=status.length?status.join(" · "):"GA4 snapshot · Dec 21, 2026";
+ document.getElementById("dataStatus").textContent=liveAnalyticsError?"Live GA4 error · "+liveAnalyticsError:(liveSummary?"Live GA4 · refreshed "+new Date(liveSummary.fetchedAt).toLocaleTimeString():(status.length?status.join(" · "):"Connecting to Windsor.ai…"));
  const opportunities=[];
  for(const article of articles){
   for(const row of gscRows){
@@ -143,6 +143,25 @@ function render(){
  }
  opportunities.sort((a,b)=>b.impressions-a.impressions);
  document.getElementById("opportunities").innerHTML=opportunities.length?'<div class="table-wrap"><table style="min-width:560px"><thead><tr><th>Search query</th><th>Article</th><th>Impressions</th><th>Clicks</th><th>Position</th><th>Suggested focus</th></tr></thead><tbody>'+opportunities.slice(0,12).map(o=>'<tr><td><strong>'+escapeHTML(o.query)+'</strong></td><td>'+escapeHTML(o.title)+'</td><td>'+fmt(o.impressions)+'</td><td>'+fmt(o.clicks)+'</td><td>'+o.position.toFixed(1)+'</td><td>'+(o.clicks===0?"Improve title / snippet":o.position>=4?"Strengthen content":"Monitor")+'</td></tr>').join("")+'</tbody></table></div>':(gscRows.length?"No clear opportunities yet in these rows.":"Import a Search Console query export to discover opportunities.");
+}
+async function loadLiveAnalytics(){
+ try{
+  const response=await fetch("/api/article-analytics",{cache:"no-store"});
+  const payload=await response.json();
+  if(!response.ok)throw new Error(payload.error||"HTTP "+response.status);
+  liveSummary={...payload.overview,fetchedAt:payload.fetchedAt};
+  livePages=Array.isArray(payload.pages)?payload.pages:[];
+  gaRows=livePages.map(row=>({
+   "unified_page_path_screen":row.unified_page_path_screen||"",
+   "Page path":row.unified_page_path_screen||"",
+   "Views":row.screen_page_views||0,
+   "Average engagement time":row.average_engagement_time||0
+  }));
+  liveAnalyticsError="";
+ }catch(error){
+  liveAnalyticsError=error.message||"Could not connect";
+ }
+ render();
 }
 function renderAds(){
  const stats={};
@@ -176,7 +195,7 @@ document.getElementById("importAllBtn").addEventListener("click",()=>{guidedImpo
 document.getElementById("gaFile").addEventListener("change",event=>loadFile(event.target,"ga"));
 document.getElementById("gscFile").addEventListener("change",event=>loadFile(event.target,"gsc"));
 document.getElementById("adFile").addEventListener("change",event=>loadFile(event.target,"ad"));
-document.getElementById("resetBtn").addEventListener("click",()=>{gaRows=[];gscRows=[];adRows=[];document.getElementById("gaFile").value="";document.getElementById("gscFile").value="";document.getElementById("adFile").value="";render();renderAds();});
+document.getElementById("resetBtn").addEventListener("click",()=>{gaRows=livePages.map(row=>({"unified_page_path_screen":row.unified_page_path_screen||"","Page path":row.unified_page_path_screen||"","Views":row.screen_page_views||0,"Average engagement time":row.average_engagement_time||0}));gscRows=[];adRows=[];document.getElementById("gaFile").value="";document.getElementById("gscFile").value="";document.getElementById("adFile").value="";render();renderAds();});
 render();renderAds();
 </script>
 </body>
