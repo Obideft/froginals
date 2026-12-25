@@ -52,10 +52,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="table-wrap"><table><thead><tr><th>Article</th><th>Views</th><th>Avg. engaged time</th><th>Impressions</th><th>Clicks</th><th>CTR</th><th>Avg. position</th><th>Top search keywords</th></tr></thead><tbody id="articleRows"><tr><td colspan="8" class="empty">GA4 checked all four article paths: no page rows were returned in the last 30 days. Import a fresh GA4 CSV to replace this snapshot. Search Console metrics remain blank until a report is imported. No article traffic is fabricated.</td></tr></tbody></table></div>
 </section>
 <section class="panel"><div class="panel-head"><div><h2>Visual ad performance</h2><div class="hint">Mug creative · placement-level impressions, clicks and click-through rate</div></div><span class="pill">MUG CAMPAIGN</span></div>
-<div id="adPlacements" class="table-wrap"><div class="empty">Import a GA4 event export to see actual ad impressions and clicks. All four articles now send placement and mug-click events to the GTM data layer. GA4 will begin showing new event activity after visitors interact with the placements.</div></div>
+<div id="adPlacements" class="table-wrap"><div class="empty">Import a GA4 event export to see actual ad impressions and clicks. Live GA4 event counts load automatically from Windsor when processed. Placement-level reporting requires GA4 custom dimensions for ad_placement and related event parameters.</div></div>
 <div class="notice"><strong>Tracking status:</strong> GTM is configured and published for <code>ad_impression</code>, <code>ad_click</code> and <code>mug_cta_click</code>. GA4 event data can take time to appear. Search Console keyword metrics remain a separate CSV import because this Windsor connection currently reads GA4 only.</div></section>
 <section class="panel"><div class="panel-head"><div><h2>Search opportunities</h2><div class="hint">Queries with visibility but room to improve click-through or ranking</div></div></div><div id="opportunities" class="empty">Import a Search Console query export to discover opportunities.</div></section>
-<div class="notice"><strong>Campaign destination:</strong> The main objective is to turn Coffee Journal readers into mug shoppers. <a href="https://froginals-nu.vercel.app/x7k9m2qv.html#prices" target="_blank" rel="noopener">Open the mug landing page and prices ↗</a>. Use this as the destination for relevant article CTAs. This dashboard currently measures article views and search performance from CSV exports; mug clicks and purchases need dedicated GA4 events to appear as conversion metrics.</div>
+<div class="notice"><strong>Campaign destination:</strong> The main objective is to turn Coffee Journal readers into mug shoppers. <a href="https://froginals-nu.vercel.app/x7k9m2qv.html#prices" target="_blank" rel="noopener">Open the mug landing page and prices ↗</a>. Use this as the destination for relevant article CTAs. Article views and custom event counts load from live GA4 via Windsor. Search Console keyword metrics remain a separate CSV import. Purchases require a purchase event to be configured and received.</div>
 <div class="notice"><strong>How to export:</strong> In GA4, open Reports → Engagement → Pages and screens, choose the date range, then export CSV. In Search Console, open Performance → Search results, select Queries and export CSV with the Page dimension included (use the Pages view if needed, or export query + page rows). Upload both files above. Files are processed locally in this browser; they are not sent to a server.</div>
 <div class="actions"><a class="btn" href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener">Open Google Analytics</a><a class="btn" href="https://search.google.com/search-console" target="_blank" rel="noopener">Open Search Console</a></div>
 <div class="footer">FROGINALS ARTICLE HQ · PRIVATE WORKSPACE · DATA PROVIDED BY YOUR EXPORTS</div>
@@ -70,7 +70,7 @@ const articles=[
 const mugLanding="/x7k9m2qv.html#prices";
 const placements=[{id:"article_inline_top",label:"In-article · upper",image:"images/mug.png"},{id:"article_inline_bottom",label:"In-article · lower",image:"images/mug.png"},{id:"article_sidebar",label:"Sidebar · 300px slot",image:"images/mug.png"},{id:"mug_promo_cta",label:"Mug section CTA",image:"images/mug.png"}];
 let gaRows=[],gscRows=[],adRows=[],guidedImport=false;
-let liveSummary=null,livePages=[],liveAnalyticsError="";
+let liveSummary=null,livePages=[],liveEvents=[],liveAnalyticsError="";
 const norm=s=>String(s??"").trim().toLowerCase().replace(/[^a-z0-9]+/g,"");
 function parseCSV(source){
  const rows=[];let row=[],cell="",quoted=false;
@@ -155,6 +155,7 @@ async function loadLiveAnalytics(){
   if(!response.ok)throw new Error(payload.error||"HTTP "+response.status);
   liveSummary={...payload.overview,fetchedAt:payload.fetchedAt};
   livePages=Array.isArray(payload.pages)?payload.pages:[];
+liveEvents=Array.isArray(payload.events)?payload.events:[];
   gaRows=livePages.map(row=>({
    "unified_page_path_screen":row.unified_page_path_screen||"",
    "Page path":row.unified_page_path_screen||"",
@@ -168,6 +169,29 @@ async function loadLiveAnalytics(){
  render();
 }
 function renderAds(){
+ const liveCustom=liveEvents.filter(row=>["ad_impression","ad_click","mug_cta_click"].includes(String(row.event_name||"").toLowerCase()));
+ if(liveCustom.length){
+  const totals={"ad_impression":0,"ad_click":0,"mug_cta_click":0};
+  const byArticle={};
+  for(const article of articles)byArticle[article.path]={ad_impression:0,ad_click:0,mug_cta_click:0};
+  for(const row of liveCustom){
+   const event=String(row.event_name||"").toLowerCase(),path=pathOf(row.unified_page_path_screen||"");
+   const count=num(row.event_count);
+   totals[event]=(totals[event]||0)+count;
+   const article=matchArticle(path);
+   if(article)byArticle[article.path][event]+=count;
+  }
+  document.getElementById("adPlacements").innerHTML=
+   '<div class="kpis" style="margin:0 0 14px;grid-template-columns:repeat(3,1fr)">'+
+   '<div class="kpi"><span>AD IMPRESSIONS</span><strong>'+fmt(totals.ad_impression)+'</strong><small>GA4 event count · last 30 days</small></div>'+
+   '<div class="kpi"><span>AD CLICKS</span><strong>'+fmt(totals.ad_click)+'</strong><small>GA4 event count · last 30 days</small></div>'+
+   '<div class="kpi"><span>MUG CTA CLICKS</span><strong>'+fmt(totals.mug_cta_click)+'</strong><small>GA4 event count · last 30 days</small></div></div>'+
+   '<div class="hint" style="margin:0 0 10px">Live Windsor / GA4 event counts. Article rows are attributed using the event page path. Placement-level breakdown requires these event parameters to be registered as GA4 custom dimensions.</div>'+
+   '<table style="min-width:650px"><thead><tr><th>Article</th><th>Ad impressions</th><th>Ad clicks</th><th>Mug CTA clicks</th></tr></thead><tbody>'+
+   articles.map(article=>{const x=byArticle[article.path];return '<tr><td><strong>'+escapeHTML(article.title)+'</strong><span class="article-path">'+article.path+'</span></td><td class="metric">'+fmt(x.ad_impression)+'</td><td class="metric">'+fmt(x.ad_click)+'</td><td class="metric">'+fmt(x.mug_cta_click)+'</td></tr>';}).join("")+
+   '</tbody></table>';
+  return;
+ }
  const stats={};
  for(const article of articles)for(const p of placements)stats[article.path+"|"+p.id]={impressions:0,clicks:0};
  for(const row of adRows){
@@ -182,7 +206,7 @@ function renderAds(){
   if(event==="ad_click"||event==="mug_cta_click")stats[key].clicks+=count;
  }
  const has=adRows.length>0;
- document.getElementById("adPlacements").innerHTML='<table style="min-width:760px"><thead><tr><th>Creative / placement</th><th>Article</th><th>Impressions</th><th>Clicks</th><th>CTR</th></tr></thead><tbody>'+articles.flatMap(article=>placements.map(p=>{const x=stats[article.path+"|"+p.id],ctr=x.impressions?100*x.clicks/x.impressions:0;return '<tr><td><div style="display:flex;align-items:center;gap:12px"><img src="'+p.image+'" alt="FROGINAL mug creative" style="width:76px;height:62px;object-fit:contain;background:#fff7ef;border:1px solid #eee;border-radius:7px"><div><strong>'+p.label+'</strong><span class="article-path">'+p.id+'</span></div></div></td><td>'+escapeHTML(article.title)+'</td><td class="metric">'+(has?fmt(x.impressions):"—")+'</td><td class="metric">'+(has?fmt(x.clicks):"—")+'</td><td class="metric">'+(has&&x.impressions?ctr.toFixed(2)+"%":"—")+'</td></tr>';})).join("")+'</tbody></table>';
+ document.getElementById("adPlacements").innerHTML=has?'<div class="hint">Showing imported CSV placement-level data.</div><table style="min-width:760px"><thead><tr><th>Creative / placement</th><th>Article</th><th>Impressions</th><th>Clicks</th><th>CTR</th></tr></thead><tbody>'+articles.flatMap(article=>placements.map(p=>{const x=stats[article.path+"|"+p.id],ctr=x.impressions?100*x.clicks/x.impressions:0;return '<tr><td><div style="display:flex;align-items:center;gap:12px"><img src="'+p.image+'" alt="FROGINAL mug creative" style="width:76px;height:62px;object-fit:contain;background:#fff7ef;border:1px solid #eee;border-radius:7px"><div><strong>'+p.label+'</strong><span class="article-path">'+p.id+'</span></div></div></td><td>'+escapeHTML(article.title)+'</td><td class="metric">'+fmt(x.impressions)+'</td><td class="metric">'+fmt(x.clicks)+'</td><td class="metric">'+(x.impressions?ctr.toFixed(2)+"%":"—")+'</td></tr>';})).join("")+'</tbody></table>':'<div class="empty">No custom ad events have appeared in the regular GA4 report yet. DebugView confirms the tags are firing; GA4 reporting can take longer to process. This panel will switch to live event counts automatically when Windsor returns them.</div>';
 }
 async function loadFile(input,type){
  const file=input.files&&input.files[0];if(!file){if(type==="ad")guidedImport=false;return;}
