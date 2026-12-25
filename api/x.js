@@ -149,7 +149,8 @@ async function analytics(req, res) {
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') { res.setHeader('Allow', 'GET'); return send(res, 405, { success: false, error: 'Method not allowed.' }); }
-  if ((req.query && req.query.action) === 'analytics') { if (req.method !== 'GET') { res.setHeader('Allow', 'GET'); return send(res, 405, { error: 'Use GET.' }); } return analytics(req, res); }\n  if (req.query && req.query.code !== undefined) return callback(req, res);
+  if ((req.query && req.query.action) === 'analytics') { if (req.method !== 'GET') { res.setHeader('Allow', 'GET'); return send(res, 405, { error: 'Use GET.' }); } return analytics(req, res); }
+  if (req.query && req.query.code !== undefined) return callback(req, res);
   if ((req.query && req.query.action) === 'start') return start(req, res);
   return status(req, res);
 };
