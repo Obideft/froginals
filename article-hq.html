@@ -146,7 +146,7 @@ function render(){
 }
 async function loadLiveAnalytics(){
  try{
-  const response=await fetch("/api/article-analytics",{cache:"no-store"});
+  const response=await fetch("/api/x?action=analytics",{cache:"no-store"});
   const payload=await response.json();
   if(!response.ok)throw new Error(payload.error||"HTTP "+response.status);
   liveSummary={...payload.overview,fetchedAt:payload.fetchedAt};
