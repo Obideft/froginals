@@ -868,4 +868,35 @@ const form=document.querySelector('#starter-form');if(form)form.addEventListener
 /* A shared campaign URL may contain #prices; always land visitors at the opening banner. */
 (()=>{if(location.hash==='#prices'){history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0);}})();
 </script>
+
+<script>
+/* FROGINALS mug CTA GA4 tracking */
+(()=> {
+  const checkoutUrl = 'buy.html?product_id=511204159';
+  const buttons = [...document.querySelectorAll('a[href]')].filter(a => {
+    try { return new URL(a.href, location.href).href.includes(checkoutUrl); }
+    catch (_) { return false; }
+  });
+  buttons.forEach(link => link.addEventListener('click', event => {
+    event.preventDefault();
+    let continued = false;
+    const continueToCheckout = () => {
+      if (continued) return;
+      continued = true;
+      window.location.href = link.href;
+    };
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'mug_cta_click',
+      cta_text: link.textContent.trim(),
+      page_path: location.pathname,
+      destination_url: link.href,
+      eventCallback: continueToCheckout,
+      eventTimeout: 700
+    });
+    setTimeout(continueToCheckout, 700);
+  }));
+})();
+</script>
+
 </body></html>
