@@ -65,7 +65,7 @@ const gaSnapshotRows=[
  {"Page path":"/shop.html","Views":"14","Active users":"3","Average engagement time per active user":"14.6667"},
  {"Page path":"/product.html","Views":"2","Active users":"2","Average engagement time per active user":"4"}
 ];
-let gaRows=gaSnapshotRows.slice(),gscRows=[],adRows=[],guidedImport=false;
+let gaRows=gaSnapshotRows.slice(),gscRows=[],adRows=[],guidedImport=false,gaCsvImported=false;
 const norm=s=>String(s??"").trim().toLowerCase().replace(/[^a-z0-9]+/g,"");
 function parseCSV(source){
  const rows=[];let row=[],cell="",quoted=false;
@@ -129,7 +129,7 @@ function render(){
  document.getElementById("kViews").textContent="114";
  document.getElementById("kPurchases").textContent="0 / $0";
  renderAds();
- const status=[];if(gaRows.length)status.push("GA4 imported");if(gscRows.length)status.push("Search Console imported");if(adRows.length)status.push("Ad events imported");
+ const status=[];if(gaCsvImported)status.push("GA4 CSV imported");if(gscRows.length)status.push("Search Console imported");if(adRows.length)status.push("Ad events imported");
  document.getElementById("dataStatus").textContent=status.length?status.join(" · "):"GA4 verified · Dec 25, 2026 · GSC export needed";
  const opportunities=[];
  for(const article of articles){
@@ -163,7 +163,7 @@ async function loadFile(input,type){
  const file=input.files&&input.files[0];if(!file){if(type==="ad")guidedImport=false;return;}
  try{
   const rows=parseCSV(await file.text());if(!rows.length)throw new Error("No CSV rows found.");
-  if(type==="ga")gaRows=rows;else if(type==="gsc")gscRows=rows;else adRows=rows;
+  if(type==="ga"){gaRows=rows;gaCsvImported=true;}else if(type==="gsc")gscRows=rows;else adRows=rows;
   render();
   if(type==="ga"&&guidedImport)document.getElementById("gscFile").click();
   else if(type==="gsc"&&guidedImport)document.getElementById("adFile").click();
@@ -174,7 +174,7 @@ document.getElementById("importAllBtn").addEventListener("click",()=>{guidedImpo
 document.getElementById("gaFile").addEventListener("change",event=>loadFile(event.target,"ga"));
 document.getElementById("gscFile").addEventListener("change",event=>loadFile(event.target,"gsc"));
 document.getElementById("adFile").addEventListener("change",event=>loadFile(event.target,"ad"));
-document.getElementById("resetBtn").addEventListener("click",()=>{gaRows=gaSnapshotRows.slice();gscRows=[];adRows=[];document.getElementById("gaFile").value="";document.getElementById("gscFile").value="";document.getElementById("adFile").value="";render();renderAds();});
+document.getElementById("resetBtn").addEventListener("click",()=>{gaRows=gaSnapshotRows.slice();gaCsvImported=false;gscRows=[];adRows=[];document.getElementById("gaFile").value="";document.getElementById("gscFile").value="";document.getElementById("adFile").value="";render();renderAds();});
 render();renderAds();
 </script>
 </body>
