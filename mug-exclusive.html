@@ -35,6 +35,7 @@ h1{font-size:clamp(30px,3.4vw,44px);line-height:1.12;letter-spacing:-1.4px;margi
 .cart-add:hover{background:#f06d00;transform:translateY(-2px);box-shadow:0 7px 0 #c85c00}
 .cart-add:active{transform:translateY(2px);box-shadow:0 2px 0 #c85c00}
 .trust{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;color:#888;font-size:11px;margin-top:17px}
+.holder-gate{margin:22px 0 18px;padding:17px;border:1px solid #f0dfcf;background:#fffaf5;border-radius:4px}.holder-kicker{font:8px/1.8 "Press Start 2P",monospace;color:#a65a1b}.holder-title{font-size:18px;font-weight:800;margin:9px 0 6px}.holder-copy{font-size:13px;line-height:1.55;color:#666;margin:0 0 12px}.holder-actions{display:flex;gap:9px;flex-wrap:wrap}.holder-btn{min-height:42px;padding:11px 13px;border:0;border-radius:2px;background:#171717;color:#fff;font:9px "Press Start 2P",monospace;cursor:pointer}.holder-link{display:inline-flex;align-items:center;color:#b85b0b;font-size:12px;font-weight:800;text-decoration:none;padding:10px 0}.holder-status{font-size:12px;line-height:1.5;color:#666;margin-top:10px;overflow-wrap:anywhere}.holder-status.good{color:#187444;font-weight:700}.holder-status.bad{color:#a43b25}.cart-add:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 5px 0 #c85c00}
 .checkout{display:none;border-top:1px solid var(--line);padding:64px 0 90px;max-width:760px;margin:0 auto}
 .checkout.open{display:block}
 .checkout h2{font-size:27px;margin:0 0 8px;letter-spacing:-.6px}
@@ -101,11 +102,18 @@ fbq('track', 'PageView');
  <h1 id="productName">FROGINAL DOG MUG</h1>
  <p class="description" id="productDescription">Your new everyday favourite. Official FROGINALS design, made to order.</p>
  <div class="price" id="price">Loading price…</div>
+ <div class="holder-gate" id="holderGate">
+  <div class="holder-kicker">FROGINAL HOLDER ACCESS</div>
+  <div class="holder-title">OWN A FROGINAL DOG NFT?</div>
+  <p class="holder-copy">Connect your Solana wallet. We will check the verified FROGINAL DOGS collection before unlocking this exclusive mug checkout.</p>
+  <div class="holder-actions"><button class="holder-btn" id="connectHolder" type="button">CONNECT PHANTOM WALLET</button><a class="holder-link" href="https://gravemint.io/mint/3678jb" target="_blank" rel="noopener noreferrer">GET YOUR FROGINAL DOG NFT ↗</a></div>
+  <div class="holder-status" id="holderStatus" role="status" aria-live="polite">NFT ownership verification required to buy this mug.</div>
+ </div>
  <div id="variantControls">
   <div class="field"><label for="variant">Choose your option</label><select id="variant"><option>Loading options…</option></select></div>
  </div>
  <div class="field"><label for="quantity">QUANTITY</label><select id="quantity"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
- <div class="cart-actions"><button class="cart-add" id="addToCartButton" type="button">BUY NOW</button></div>
+ <div class="cart-actions"><button class="cart-add" id="addToCartButton" type="button" disabled>VERIFY NFT TO UNLOCK</button></div>
  <div class="trust"><span>Secure PayPal checkout</span><span>·</span><span>Made to order</span><span>·</span><span>Worldwide delivery options</span></div>
 </div>
 </section>
@@ -139,6 +147,7 @@ const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const productId=params.get("product_id")||"511204159";
 let product=null,variants=[],rates=[],paypalPromise=null,paypalFor="",selectedVariantId="",activeCheckoutMeta=null,trackedPurchaseOrder="",lastViewedVariantId="";
+let holderWallet="",holderVerified=false,holderProvider=null;
 const colorSelect=document.createElement("select");
 const sizeSelect=document.createElement("select");
 const variantSelect=document.createElement("select");
@@ -158,6 +167,34 @@ function trackProductView(){
   pixelTrack("ViewContent",{content_ids:[id],content_type:"product",content_name:$("productName").textContent||"FROGINALS product",value:price(),currency:"USD"});
 }
 function selected(){return variants.find(v=>String(v.id)===String(selectedVariantId))||variants[0]||null}
+function holderMessage(wallet){return "FROGINALS GOOD MATE HOLDER DISCOUNT\\nDomain: froginals-nu.vercel.app\\nWallet: "+wallet+"\\nTimestamp: "+Date.now()}
+function holderStatus(message,kind){const el=$("holderStatus");el.textContent=message;el.className="holder-status"+(kind?" "+kind:"")}
+async function connectHolder(){
+ holderProvider=window.phantom?.solana||window.solana;
+ if(!holderProvider||!holderProvider.isConnected&&!holderProvider.connect){holderStatus("Phantom wallet not found. Install or open Phantom, then try again.","bad");return}
+ const button=$("connectHolder");button.disabled=true;button.textContent="CONNECTING…";
+ try{
+  const connected=await holderProvider.connect();holderWallet=connected?.publicKey?.toString?.()||holderProvider.publicKey?.toString?.();
+  if(!holderWallet)throw new Error("Wallet connection did not return an address.");
+  holderStatus("Checking verified FROGINAL DOGS ownership…");
+  const response=await fetch("/api/verify-swamp-spin-eligibility",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({wallet_address:holderWallet}),cache:"no-store"});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||data.success!==true)throw new Error(data.error||"Holder verification service is unavailable.");
+  if(data.eligible!==true){holderVerified=false;$("addToCartButton").disabled=true;$("addToCartButton").textContent="FROGINAL NFT REQUIRED";holderStatus("No verified FROGINAL DOG NFT was found in this wallet. Mint one, then reconnect to verify.","bad");return}
+  holderVerified=true;$("addToCartButton").disabled=false;$("addToCartButton").textContent="BUY NOW";
+  holderStatus("✓ FROGINAL DOG ownership verified — "+(data.nft_name||"FROGINAL DOGS HOLDER")+". Mug checkout unlocked.","good");
+  button.textContent="WALLET VERIFIED · "+holderWallet.slice(0,4)+"…"+holderWallet.slice(-4);
+ }catch(error){holderVerified=false;$("addToCartButton").disabled=true;$("addToCartButton").textContent="VERIFY NFT TO UNLOCK";holderStatus(error.message||"Could not verify wallet ownership.","bad");button.textContent="CONNECT PHANTOM WALLET"}
+ finally{button.disabled=false}
+}
+async function signedHolderProof(){
+ if(!holderVerified||!holderWallet||!holderProvider)throw new Error("Connect a wallet that owns a verified FROGINAL DOG NFT first.");
+ const message=holderMessage(holderWallet);const encoded=new TextEncoder().encode(message);
+ if(typeof holderProvider.signMessage!=="function")throw new Error("This wallet does not support message signing. Use Phantom to verify holder ownership.");
+ const signed=await holderProvider.signMessage(encoded,"utf8");const bytes=signed.signature||signed;
+ let binary="";for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);
+ return {wallet_address:holderWallet,wallet_message:message,wallet_signature:btoa(binary)};
+}
 function price(){const v=selected();return v?Number(v.retail_price||v.price||0):0}
 function optionValue(v,key){
   if(v&&v[key]!==undefined&&v[key]!==null&&String(v[key]).trim())return String(v[key]).trim();
@@ -372,7 +409,8 @@ async function renderPayPal(){
       style:{layout:"vertical",color:"gold",shape:"rect",label:"paypal"},
       createOrder:async()=>{
         const v=selected();
-        const r=await fetch("/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({variantId:v.id,quantity:Number($("quantity").value),recipient:recipient(),shippingId:$("shippingMethod").value})});
+        const proof=await signedHolderProof();
+        const r=await fetch("/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({variantId:v.id,productId,quantity:Number($("quantity").value),recipient:recipient(),shippingId:$("shippingMethod").value,...proof})});
         const d=await r.json();if(!r.ok||!d.id)throw Error(d.error||"Could not create PayPal order.");
         $("total").textContent="Product subtotal: $"+(price()*Number($("quantity").value)).toFixed(2)+" USD\nConfirmed shipping: $"+Number(d.shipping).toFixed(2)+" USD\nPayPal total: $"+Number(d.total).toFixed(2)+" USD";
         activeCheckoutMeta={contentId:productContentId(v),contentName:$("productName").textContent||"FROGINALS product",value:Number(d.total||0),quantity:Number($("quantity").value)};
@@ -396,10 +434,11 @@ async function renderPayPal(){
     }).render("#paypal-button-container");
   }catch(e){paypalFor="";note(e.message||"PayPal checkout could not load.")}
 }
+$("connectHolder").addEventListener("click",connectHolder);
 $("quantity").addEventListener("change",updatePrice);
 $("calculate").addEventListener("click",calcShipping);
 $("shippingMethod").addEventListener("change",()=>{$("paypal-button-container").innerHTML="";paypalFor="";updateTotal();renderPayPal()});
-$("addToCartButton").addEventListener("click",()=>{const v=selected();if(!v){note("Please wait for the product options to load.");return}const section=$("checkoutSection");section.classList.add("open");section.scrollIntoView({behavior:"smooth",block:"start"});$("shipName").focus({preventScroll:true});pixelTrack("InitiateCheckout",{content_ids:[productContentId(v)].filter(Boolean),content_type:"product",content_name:$("productName").textContent||"FROGINALS product",value:price()*Number($("quantity").value),currency:"USD",num_items:Number($("quantity").value)})});
+$("addToCartButton").addEventListener("click",()=>{if(!holderVerified){holderStatus("Verify ownership of a FROGINAL DOG NFT before continuing.","bad");return}const v=selected();if(!v){note("Please wait for the product options to load.");return}const section=$("checkoutSection");section.classList.add("open");section.scrollIntoView({behavior:"smooth",block:"start"});$("shipName").focus({preventScroll:true});pixelTrack("InitiateCheckout",{content_ids:[productContentId(v)].filter(Boolean),content_type:"product",content_name:$("productName").textContent||"FROGINALS product",value:price()*Number($("quantity").value),currency:"USD",num_items:Number($("quantity").value)})});
 loadProduct();
 // Show the campaign mug artwork immediately while Printful loads its live variant mockups.
 $("productImage").src="/images/mug.png";
