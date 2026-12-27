@@ -147,7 +147,8 @@ const sizeField=document.createElement("div");
 const fallbackField=document.createElement("div");
 let hasColor=false,hasSize=false;
 
-function note(t){const box=trackActiveStage()>=4?$("noticePayment"):$("notice");box.textContent=t;box.classList.add("show")}\nfunction trackActiveStage(){return $("results")&&$("results").classList.contains("show")?4:0}
+function note(t){const box=trackActiveStage()>=4?$("noticePayment"):$("notice");box.textContent=t;box.classList.add("show")}
+function trackActiveStage(){return $("results")&&$("results").classList.contains("show")?4:0}
 function pixelTrack(name,params,options){if(typeof window.fbq==="function")window.fbq("track",name,params||{},options||{})}
 function productContentId(v){return String(v&&(v.external_id||v.externalId||v.id)||"")}
 function trackProductView(){
