@@ -134,7 +134,7 @@ fbq('track', 'PageView');
  <a class="back" href="x7k9m2qv.html#mug">← Back to the FROGINALS mug offer</a>
 </section>
 </main>
-<script><script>
+<script>
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const productId=params.get("product_id")||"511204159";
@@ -285,12 +285,14 @@ function renderGallery(){
   const main=$("productImage"),thumbs=$("galleryThumbs");
   thumbs.innerHTML="";
   if(!urls.length){
-    main.removeAttribute("src");
-    main.alt="No garment mockup available";
-    $("imageCaption").textContent="No garment image is available for this variant yet";
+    main.onerror=()=>{main.removeAttribute("src");main.alt="FROGINALS mug image unavailable";};
+    main.src="/images/mug.png";
+    main.alt="FROGINALS mug";
+    $("imageCaption").textContent="FROGINALS mug";
     return;
   }
   function show(item,index){
+    main.onerror=()=>{if(main.src!==new URL("/images/mug.png",location.href).href){main.src="/images/mug.png";$("imageCaption").textContent="FROGINALS mug";}};
     main.src=item.url;
     main.alt=($("productName").textContent||"FROGINALS product")+" — "+item.alt;
     $("imageCaption").textContent=variantLabel(v)+" · "+item.alt;
@@ -399,4 +401,7 @@ $("calculate").addEventListener("click",calcShipping);
 $("shippingMethod").addEventListener("change",()=>{$("paypal-button-container").innerHTML="";paypalFor="";updateTotal();renderPayPal()});
 $("addToCartButton").addEventListener("click",()=>{const v=selected();if(!v){note("Please wait for the product options to load.");return}const section=$("checkoutSection");section.classList.add("open");section.scrollIntoView({behavior:"smooth",block:"start"});$("shipName").focus({preventScroll:true});pixelTrack("InitiateCheckout",{content_ids:[productContentId(v)].filter(Boolean),content_type:"product",content_name:$("productName").textContent||"FROGINALS product",value:price()*Number($("quantity").value),currency:"USD",num_items:Number($("quantity").value)})});
 loadProduct();
+// Show the campaign mug artwork immediately while Printful loads its live variant mockups.
+$("productImage").src="/images/mug.png";
+$("productImage").alt="FROGINALS mug";
 </script></body></html>
