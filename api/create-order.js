@@ -119,7 +119,8 @@ async function getLivePrintfulVariant(variantId) {
   return {
     name: info.name || (info.product && info.product.name) || ("FROGINALS product " + variantId),
     externalId: String(externalId),
-    price
+    price,
+    syncProductId: String(info.sync_product_id || info.sync_product?.id || info.product?.sync_product_id || "")
   };
 }
 
@@ -168,13 +169,19 @@ async function createCartPayPalOrder(body, res) {
       try { variant = await getLivePrintfulVariant(variantId); }
       catch (error) { return res.status(400).json({ error: error.message || "A cart product is unavailable." }); }
     }
-    items.push({ variantId, quantity, name: variant.name, externalId: String(variant.externalId), price: Number(variant.price) });
+    items.push({ variantId, quantity, name: variant.name, externalId: String(variant.externalId), price: Number(variant.price), syncProductId: String(variant.syncProductId || "") });
   }
 
   const walletAddress = clean(body.wallet_address, 44);
   const walletMessage = typeof body.wallet_message === "string" ? body.wallet_message : "";
   const walletSignature = typeof body.wallet_signature === "string" ? body.wallet_signature : "";
+  const mugInCart = items.some(item => item.syncProductId === "511204159");
   let nftCount = 0, discountRate = 0;
+  if (mugInCart) {
+    if (!isWalletAddress(walletAddress) || !verifyHolderSignature(walletAddress, walletMessage, walletSignature)) return res.status(401).json({ error: "A signed FROGINAL DOG holder wallet is required to purchase this exclusive mug." });
+    try { nftCount = await countFroginalDogs(walletAddress); } catch (error) { console.error("Exclusive mug holder verification failed:", error.message); return res.status(503).json({ error: "FROGINAL DOG ownership could not be verified. Please reconnect your wallet and try again." }); }
+    if (nftCount < 1) return res.status(403).json({ error: "This mug is exclusive to verified FROGINAL DOG NFT holders." });
+  }
   if (walletAddress) {
     if (!isWalletAddress(walletAddress)) return res.status(400).json({ error: "Reconnect a valid Solana wallet to verify your holder discount." });
     if (!verifyHolderSignature(walletAddress, walletMessage, walletSignature)) return res.status(401).json({ error: "Wallet signature is missing or expired. Reconnect your wallet and approve the holder verification message." });
@@ -284,10 +291,16 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "A state or province code is required for this destination." });
     }
 
-    // Holder discounts apply only to the FROGINALS GOOD MATE shirt. Verify the wallet on the server.
+    // The exclusive FROGINAL DOG mug requires a signed wallet and current verified NFT ownership.
+    const isExclusiveMug = String(variant.syncProductId || "") === "511204159" || String(body.productId || "") === "511204159";
     let nftCount = 0;
     let discountRate = 0;
-    if (walletAddress) {
+    if (isExclusiveMug) {
+      if (!isWalletAddress(walletAddress) || !verifyHolderSignature(walletAddress, walletMessage, walletSignature)) return res.status(401).json({ error: "A signed FROGINAL DOG holder wallet is required to purchase this exclusive mug." });
+      try { nftCount = await countFroginalDogs(walletAddress); } catch (error) { console.error("Exclusive mug holder verification failed:", error.message); return res.status(503).json({ error: "FROGINAL DOG ownership could not be verified. Please reconnect your wallet and try again." }); }
+      if (nftCount < 1) return res.status(403).json({ error: "This mug is exclusive to verified FROGINAL DOG NFT holders." });
+    }
+    // Existing GOOD MATE holder discounts remain unchanged.
       if (!isWalletAddress(walletAddress)) return res.status(400).json({ error: "Reconnect a valid Solana wallet to verify your holder discount." });
       if (!verifyHolderSignature(walletAddress, walletMessage, walletSignature)) return res.status(401).json({ error: "Wallet signature is missing or expired. Reconnect your wallet and approve the holder verification message." });
       if (GOOD_MATE_VARIANTS.has(variantId)) {
