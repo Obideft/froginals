@@ -549,7 +549,12 @@ async function verifyHolderWallet(wallet){holderWallet=wallet||"";holderWalletMe
 $("connectHolderWallet").addEventListener("click",async()=>{const provider=window.phantom?.solana||window.solana;if(!provider||typeof provider.connect!=="function"){notice("Install or open Phantom (or another compatible Solana wallet) to verify your FROGINAL DOGS.");return}try{const connected=await provider.connect();const wallet=connected?.publicKey?.toString?.()||provider.publicKey?.toString?.();if(!wallet)throw new Error("Wallet did not return a public address.");await verifyHolderWallet(wallet);{if(typeof provider.signMessage!=="function")throw new Error("Your wallet does not support message signing. Use Phantom to verify holder ownership.");const timestamp=String(Date.now());holderWalletMessage="FROGINALS GOOD MATE HOLDER DISCOUNT\nDomain: froginals-nu.vercel.app\nWallet: "+wallet+"\nTimestamp: "+timestamp;const encoded=new TextEncoder().encode(holderWalletMessage);const signed=await provider.signMessage(encoded,"utf8");const sig=signed?.signature||signed;holderWalletSignature=Array.from(sig||[],b=>String.fromCharCode(b)).join("");let binary="";for(const byte of (sig||[]))binary+=String.fromCharCode(byte);holderWalletSignature=btoa(binary);holderDiscountRate=holderDiscountForCount(holderNftCount);updateHolderDiscountUI("Wallet ownership verified. Signature approved — discount ready at checkout.");}}catch(error){notice(error.message||"Wallet connection was cancelled.")}});
 (function(){const provider=window.phantom?.solana||window.solana;if(!provider)return;const reset=()=>{holderWallet="";holderWalletMessage="";holderWalletSignature="";holderNftCount=0;holderDiscountRate=0;holderVerifyBusy=false;updateHolderDiscountUI("Wallet changed. Reconnect and sign again to verify your holder discount.");updateTotal();paypalContainer.innerHTML="";paypalRenderedFor=""};provider.on?.("accountChanged",reset);provider.on?.("disconnect",reset)})();
 function clearCheckout(){shippingRates=[];shippingResults.hidden=true;shippingMethod.innerHTML="";paypalContainer.innerHTML="";orderTotal.textContent="";paypalRenderedFor="";noticeEl.classList.remove("show")}
-function variant(){return variants.find(v=>String(v.color)===selectedColor&&String(v.size)===selectedSize)||null}
+function variantOption(v,key){
+ const direct=v&&v[key];if(direct!=null&&String(direct)!=="")return direct;
+ const option=(Array.isArray(v&&v.options)?v.options:[]).find(o=>String(o&& (o.id||o.name)||"").toLowerCase()===key);
+ return option&&option.value!=null?option.value:"";
+}
+function variant(){return variants.find(v=>String(variantOption(v,"color"))===selectedColor&&String(variantOption(v,"size"))===selectedSize)||null}
 function renderGallery(){
  const v=variant();if(!v)return;
  const files=Array.isArray(v.files)?v.files:[];
@@ -582,11 +587,11 @@ function renderGallery(){
  show(urls[0],0);
 }
 function updateProduct(){
- const colorVariants=variants.filter(v=>String(v.color)===selectedColor);
- if(!colorVariants.some(v=>String(v.size)===selectedSize))selectedSize=String(colorVariants[0]?.size||"");
+ const colorVariants=variants.filter(v=>String(variantOption(v,"color"))===selectedColor);
+ if(!colorVariants.some(v=>String(variantOption(v,"size"))===selectedSize))selectedSize=String(colorVariants[0]?.size||"");
  document.querySelectorAll(".color-option").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.color===selectedColor)));
  document.querySelectorAll(".size-option").forEach(b=>{
-  const available=colorVariants.some(v=>String(v.size)===b.dataset.size);
+  const available=colorVariants.some(v=>String(variantOption(v,"size"))===b.dataset.size);
   b.disabled=!available;b.setAttribute("aria-pressed",String(b.dataset.size===selectedSize));
  });
  const current=variant();if(!current)return;
@@ -594,7 +599,7 @@ function updateProduct(){
  const unitPrice=Number(current.retail_price||current.price||0);
  priceEl.textContent="$"+(unitPrice*Number(quantityEl.value)).toFixed(2)+" USD";
  variantEl.textContent=current.id;colorEl.textContent=selectedColor;sizeEl.textContent=selectedSize;
- availabilityEl.textContent="Available sizes: "+[...new Set(colorVariants.map(v=>String(v.size)))].join(", ")+".";
+ availabilityEl.textContent="Available sizes: "+[...new Set(colorVariants.map(v=>String(variantOption(v,"size"))))].join(", ")+".";
  renderGallery();clearCheckout();
 }
 function addCurrentToCart(){
@@ -620,7 +625,7 @@ async function loadProduct(){
   const result=data.result||{};
   variants=(result.sync_variants||[]).filter(v=>v&&v.id!=null&&(v.availability_status?v.availability_status==="active":v.synced!==false));
   if(!variants.length)throw new Error("No active GOOD MATE shirt variants are available.");
-  const colors=[...new Set(variants.map(v=>String(v.color||"")).filter(Boolean))];
+  const colors=[...new Set(variants.map(v=>String(variantOption(v,"color"))).filter(Boolean))];
   const colorHost=$("colorOptions"),sizeHost=$("sizeOptions");
   colorHost.innerHTML="";sizeHost.innerHTML="";
   const swatches={"Black":"black","Orange":"orange","Cornsilk":"cornsilk","White":"white"};
@@ -629,10 +634,10 @@ async function loadProduct(){
    const dot=document.createElement("span");dot.className="color-dot "+(swatches[color]||"");button.append(dot,document.createTextNode(color));
    colorHost.appendChild(button);
   });
-  const sizes=[...new Set(variants.map(v=>String(v.size||"")).filter(Boolean))];
+  const sizes=[...new Set(variants.map(v=>String(variantOption(v,"size"))).filter(Boolean))];
   sizes.forEach(size=>{const button=document.createElement("button");button.type="button";button.className="size-option";button.dataset.size=size;button.textContent=size;sizeHost.appendChild(button)});
   selectedColor=colors.includes("Black")?"Black":colors[0];
-  const first=variants.find(v=>String(v.color)===selectedColor);
+  const first=variants.find(v=>String(variantOption(v,"color"))===selectedColor);
   selectedSize=String(first?.size||"");
   updateProduct();
  }catch(error){notice(error.message||"Could not load the GOOD MATE shirt.");}
@@ -707,4 +712,3 @@ loadProduct();
 </script>
 </body>
 </html>
-
