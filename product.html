@@ -561,7 +561,7 @@ function renderGallery(){
  // Only Printful's rendered preview mockups belong in the customer gallery.
  // Ignore visible:false because Printful marks generated mockups that way.
  const urls=[];
- files.filter(f=>f&&String(f.type||"").toLowerCase()==="preview"&&(f.preview_url||f.thumbnail_url)).forEach(f=>{
+ files.filter(f=>f&&(String(f.type||"").toLowerCase()==="preview"||!f.type)&&(f.preview_url||f.thumbnail_url)).forEach(f=>{
   const url=f.preview_url||f.thumbnail_url;
   if(url&&!urls.some(x=>x.url===url)){
    const filename=String(f.filename||"").toLowerCase();
@@ -569,7 +569,7 @@ function renderGallery(){
    urls.push({url,angle});
   }
  });
- if(!urls.length&&v.product&&v.product.image)urls.push({url:v.product.image,angle:"Catalog garment photo"});
+ if(!urls.length){const fallback=v.product?.image||v.product?.thumbnail_url||v.thumbnail_url||v.image;if(fallback)urls.push({url:fallback,angle:"Catalog garment photo"});}
  const main=$("productImage"),thumbs=$("galleryThumbs");
  thumbs.innerHTML="";
  if(!urls.length){main.removeAttribute("src");main.alt="No shirt mockup available";$("imageCaption").textContent="No garment image is available for this variant yet";return}
@@ -588,7 +588,7 @@ function renderGallery(){
 }
 function updateProduct(){
  const colorVariants=variants.filter(v=>String(variantOption(v,"color"))===selectedColor);
- if(!colorVariants.some(v=>String(variantOption(v,"size"))===selectedSize))selectedSize=String(colorVariants[0]?.size||"");
+ if(!colorVariants.some(v=>String(variantOption(v,"size"))===selectedSize))selectedSize=String(variantOption(colorVariants[0],"size")||"");
  document.querySelectorAll(".color-option").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.color===selectedColor)));
  document.querySelectorAll(".size-option").forEach(b=>{
   const available=colorVariants.some(v=>String(variantOption(v,"size"))===b.dataset.size);
@@ -638,7 +638,7 @@ async function loadProduct(){
   sizes.forEach(size=>{const button=document.createElement("button");button.type="button";button.className="size-option";button.dataset.size=size;button.textContent=size;sizeHost.appendChild(button)});
   selectedColor=colors.includes("Black")?"Black":colors[0];
   const first=variants.find(v=>String(variantOption(v,"color"))===selectedColor);
-  selectedSize=String(first?.size||"");
+  selectedSize=String(variantOption(first,"size")||"");
   updateProduct();
  }catch(error){notice(error.message||"Could not load the GOOD MATE shirt.");}
 }
